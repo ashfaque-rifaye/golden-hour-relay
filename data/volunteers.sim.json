@@ -1,0 +1,38 @@
+{
+  "_about": "SIMULATED. Fictional people placed at plausible spots along NH-16 (Khordha - Bhubaneswar - Cuttack). No real person or business is named. In a pilot these would be vetted responders (NSS/NCC units, Aapda Mitra, Odisha 'Rakshak'-trained drivers, nurses, pharmacists, dhaba owners) verified by the district.",
+  "volunteers": [
+    {"id":"v01","name":"Sasmita Nayak","role":"Staff nurse (off duty)","skills":["first_aid","bleeding_control","cpr"],"kit":"trauma kit, gloves","lang":"or","lat":20.4105,"lon":85.8838,"spot":"Home near Phulnakhara market","phone":"+91-90000-00101"},
+    {"id":"v02","name":"Rakesh Sahoo","role":"Highway dhaba owner, Rakshak-trained","skills":["first_aid","bleeding_control"],"kit":"first-aid box, water, torch","lang":"or","lat":20.4188,"lon":85.8788,"spot":"Dhaba on NH-16, Phulnakhara","phone":"+91-90000-00102"},
+    {"id":"v03","name":"Imran Khan","role":"Pharmacist","skills":["first_aid"],"kit":"dressings, gloves, cervical collar","lang":"hi","lat":20.4022,"lon":85.8868,"spot":"Pharmacy, NH-16 service road","phone":"+91-90000-00103"},
+    {"id":"v04","name":"Priyanka Das","role":"NCC cadet (college)","skills":["first_aid","cpr"],"kit":"basic first-aid pouch","lang":"or","lat":20.3962,"lon":85.8781,"spot":"College hostel","phone":"+91-90000-00104"},
+    {"id":"v05","name":"Bikash Behera","role":"Aapda Mitra (trained community volunteer)","skills":["first_aid","extrication_support","bleeding_control"],"kit":"rope, crowbar, first-aid kit","lang":"or","lat":20.3392,"lon":85.8862,"spot":"Village near Pahala","phone":"+91-90000-00105"},
+    {"id":"v06","name":"Manoj Kumar Singh","role":"Truck driver, Rakshak-trained","skills":["first_aid"],"kit":"fire extinguisher, first-aid box","lang":"hi","lat":20.3285,"lon":85.8812,"spot":"Truck lay-by, Pahala","phone":"+91-90000-00106"},
+    {"id":"v07","name":"Dr. Ananya Mishra","role":"MBBS intern","skills":["first_aid","cpr","airway","bleeding_control"],"kit":"stethoscope, BP cuff, gloves","lang":"or","lat":20.3205,"lon":85.8771,"spot":"Residential colony near Kuakhai","phone":"+91-90000-00107"},
+    {"id":"v08","name":"Tapan Mohanty","role":"Petrol pump attendant, first-aid trained","skills":["first_aid"],"kit":"fire extinguisher, first-aid box","lang":"or","lat":20.3100,"lon":85.8690,"spot":"Fuel station on NH-16","phone":"+91-90000-00108"},
+    {"id":"v09","name":"Sk. Rahim","role":"Auto driver, Rakshak-trained","skills":["first_aid"],"kit":"basic kit","lang":"or","lat":20.2895,"lon":85.8566,"spot":"Rasulgarh auto stand","phone":"+91-90000-00109"},
+    {"id":"v10","name":"Lipika Pradhan","role":"ANM (auxiliary nurse midwife)","skills":["first_aid","bleeding_control","cpr"],"kit":"dressings, gloves","lang":"or","lat":20.2542,"lon":85.7871,"spot":"Near Khandagiri","phone":"+91-90000-00110"},
+    {"id":"v11","name":"Arjun Reddy","role":"Civil engineering student, NSS volunteer","skills":["first_aid","cpr"],"kit":"first-aid pouch","lang":"te","lat":20.2480,"lon":85.7760,"spot":"Student housing near Alugadi","phone":"+91-90000-00111"},
+    {"id":"v12","name":"Sunil Jena","role":"Dhaba owner","skills":["first_aid"],"kit":"first-aid box, water, blankets","lang":"or","lat":20.2601,"lon":85.7905,"spot":"Dhaba near Baramunda","phone":"+91-90000-00112"},
+    {"id":"v13","name":"Gitanjali Rout","role":"Aapda Mitra","skills":["first_aid","bleeding_control"],"kit":"first-aid kit, torch","lang":"or","lat":20.1995,"lon":85.6530,"spot":"Village near Jatni turn","phone":"+91-90000-00113"},
+    {"id":"v14","name":"Ramesh Prusty","role":"Pharmacist","skills":["first_aid"],"kit":"dressings, gloves","lang":"or","lat":20.2052,"lon":85.6675,"spot":"Pharmacy on NH-16","phone":"+91-90000-00114"},
+    {"id":"v15","name":"Deepak Swain","role":"NCC cadet","skills":["first_aid","cpr"],"kit":"basic pouch","lang":"or","lat":20.1745,"lon":85.6180,"spot":"Khurda bypass","phone":"+91-90000-00115"},
+    {"id":"v16","name":"Sister Mary Thomas","role":"Retired nurse","skills":["first_aid","cpr","bleeding_control"],"kit":"trauma kit","lang":"en","lat":20.1820,"lon":85.6150,"spot":"Khurda town","phone":"+91-90000-00116"},
+    {"id":"v17","name":"Harish Barik","role":"Dhaba owner, Rakshak-trained","skills":["first_aid"],"kit":"first-aid box, water","lang":"or","lat":20.1430,"lon":85.5990,"spot":"Dhaba south of Khurda","phone":"+91-90000-00117"},
+    {"id":"v18","name":"Anil Ghosh","role":"Truck driver, first-aid trained","skills":["first_aid"],"kit":"first-aid box","lang":"bn","lat":20.5062,"lon":85.9268,"spot":"Truck stop, Jagatpur","phone":"+91-90000-00118"},
+    {"id":"v19","name":"Smita Patnaik","role":"Staff nurse","skills":["first_aid","cpr","bleeding_control","airway"],"kit":"trauma kit, oxygen mask","lang":"or","lat":20.5145,"lon":85.9330,"spot":"Home in Jagatpur","phone":"+91-90000-00119"},
+    {"id":"v20","name":"Mohammed Asif","role":"Pharmacist","skills":["first_aid"],"kit":"dressings, collar","lang":"hi","lat":20.4950,"lon":85.9190,"spot":"Pharmacy near Jagatpur","phone":"+91-90000-00120"},
+    {"id":"v21","name":"Kalpana Sethi","role":"Aapda Mitra","skills":["first_aid","extrication_support"],"kit":"rope, first-aid kit","lang":"or","lat":20.3640,"lon":85.8920,"spot":"Village near Patrapada","phone":"+91-90000-00121"},
+    {"id":"v22","name":"Prakash Nayak","role":"Highway patrol-adjacent tow truck operator","skills":["extrication_support"],"kit":"tow truck, crowbar, fire extinguisher","lang":"or","lat":20.3555,"lon":85.8860,"spot":"Tow yard, NH-16","phone":"+91-90000-00122"},
+    {"id":"v23","name":"Dr. Saurav Pati","role":"Dentist (BLS-certified)","skills":["first_aid","cpr"],"kit":"gloves, basic kit","lang":"or","lat":20.2360,"lon":85.7380,"spot":"Clinic near the Jatni-BBSR stretch","phone":"+91-90000-00123"},
+    {"id":"v24","name":"Neha Agarwal","role":"NSS volunteer (college)","skills":["first_aid"],"kit":"basic pouch","lang":"hi","lat":20.4530,"lon":85.8990,"spot":"Near Cuttack ring road","phone":"+91-90000-00124"},
+    {"id":"v25","name":"Kartik Murugan","role":"Truck driver","skills":["first_aid"],"kit":"first-aid box","lang":"ta","lat":20.2255,"lon":85.7290,"spot":"Truck lay-by on NH-16","phone":"+91-90000-00125"},
+    {"id":"v26","name":"Basanti Majhi","role":"ASHA worker","skills":["first_aid"],"kit":"basic kit","lang":"or","lat":20.5410,"lon":85.9600,"spot":"Village north of Jagatpur","phone":"+91-90000-00126"}
+  ],
+  "ambulance_bases": [
+    {"id":"a1","name":"108 ambulance - Capital Hospital base","lat":20.2601,"lon":85.8227},
+    {"id":"a2","name":"108 ambulance - SCB Cuttack base","lat":20.4734,"lon":85.8909},
+    {"id":"a3","name":"108 ambulance - Khurdha DHH base","lat":20.1868,"lon":85.6090},
+    {"id":"a4","name":"108 ambulance - Phulnakhara CHC base (assumed)","lat":20.4140,"lon":85.8790},
+    {"id":"a5","name":"108 ambulance - Jatni base (assumed)","lat":20.1705,"lon":85.7055}
+  ]
+}

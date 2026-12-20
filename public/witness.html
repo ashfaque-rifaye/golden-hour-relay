@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report a crash · Golden Hour Relay</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Report a road crash by voice, by typing, or with one tap. No account needed.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Golden Hour">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/ghr.css">
+<link rel="stylesheet" href="/css/characters.css">
+<style>
+  .lede h1 { font-size: 28px; font-weight: 700; line-height: 1.15; }
+  .lede p { margin: 6px 0 0; font-size: 16px; color: #4A4F56; }
+  .mic { width: 100%; min-height: 216px; border: 0; border-radius: 28px; background: var(--red); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; }
+  .mic .t { font-size: 26px; font-weight: 700; line-height: 1.1; }
+  .mic .s { font-size: 16px; opacity: .9; }
+  .mic.listening { background: #A00D25; outline: 6px solid #F3C6CD; outline-offset: -6px; }
+  .mic.listening .ic { animation: breathe 1.2s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) { .mic.listening .ic { animation: none; } }
+  .alt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .alt .btn { padding: 0 10px; white-space: nowrap; }
+  .loc { display: flex; flex-direction: column; gap: 8px; }
+  .loc select { width: 100%; }
+  .words { min-height: 96px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--card); font-size: 17px; line-height: 1.6; outline: none; }
+  .words:empty::before { content: attr(data-ph); color: var(--muted-2); }
+  .words:focus { border-color: var(--ink); }
+  /* review + countdown sheet */
+  .sheet { position: fixed; inset: 0; background: rgba(22, 24, 26, .5); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+  .sheet-in { width: 100%; max-width: 440px; background: var(--paper); border-radius: 20px 20px 0 0; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .sheet h2 { font-size: 22px; font-weight: 700; }
+  .quote { font-size: 16px; line-height: 1.6; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; max-height: 120px; overflow: auto; }
+  .slide { position: relative; height: 64px; border-radius: 999px; background: var(--well); border: 1px solid var(--line-2); user-select: none; touch-action: none; overflow: hidden; }
+  .slide .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: #F3C6CD; }
+  .slide .lbl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: var(--ink-2); padding-left: 56px; pointer-events: none; }
+  .slide .thumb { position: absolute; left: 4px; top: 4px; width: 56px; height: 56px; border-radius: 50%; background: var(--red); color: #fff; border: 0; display: flex; align-items: center; justify-content: center; touch-action: none; }
+  .count { display: flex; align-items: center; gap: 16px; }
+  .count .n { font-family: var(--head); font-weight: 800; font-size: 64px; line-height: 1; width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; border-radius: 3px; background: var(--well); overflow: hidden; } .bar i { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: left; }
+  /* after sending */
+  .thanks h1 { font-size: 28px; font-weight: 700; line-height: 1.15; }
+  .thanks p { margin: 6px 0 0; color: #4A4F56; }
+  .code { font-family: var(--head); font-weight: 800; font-size: 22px; letter-spacing: .06em; }
+  .orig { font-size: 16px; line-height: 1.8; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: var(--well); font-size: 14px; }
+  .msg { padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; } .msg small { display: block; color: var(--muted); font-size: 12px; }
+  .samples { display: flex; flex-wrap: wrap; gap: 8px; } .samples .btn { min-height: 44px; font-size: 14px; }
+  .foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+</style>
+<link rel="stylesheet" href="/css/redesign.css">
+</head>
+<body class="phone-page rd-witness">
+<main class="phone">
+  <div class="appbar">
+    <div class="brand">Golden Hour Relay<small>No account needed</small></div>
+    <span id="conn" class="conn" title="connecting"></span>
+    <select id="lang" class="pill-select" aria-label="Screen language"></select>
+    <button class="iconbtn" id="voice" aria-pressed="false" aria-label="Read instructions aloud"></button>
+  </div>
+
+  <section id="idle" class="stack">
+    <div class="lede">
+      <h1 id="hHead">Saw a crash? Tell us what you see.</h1>
+      <p id="hSub">Help is sent automatically. Your name is never shown to anyone.</p>
+    </div>
+    <button class="mic" id="sos" aria-label="Report a crash by voice"><span class="ic" id="micIc"></span><span class="t" id="sosLabel">Report a crash</span><span class="s" id="sosSub">Tap and speak</span></button>
+    <p class="fine" id="hint" aria-live="polite" style="text-align:center">Say what happened and how many people are hurt.</p>
+    <div class="alt">
+      <button class="btn big" id="typeBtn"><span id="kbIc"></span>Type instead</button>
+      <button class="btn big" id="tapOnly"><span id="pinIc"></span>Tap only</button>
+    </div>
+    <div class="card tight hidden" id="compose">
+      <div class="row" style="margin-bottom:8px"><b class="grow" id="wordsLabel">Your words</b><span class="fine">kept as you said them</span></div>
+      <div class="words" id="transcript" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your words" data-ph="Type what you see. Any language is fine."></div>
+      <button class="btn primary big block" id="send" style="margin-top:12px">Review and send</button>
+    </div>
+    <div class="card tight loc">
+      <div class="row"><span class="eyebrow grow">Crash location</span><span class="tag sim">SIMULATED GPS</span></div>
+      <select id="loc" aria-label="Crash location"></select>
+      <div class="fine">Points on the real NH-16 corridor. <a href="#" id="realGps">Use my real GPS</a></div>
+    </div>
+    <details class="more">
+      <summary>Speaking language: <span id="speechLangName" class="muted" style="font-weight:400">English</span></summary>
+      <div class="in">
+        <select id="speechLang" aria-label="Speaking language"></select>
+        <p class="fine">Speech recognition listens in this language; the screen language is set at the top. It needs Chrome or Edge and a network connection. Typing always works.</p>
+      </div>
+    </details>
+    <details class="more">
+      <summary>Good Samaritan protection <span class="tag real" id="sealChip" style="margin-left:4px">ON</span></summary>
+      <div class="in">
+        <label class="row" style="font-weight:700;min-height:44px"><input type="checkbox" id="sealOn" checked style="width:22px;height:22px;min-height:0"> Seal my name for the Rah-Veer award</label>
+        <p class="fine">Encrypted. Police see only a code. Opened only by the District office's committee, and every opening is logged.</p>
+        <input id="wName" placeholder="Name" aria-label="Name">
+        <input id="wPhone" placeholder="Mobile" aria-label="Mobile number" inputmode="tel">
+        <p class="fine">Demo values are fictional.</p>
+      </div>
+    </details>
+    <details class="more" id="demoBox">
+      <summary>Demo voice notes <span class="tag sim" style="margin-left:4px">TYPED SCRIPTS</span></summary>
+      <div class="in">
+        <p class="fine">Each one types a scripted witness voice note in its own language, as speech recognition would, then sends it.</p>
+        <div class="samples" id="samples"></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="active" class="stack hidden" aria-live="polite"></section>
+</main>
+
+<div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-in">
+    <div id="review" class="stack" style="gap:14px">
+      <h2 id="sheetTitle">Send this report?</h2>
+      <div class="quote" id="rvWords"></div>
+      <div class="fine" id="rvLoc"></div>
+      <div class="slide" id="slide" aria-label="Slide or hold to send">
+        <div class="fill" id="slideFill"></div>
+        <div class="lbl" id="slideLbl">Slide or hold to send</div>
+        <button class="thumb" id="thumb" aria-label="Slide right, or press and hold, to send the report"></button>
+      </div>
+      <button class="btn big block" id="rvCancel">Cancel</button>
+    </div>
+    <div id="counting" class="stack hidden" style="gap:14px">
+      <div class="count"><div class="n" id="cn">3</div><div><h2>Sending your report</h2><div class="fine" id="cnSub">Cancel now if this was a mistake.</div></div></div>
+      <div class="bar"><i id="cbar"></i></div>
+      <button class="btn outline huge block" id="cCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="/js/witness.js"></script>
+</body>
+</html>

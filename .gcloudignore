@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+_backup*/
+*.bak-*/
+public.bak-20dec/
+server.bak-20dec/
+results/
+submission/
+.git/
+.vercel/

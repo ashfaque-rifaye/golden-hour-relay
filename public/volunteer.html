@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volunteer · Golden Hour Relay</title>
+<meta name="theme-color" content="#16181A">
+<meta name="description" content="Volunteer responder: accept a nearby crash, follow the route, give first aid until 108 arrives. Demo: volunteers are simulated.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GH Volunteer">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/ghr.css">
+<link rel="stylesheet" href="/css/characters.css">
+<style>
+  body.dark { background: #16181A; color: #FAF9F6; }
+  @media (min-width: 600px) { html:not(.embed) body.dark { background: #0E0F10; } html:not(.embed) body.dark .phone { background: #16181A; border-color: #2B3035; } }
+  .dark .appbar .brand small, .dark .fine, .dark .muted { color: #A9AEB4; }
+  .dark .pill-select, .dark .iconbtn { background: #22262A; border-color: #3A3F45; color: #FAF9F6; }
+  .dark .iconbtn[aria-pressed="true"] { background: #FAF9F6; color: #16181A; }
+  .dark .card, .dark details.more { background: #22262A; border-color: #2B3035; color: #FAF9F6; }
+  .dark details.more > summary::after { color: #A9AEB4; }
+  .dark input { background: #16181A; border-color: #3A3F45; color: #FAF9F6; }
+  .dark .eyebrow { color: #A9AEB4; }
+  .dark .btn { background: transparent; border: 2px solid #4A4F56; color: #FAF9F6; }
+  .dark .btn.go { background: #1F9D5C; border-color: #1F9D5C; color: #fff; }
+  .dark .btn.light { background: #FAF9F6; border-color: #FAF9F6; color: #16181A; }
+  .dark a { color: #8CC4F5; }
+  .head1 { font-size: 34px; font-weight: 700; line-height: 1.12; }
+  .what { font-size: 17px; color: #D5D8DC; line-height: 1.45; margin: 0; }
+  .mapbox { height: 170px; border-radius: 16px; background: #22262A; position: relative; overflow: hidden; }
+  .mapbox .map { position: absolute; inset: 0; }
+  .mapbox .eta { position: absolute; left: 12px; bottom: 12px; z-index: 500; background: #16181A; border-radius: 8px; padding: 6px 10px; font-size: 14px; font-weight: 700; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .trio > div { background: #22262A; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .trio .k { font-size: 12px; color: #A9AEB4; } .trio .v { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .duty { text-align: center; padding: 40px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .duty .ring { width: 96px; height: 96px; border-radius: 50%; border: 2px solid #2B3035; display: flex; align-items: center; justify-content: center; color: #1F9D5C; }
+  .aidd { background: #2A2416; border: 1px solid #5A4A22; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .aidd .eyebrow { color: #E8C27A; } .aidd .step-text { font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .codebox { font-family: var(--head); font-weight: 800; font-size: 22px; letter-spacing: .06em; }
+  .orig { font-size: 16px; line-height: 1.8; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chip { padding: 4px 10px; border-radius: 999px; background: #2B3035; font-size: 14px; }
+  .msg { padding: 8px 0; border-top: 1px solid #2B3035; font-size: 15px; } .msg small { display: block; color: #A9AEB4; font-size: 12px; }
+  .foot { margin-top: auto; }
+</style>
+<link rel="stylesheet" href="/css/redesign.css">
+</head>
+<body class="phone-page dark rd-vol">
+<main class="phone">
+  <div class="appbar">
+    <div class="brand">Volunteer<small id="who">Demo sign-in</small></div>
+    <span id="conn" class="conn" title="connecting"></span>
+    <select id="lang" class="pill-select" aria-label="Screen language" style="max-width:96px"></select>
+    <button class="iconbtn" id="voice" aria-pressed="false" aria-label="Read steps aloud"></button>
+  </div>
+  <div class="row" style="gap:10px"><span class="tag sim">DEMO ALERT</span><span class="fine">Simulated volunteer network</span></div>
+  <section id="idle" class="stack">
+    <div class="duty">
+      <div class="ring" id="dutyIc"></div>
+      <div style="font-size:24px;font-weight:700">On duty</div>
+      <div class="fine">Listening for crashes within 3 km on NH-16 Khordha to Cuttack.</div>
+      <span class="tag live" style="margin-top:8px">LIVE CHANNEL</span>
+    </div>
+    <details class="more"><summary>What happens when a crash is reported</summary><div class="in fine" style="line-height:1.6">
+      Your phone shows the distance, the ETA and the injury in one sentence. Tap "I'm going" or "Can't go"; if you can't, others are alerted. Follow the route and the first-aid steps (read aloud if you turn on the speaker). Your identity is sealed like the witness's: police see only your Good Samaritan code.
+    </div></details>
+    <p class="fine">Volunteers in this demo are simulated people on the real NH-16 map. <button class="linkbtn" id="out" style="color:#8CC4F5">Sign out</button></p>
+  </section>
+  <section id="active" class="stack hidden" aria-live="polite"></section>
+</main>
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script type="module" src="/js/volunteer.js"></script>
+</body>
+</html>

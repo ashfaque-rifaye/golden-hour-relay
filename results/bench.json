@@ -1,0 +1,1877 @@
+{
+ "meta": {
+  "when": "2026-12-18T17:50:01.864Z",
+  "node": "v22.17.1",
+  "platform": "Windows_NT 10.0.26200 x64",
+  "cpu": "AMD Ryzen 7 7435HS                             ",
+  "mode": "offline: cached OSRM routes, no network",
+  "extraction": "offline rules engine (no LLM)",
+  "runs": 5,
+  "scenarios": 12,
+  "routeStats": {
+   "live": 0,
+   "cache": 596,
+   "estimate": 0,
+   "liveFailures": 0
+  },
+  "cache": {
+   "tables": 45,
+   "routes": 194,
+   "built": "2026-12-18T17:44:03.296Z"
+  },
+  "assumptions": {
+   "pickupMin": 15,
+   "didoMin": 45,
+   "alertRadiusM": 3000
+  }
+ },
+ "responders": [
+  {
+   "id": "S01",
+   "alerted": 4,
+   "firstMin": 4.5,
+   "mode": "two-wheeler",
+   "ambMin": 7.7,
+   "ambBase": "108 ambulance - Phulnakhara CHC base (assumed)"
+  },
+  {
+   "id": "S02",
+   "alerted": 5,
+   "firstMin": 1.9,
+   "mode": "two-wheeler",
+   "ambMin": 15.3,
+   "ambBase": "108 ambulance - Capital Hospital base"
+  },
+  {
+   "id": "S03",
+   "alerted": 2,
+   "firstMin": 4.5,
+   "mode": "two-wheeler",
+   "ambMin": 8.9,
+   "ambBase": "108 ambulance - Khurdha DHH base"
+  },
+  {
+   "id": "S04",
+   "alerted": 2,
+   "firstMin": 6.7,
+   "mode": "two-wheeler",
+   "ambMin": 8.7,
+   "ambBase": "108 ambulance - Khurdha DHH base"
+  },
+  {
+   "id": "S05",
+   "alerted": 4,
+   "firstMin": 1.3,
+   "mode": "two-wheeler",
+   "ambMin": 13.4,
+   "ambBase": "108 ambulance - Capital Hospital base"
+  },
+  {
+   "id": "S06",
+   "alerted": 3,
+   "firstMin": 1.5,
+   "mode": "two-wheeler",
+   "ambMin": 12.3,
+   "ambBase": "108 ambulance - Capital Hospital base"
+  },
+  {
+   "id": "S07",
+   "alerted": 3,
+   "firstMin": 0.3,
+   "mode": "two-wheeler",
+   "ambMin": 17.4,
+   "ambBase": "108 ambulance - SCB Cuttack base"
+  },
+  {
+   "id": "S08",
+   "alerted": 1,
+   "firstMin": 0.8,
+   "mode": "two-wheeler",
+   "ambMin": 14.1,
+   "ambBase": "108 ambulance - SCB Cuttack base"
+  },
+  {
+   "id": "S09",
+   "alerted": 2,
+   "firstMin": 0.9,
+   "mode": "two-wheeler",
+   "ambMin": 12.8,
+   "ambBase": "108 ambulance - Jatni base (assumed)"
+  },
+  {
+   "id": "S10",
+   "alerted": 3,
+   "firstMin": 4.2,
+   "mode": "two-wheeler",
+   "ambMin": 11.7,
+   "ambBase": "108 ambulance - Phulnakhara CHC base (assumed)"
+  },
+  {
+   "id": "S11",
+   "alerted": 1,
+   "firstMin": 5.2,
+   "mode": "walk",
+   "ambMin": 6.9,
+   "ambBase": "108 ambulance - Phulnakhara CHC base (assumed)"
+  },
+  {
+   "id": "S12",
+   "alerted": 1,
+   "firstMin": 1.9,
+   "mode": "two-wheeler",
+   "ambMin": 11.3,
+   "ambBase": "108 ambulance - Khurdha DHH base"
+  }
+ ],
+ "latency": {
+  "summary": {
+   "extractMs": {
+    "median": 0.6,
+    "p95": 5.9,
+    "n": 60
+   },
+   "triageMs": {
+    "median": 0.6,
+    "p95": 5.9,
+    "n": 60
+   },
+   "rankMs": {
+    "median": 3.3,
+    "p95": 8.4,
+    "n": 60
+   },
+   "volunteersAlertedMs": {
+    "median": 3.5,
+    "p95": 15.1,
+    "n": 55
+   },
+   "preAlertMs": {
+    "median": 3.5,
+    "p95": 15.1,
+    "n": 55
+   },
+   "totalMs": {
+    "median": 3.5,
+    "p95": 8.7,
+    "n": 60
+   }
+  },
+  "deliver": {
+   "desk": {
+    "median": 3.7,
+    "p95": 9.06,
+    "n": 60
+   },
+   "hospital": {
+    "median": 3.9,
+    "p95": 15.85,
+    "n": 55
+   },
+   "witness": {
+    "median": 3.88,
+    "p95": 9.29,
+    "n": 60
+   },
+   "volunteer": {
+    "median": 4.15,
+    "p95": 16.51,
+    "n": 55
+   },
+   "dm": {
+    "median": 4.2,
+    "p95": 10.36,
+    "n": 60
+   }
+  },
+  "rows": [
+   {
+    "run": 0,
+    "id": "S01",
+    "extractMs": 33.3,
+    "triageMs": 35.3,
+    "rankMs": 39.3,
+    "volunteersAlertedMs": 40.3,
+    "preAlertMs": 40.3,
+    "totalMs": 40.3,
+    "deliver": {
+     "desk": 45.54,
+     "hospital": 46.27,
+     "witness": 46.95,
+     "volunteer": 47.55,
+     "dm": 48.77
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S02",
+    "extractMs": 8.7,
+    "triageMs": 8.9,
+    "rankMs": 13.9,
+    "volunteersAlertedMs": 15.1,
+    "preAlertMs": 15.1,
+    "totalMs": 15.1,
+    "deliver": {
+     "desk": 15.7,
+     "hospital": 15.85,
+     "witness": 16.17,
+     "volunteer": 16.51,
+     "dm": 17.19
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S03",
+    "extractMs": 15.5,
+    "triageMs": 15.6,
+    "rankMs": 19.9,
+    "volunteersAlertedMs": 20.2,
+    "preAlertMs": 20.3,
+    "totalMs": 20.3,
+    "deliver": {
+     "desk": 20.62,
+     "hospital": 20.74,
+     "witness": 20.84,
+     "volunteer": 20.94,
+     "dm": 21.16
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S04",
+    "extractMs": 2,
+    "triageMs": 2.1,
+    "rankMs": 5,
+    "volunteersAlertedMs": 5.3,
+    "preAlertMs": 5.3,
+    "totalMs": 5.3,
+    "deliver": {
+     "desk": 5.65,
+     "hospital": 5.74,
+     "witness": 5.81,
+     "volunteer": 5.89,
+     "dm": 6.08
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S05",
+    "extractMs": 2.8,
+    "triageMs": 2.9,
+    "rankMs": 5,
+    "volunteersAlertedMs": 5.4,
+    "preAlertMs": 5.4,
+    "totalMs": 5.4,
+    "deliver": {
+     "desk": 5.65,
+     "hospital": 5.74,
+     "witness": 5.95,
+     "volunteer": 6.07,
+     "dm": 6.38
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S06",
+    "extractMs": 3.2,
+    "triageMs": 3.3,
+    "rankMs": 5.8,
+    "volunteersAlertedMs": 6.1,
+    "preAlertMs": 6.1,
+    "totalMs": 6.1,
+    "deliver": {
+     "desk": 6.37,
+     "hospital": 6.49,
+     "witness": 7.56,
+     "volunteer": 7.69,
+     "dm": 8.03
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S07",
+    "extractMs": 2.9,
+    "triageMs": 3,
+    "rankMs": 6,
+    "volunteersAlertedMs": 6.4,
+    "preAlertMs": 6.4,
+    "totalMs": 6.4,
+    "deliver": {
+     "desk": 6.65,
+     "hospital": 6.73,
+     "witness": 6.8,
+     "volunteer": 6.89,
+     "dm": 7.13
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S08",
+    "extractMs": 1.2,
+    "triageMs": 1.3,
+    "rankMs": 4.4,
+    "volunteersAlertedMs": 4.6,
+    "preAlertMs": 4.7,
+    "totalMs": 4.7,
+    "deliver": {
+     "desk": 4.9,
+     "hospital": 4.97,
+     "witness": 5.03,
+     "volunteer": 5.09,
+     "dm": 5.17
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S09",
+    "extractMs": 1,
+    "triageMs": 1.4,
+    "rankMs": 3.5,
+    "volunteersAlertedMs": 3.7,
+    "preAlertMs": 3.7,
+    "totalMs": 3.7,
+    "deliver": {
+     "desk": 3.94,
+     "hospital": 4.01,
+     "witness": 4.08,
+     "volunteer": 4.14,
+     "dm": 4.27
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S10",
+    "extractMs": 1.5,
+    "triageMs": 1.6,
+    "rankMs": 4.3,
+    "volunteersAlertedMs": 4.6,
+    "preAlertMs": 4.6,
+    "totalMs": 4.6,
+    "deliver": {
+     "desk": 4.95,
+     "hospital": 5.03,
+     "witness": 5.12,
+     "volunteer": 5.2,
+     "dm": 5.56
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S11",
+    "extractMs": 1.6,
+    "triageMs": 1.7,
+    "rankMs": 4.7,
+    "totalMs": 4.8,
+    "deliver": {
+     "desk": 5.01,
+     "hospital": null,
+     "witness": 5.14,
+     "volunteer": null,
+     "dm": 5.26
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 0,
+    "id": "S12",
+    "extractMs": 1,
+    "triageMs": 1,
+    "rankMs": 1.5,
+    "volunteersAlertedMs": 1.6,
+    "preAlertMs": 1.6,
+    "totalMs": 1.6,
+    "deliver": {
+     "desk": 1.93,
+     "hospital": 2.02,
+     "witness": 2.07,
+     "volunteer": 2.13,
+     "dm": 2.18
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S01",
+    "extractMs": 1.7,
+    "triageMs": 1.8,
+    "rankMs": 5.9,
+    "volunteersAlertedMs": 6.5,
+    "preAlertMs": 6.5,
+    "totalMs": 6.5,
+    "deliver": {
+     "desk": 6.94,
+     "hospital": 7.05,
+     "witness": 7.15,
+     "volunteer": 7.26,
+     "dm": 7.69
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S02",
+    "extractMs": 1.2,
+    "triageMs": 1.3,
+    "rankMs": 5.4,
+    "volunteersAlertedMs": 6,
+    "preAlertMs": 6,
+    "totalMs": 6,
+    "deliver": {
+     "desk": 6.56,
+     "hospital": 6.65,
+     "witness": 6.74,
+     "volunteer": 6.86,
+     "dm": 7.43
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S03",
+    "extractMs": 1.6,
+    "triageMs": 1.6,
+    "rankMs": 6.3,
+    "volunteersAlertedMs": 6.6,
+    "preAlertMs": 6.6,
+    "totalMs": 6.6,
+    "deliver": {
+     "desk": 6.85,
+     "hospital": 6.93,
+     "witness": 6.99,
+     "volunteer": 7.07,
+     "dm": 7.22
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S04",
+    "extractMs": 1,
+    "triageMs": 1,
+    "rankMs": 3.5,
+    "volunteersAlertedMs": 3.7,
+    "preAlertMs": 3.7,
+    "totalMs": 3.8,
+    "deliver": {
+     "desk": 4.03,
+     "hospital": 4.12,
+     "witness": 4.2,
+     "volunteer": 4.3,
+     "dm": 4.48
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S05",
+    "extractMs": 0.8,
+    "triageMs": 0.8,
+    "rankMs": 2.7,
+    "volunteersAlertedMs": 3.1,
+    "preAlertMs": 3.1,
+    "totalMs": 3.1,
+    "deliver": {
+     "desk": 3.37,
+     "hospital": 3.47,
+     "witness": 3.57,
+     "volunteer": 3.75,
+     "dm": 4.2
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S06",
+    "extractMs": 0.7,
+    "triageMs": 0.7,
+    "rankMs": 3.3,
+    "volunteersAlertedMs": 3.6,
+    "preAlertMs": 3.6,
+    "totalMs": 3.6,
+    "deliver": {
+     "desk": 3.83,
+     "hospital": 3.9,
+     "witness": 4.02,
+     "volunteer": 4.15,
+     "dm": 4.83
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S07",
+    "extractMs": 5.9,
+    "triageMs": 5.9,
+    "rankMs": 8.4,
+    "volunteersAlertedMs": 8.7,
+    "preAlertMs": 8.7,
+    "totalMs": 8.7,
+    "deliver": {
+     "desk": 9.06,
+     "hospital": 9.16,
+     "witness": 9.29,
+     "volunteer": 9.43,
+     "dm": 10.36
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S08",
+    "extractMs": 0.7,
+    "triageMs": 0.8,
+    "rankMs": 3.8,
+    "volunteersAlertedMs": 4,
+    "preAlertMs": 4,
+    "totalMs": 4,
+    "deliver": {
+     "desk": 4.5,
+     "hospital": 4.6,
+     "witness": 4.68,
+     "volunteer": 4.77,
+     "dm": 4.88
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S09",
+    "extractMs": 0.4,
+    "triageMs": 0.5,
+    "rankMs": 3.5,
+    "volunteersAlertedMs": 3.7,
+    "preAlertMs": 3.7,
+    "totalMs": 3.7,
+    "deliver": {
+     "desk": 4.04,
+     "hospital": 4.14,
+     "witness": 4.22,
+     "volunteer": 4.33,
+     "dm": 4.49
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S10",
+    "extractMs": 1.2,
+    "triageMs": 1.2,
+    "rankMs": 3.6,
+    "volunteersAlertedMs": 3.9,
+    "preAlertMs": 3.9,
+    "totalMs": 3.9,
+    "deliver": {
+     "desk": 4.17,
+     "hospital": 4.27,
+     "witness": 4.35,
+     "volunteer": 4.46,
+     "dm": 4.85
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S11",
+    "extractMs": 0.4,
+    "triageMs": 0.4,
+    "rankMs": 3.3,
+    "totalMs": 3.4,
+    "deliver": {
+     "desk": 3.54,
+     "hospital": null,
+     "witness": 3.61,
+     "volunteer": null,
+     "dm": 3.7
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 1,
+    "id": "S12",
+    "extractMs": 0.5,
+    "triageMs": 0.5,
+    "rankMs": 1.1,
+    "volunteersAlertedMs": 1.4,
+    "preAlertMs": 1.4,
+    "totalMs": 1.4,
+    "deliver": {
+     "desk": 1.71,
+     "hospital": 1.8,
+     "witness": 1.87,
+     "volunteer": 1.97,
+     "dm": 2.05
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S01",
+    "extractMs": 0.8,
+    "triageMs": 0.8,
+    "rankMs": 3.3,
+    "volunteersAlertedMs": 3.7,
+    "preAlertMs": 3.7,
+    "totalMs": 3.7,
+    "deliver": {
+     "desk": 3.96,
+     "hospital": 4.04,
+     "witness": 4.11,
+     "volunteer": 4.21,
+     "dm": 5.7
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S02",
+    "extractMs": 0.6,
+    "triageMs": 0.6,
+    "rankMs": 4,
+    "volunteersAlertedMs": 4.4,
+    "preAlertMs": 4.4,
+    "totalMs": 4.4,
+    "deliver": {
+     "desk": 4.82,
+     "hospital": 5.15,
+     "witness": 5.4,
+     "volunteer": 5.98,
+     "dm": 6.9
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S03",
+    "extractMs": 0.6,
+    "triageMs": 0.7,
+    "rankMs": 4,
+    "volunteersAlertedMs": 4.2,
+    "preAlertMs": 4.2,
+    "totalMs": 4.2,
+    "deliver": {
+     "desk": 4.47,
+     "hospital": 4.54,
+     "witness": 4.6,
+     "volunteer": 4.66,
+     "dm": 4.79
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S04",
+    "extractMs": 0.5,
+    "triageMs": 0.6,
+    "rankMs": 3,
+    "volunteersAlertedMs": 3.2,
+    "preAlertMs": 3.2,
+    "totalMs": 3.2,
+    "deliver": {
+     "desk": 3.48,
+     "hospital": 3.56,
+     "witness": 3.65,
+     "volunteer": 3.75,
+     "dm": 3.91
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S05",
+    "extractMs": 0.7,
+    "triageMs": 0.7,
+    "rankMs": 2.7,
+    "volunteersAlertedMs": 3.1,
+    "preAlertMs": 3.1,
+    "totalMs": 3.1,
+    "deliver": {
+     "desk": 3.37,
+     "hospital": 3.44,
+     "witness": 3.52,
+     "volunteer": 3.63,
+     "dm": 3.98
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S06",
+    "extractMs": 0.6,
+    "triageMs": 0.6,
+    "rankMs": 3.1,
+    "volunteersAlertedMs": 3.4,
+    "preAlertMs": 3.4,
+    "totalMs": 3.4,
+    "deliver": {
+     "desk": 3.67,
+     "hospital": 3.74,
+     "witness": 3.81,
+     "volunteer": 3.89,
+     "dm": 4.14
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S07",
+    "extractMs": 0.5,
+    "triageMs": 0.6,
+    "rankMs": 2.7,
+    "volunteersAlertedMs": 3,
+    "preAlertMs": 3,
+    "totalMs": 3,
+    "deliver": {
+     "desk": 3.3,
+     "hospital": 3.39,
+     "witness": 3.47,
+     "volunteer": 3.57,
+     "dm": 3.84
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S08",
+    "extractMs": 1.2,
+    "triageMs": 1.3,
+    "rankMs": 3.8,
+    "volunteersAlertedMs": 4,
+    "preAlertMs": 4,
+    "totalMs": 4,
+    "deliver": {
+     "desk": 4.27,
+     "hospital": 4.33,
+     "witness": 4.38,
+     "volunteer": 4.44,
+     "dm": 4.52
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S09",
+    "extractMs": 0.5,
+    "triageMs": 0.6,
+    "rankMs": 2.5,
+    "volunteersAlertedMs": 2.7,
+    "preAlertMs": 2.7,
+    "totalMs": 2.7,
+    "deliver": {
+     "desk": 2.97,
+     "hospital": 3.05,
+     "witness": 3.11,
+     "volunteer": 3.18,
+     "dm": 3.33
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S10",
+    "extractMs": 0.5,
+    "triageMs": 0.5,
+    "rankMs": 2.9,
+    "volunteersAlertedMs": 3.1,
+    "preAlertMs": 3.1,
+    "totalMs": 3.1,
+    "deliver": {
+     "desk": 3.38,
+     "hospital": 3.46,
+     "witness": 3.52,
+     "volunteer": 3.61,
+     "dm": 4.16
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S11",
+    "extractMs": 0.7,
+    "triageMs": 0.8,
+    "rankMs": 3.5,
+    "totalMs": 3.5,
+    "deliver": {
+     "desk": 3.7,
+     "hospital": null,
+     "witness": 3.73,
+     "volunteer": null,
+     "dm": 3.81
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 2,
+    "id": "S12",
+    "extractMs": 0.4,
+    "triageMs": 0.4,
+    "rankMs": 0.8,
+    "volunteersAlertedMs": 0.9,
+    "preAlertMs": 0.9,
+    "totalMs": 0.9,
+    "deliver": {
+     "desk": 1.1,
+     "hospital": 1.17,
+     "witness": 1.23,
+     "volunteer": 1.31,
+     "dm": 1.38
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S01",
+    "extractMs": 1.1,
+    "triageMs": 1.2,
+    "rankMs": 4.1,
+    "volunteersAlertedMs": 4.4,
+    "preAlertMs": 4.4,
+    "totalMs": 4.4,
+    "deliver": {
+     "desk": 4.75,
+     "hospital": 4.83,
+     "witness": 4.91,
+     "volunteer": 5.02,
+     "dm": 5.39
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S02",
+    "extractMs": 0.5,
+    "triageMs": 0.5,
+    "rankMs": 3.6,
+    "volunteersAlertedMs": 4.1,
+    "preAlertMs": 4.1,
+    "totalMs": 4.1,
+    "deliver": {
+     "desk": 4.41,
+     "hospital": 4.49,
+     "witness": 4.58,
+     "volunteer": 4.7,
+     "dm": 5.19
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S03",
+    "extractMs": 0.6,
+    "triageMs": 0.7,
+    "rankMs": 3.3,
+    "volunteersAlertedMs": 3.5,
+    "preAlertMs": 3.5,
+    "totalMs": 3.5,
+    "deliver": {
+     "desk": 3.75,
+     "hospital": 3.82,
+     "witness": 3.88,
+     "volunteer": 3.96,
+     "dm": 4.1
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S04",
+    "extractMs": 0.5,
+    "triageMs": 0.6,
+    "rankMs": 2.3,
+    "volunteersAlertedMs": 2.5,
+    "preAlertMs": 2.5,
+    "totalMs": 2.5,
+    "deliver": {
+     "desk": 2.68,
+     "hospital": 2.74,
+     "witness": 2.79,
+     "volunteer": 2.86,
+     "dm": 2.97
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S05",
+    "extractMs": 0.4,
+    "triageMs": 0.4,
+    "rankMs": 1.7,
+    "volunteersAlertedMs": 1.9,
+    "preAlertMs": 1.9,
+    "totalMs": 1.9,
+    "deliver": {
+     "desk": 2.15,
+     "hospital": 2.2,
+     "witness": 2.27,
+     "volunteer": 2.34,
+     "dm": 2.67
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S06",
+    "extractMs": 1.4,
+    "triageMs": 1.8,
+    "rankMs": 4.4,
+    "volunteersAlertedMs": 4.6,
+    "preAlertMs": 4.6,
+    "totalMs": 4.6,
+    "deliver": {
+     "desk": 4.81,
+     "hospital": 4.86,
+     "witness": 4.9,
+     "volunteer": 4.96,
+     "dm": 5.14
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S07",
+    "extractMs": 0.4,
+    "triageMs": 0.4,
+    "rankMs": 2.1,
+    "volunteersAlertedMs": 2.4,
+    "preAlertMs": 2.4,
+    "totalMs": 2.4,
+    "deliver": {
+     "desk": 2.79,
+     "hospital": 3,
+     "witness": 4.92,
+     "volunteer": 5.18,
+     "dm": 5.51
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S08",
+    "extractMs": 0.4,
+    "triageMs": 0.4,
+    "rankMs": 2.9,
+    "volunteersAlertedMs": 3,
+    "preAlertMs": 3,
+    "totalMs": 3,
+    "deliver": {
+     "desk": 3.27,
+     "hospital": 3.65,
+     "witness": 3.72,
+     "volunteer": 3.79,
+     "dm": 3.88
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S09",
+    "extractMs": 0.6,
+    "triageMs": 0.6,
+    "rankMs": 3.2,
+    "volunteersAlertedMs": 3.4,
+    "preAlertMs": 3.4,
+    "totalMs": 3.4,
+    "deliver": {
+     "desk": 3.65,
+     "hospital": 3.72,
+     "witness": 3.78,
+     "volunteer": 3.86,
+     "dm": 4
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S10",
+    "extractMs": 0.5,
+    "triageMs": 0.6,
+    "rankMs": 2.9,
+    "volunteersAlertedMs": 3.2,
+    "preAlertMs": 3.2,
+    "totalMs": 3.2,
+    "deliver": {
+     "desk": 3.62,
+     "hospital": 3.71,
+     "witness": 3.79,
+     "volunteer": 3.89,
+     "dm": 4.12
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S11",
+    "extractMs": 0.4,
+    "triageMs": 0.4,
+    "rankMs": 3,
+    "totalMs": 3,
+    "deliver": {
+     "desk": 3.13,
+     "hospital": null,
+     "witness": 3.17,
+     "volunteer": null,
+     "dm": 3.23
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 3,
+    "id": "S12",
+    "extractMs": 0.4,
+    "triageMs": 0.4,
+    "rankMs": 0.8,
+    "volunteersAlertedMs": 0.8,
+    "preAlertMs": 0.8,
+    "totalMs": 0.8,
+    "deliver": {
+     "desk": 1.06,
+     "hospital": 1.12,
+     "witness": 1.17,
+     "volunteer": 1.24,
+     "dm": 1.35
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S01",
+    "extractMs": 0.6,
+    "triageMs": 0.6,
+    "rankMs": 2.7,
+    "volunteersAlertedMs": 3.1,
+    "preAlertMs": 3.1,
+    "totalMs": 3.1,
+    "deliver": {
+     "desk": 3.36,
+     "hospital": 3.43,
+     "witness": 3.5,
+     "volunteer": 3.59,
+     "dm": 3.96
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S02",
+    "extractMs": 0.6,
+    "triageMs": 0.6,
+    "rankMs": 3.5,
+    "volunteersAlertedMs": 3.9,
+    "preAlertMs": 3.9,
+    "totalMs": 3.9,
+    "deliver": {
+     "desk": 4.1,
+     "hospital": 4.16,
+     "witness": 4.26,
+     "volunteer": 4.36,
+     "dm": 4.77
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S03",
+    "extractMs": 0.4,
+    "triageMs": 0.4,
+    "rankMs": 2.7,
+    "volunteersAlertedMs": 2.8,
+    "preAlertMs": 2.8,
+    "totalMs": 2.8,
+    "deliver": {
+     "desk": 2.99,
+     "hospital": 3.03,
+     "witness": 3.08,
+     "volunteer": 3.12,
+     "dm": 3.21
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S04",
+    "extractMs": 0.3,
+    "triageMs": 0.4,
+    "rankMs": 3,
+    "volunteersAlertedMs": 3.5,
+    "preAlertMs": 3.5,
+    "totalMs": 3.6,
+    "deliver": {
+     "desk": 3.98,
+     "hospital": 4.11,
+     "witness": 4.18,
+     "volunteer": 4.26,
+     "dm": 4.43
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S05",
+    "extractMs": 0.5,
+    "triageMs": 0.5,
+    "rankMs": 2.2,
+    "volunteersAlertedMs": 2.5,
+    "preAlertMs": 2.5,
+    "totalMs": 2.5,
+    "deliver": {
+     "desk": 2.76,
+     "hospital": 2.84,
+     "witness": 2.92,
+     "volunteer": 3.02,
+     "dm": 3.35
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S06",
+    "extractMs": 0.6,
+    "triageMs": 0.6,
+    "rankMs": 3,
+    "volunteersAlertedMs": 3.3,
+    "preAlertMs": 3.3,
+    "totalMs": 3.3,
+    "deliver": {
+     "desk": 3.55,
+     "hospital": 3.62,
+     "witness": 3.68,
+     "volunteer": 3.75,
+     "dm": 3.97
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S07",
+    "extractMs": 0.4,
+    "triageMs": 0.4,
+    "rankMs": 2.6,
+    "volunteersAlertedMs": 2.8,
+    "preAlertMs": 2.8,
+    "totalMs": 2.8,
+    "deliver": {
+     "desk": 3.35,
+     "hospital": 3.5,
+     "witness": 3.64,
+     "volunteer": 3.8,
+     "dm": 4.19
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S08",
+    "extractMs": 0.5,
+    "triageMs": 0.5,
+    "rankMs": 2.9,
+    "volunteersAlertedMs": 3,
+    "preAlertMs": 3,
+    "totalMs": 3,
+    "deliver": {
+     "desk": 3.2,
+     "hospital": 3.25,
+     "witness": 3.29,
+     "volunteer": 3.34,
+     "dm": 3.4
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S09",
+    "extractMs": 0.4,
+    "triageMs": 0.4,
+    "rankMs": 2.7,
+    "volunteersAlertedMs": 3,
+    "preAlertMs": 3,
+    "totalMs": 3.1,
+    "deliver": {
+     "desk": 3.38,
+     "hospital": 3.48,
+     "witness": 3.55,
+     "volunteer": 3.63,
+     "dm": 3.77
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S10",
+    "extractMs": 0.5,
+    "triageMs": 0.5,
+    "rankMs": 2.3,
+    "volunteersAlertedMs": 2.5,
+    "preAlertMs": 2.5,
+    "totalMs": 2.5,
+    "deliver": {
+     "desk": 2.63,
+     "hospital": 2.69,
+     "witness": 2.75,
+     "volunteer": 2.83,
+     "dm": 3.03
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S11",
+    "extractMs": 0.3,
+    "triageMs": 0.3,
+    "rankMs": 2.4,
+    "totalMs": 2.4,
+    "deliver": {
+     "desk": 2.55,
+     "hospital": null,
+     "witness": 2.6,
+     "volunteer": null,
+     "dm": 2.68
+    },
+    "routing": "osrm-cache"
+   },
+   {
+    "run": 4,
+    "id": "S12",
+    "extractMs": 0.4,
+    "triageMs": 0.5,
+    "rankMs": 0.8,
+    "volunteersAlertedMs": 0.9,
+    "preAlertMs": 0.9,
+    "totalMs": 0.9,
+    "deliver": {
+     "desk": 1.09,
+     "hospital": 1.14,
+     "witness": 1.18,
+     "volunteer": 1.24,
+     "dm": 1.29
+    },
+    "routing": "osrm-cache"
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "id": "S01",
+   "lang": "hi",
+   "title": "Two-wheeler vs truck, rider unconscious, no helmet",
+   "category": "critical",
+   "label": "CRITICAL",
+   "p": 0.987,
+   "uncertain": false,
+   "mci": false,
+   "needs": [
+    "ct",
+    "neuro",
+    "icu",
+    "blood",
+    "surgery",
+    "trauma"
+   ],
+   "chosen": "SCB Cuttack",
+   "chosenTrauma": "L1",
+   "chosenEtaMin": 9.4,
+   "nearest": "Rudra Hosp.",
+   "nearestEtaMin": 1.7,
+   "nearestMissing": [
+    "ct",
+    "neuro",
+    "icu",
+    "blood",
+    "surgery",
+    "trauma"
+   ],
+   "sameHospital": false,
+   "extraDriveMin": 7.7,
+   "transferMin": 7.8,
+   "nearestFirstMin": 54.5,
+   "savedMin": 45.1,
+   "arrivalAfterCrashMin": 24.4,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "Fastest hospital with every capability this injury needs, inside the golden hour."
+  },
+  {
+   "id": "S02",
+   "lang": "or",
+   "title": "Truck vs car head-on, one trapped, heavy bleeding",
+   "category": "critical",
+   "label": "CRITICAL",
+   "p": 0.802,
+   "uncertain": false,
+   "mci": false,
+   "needs": [
+    "blood",
+    "surgery",
+    "trauma",
+    "ct"
+   ],
+   "chosen": "SCB Cuttack",
+   "chosenTrauma": "L1",
+   "chosenEtaMin": 14.7,
+   "nearest": "Govt Hosp. N-BBSR",
+   "nearestEtaMin": 4.6,
+   "nearestMissing": [
+    "blood",
+    "surgery",
+    "trauma",
+    "ct"
+   ],
+   "sameHospital": false,
+   "extraDriveMin": 10.1,
+   "transferMin": 11.4,
+   "nearestFirstMin": 61,
+   "savedMin": 46.3,
+   "arrivalAfterCrashMin": 29.7,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "Fastest hospital with every capability needed, preferring a cashless (PM-JAY / PM-RAHAT) hospital that is at most 5 min further."
+  },
+  {
+   "id": "S03",
+   "lang": "hi-Latn",
+   "title": "Pedestrian struck, conscious, suspected leg fracture",
+   "category": "moderate",
+   "label": "MODERATE",
+   "p": 0.198,
+   "uncertain": false,
+   "mci": false,
+   "needs": [
+    "ortho"
+   ],
+   "chosen": "Khurdha DHH",
+   "chosenTrauma": "L3",
+   "chosenEtaMin": 4.4,
+   "nearest": "Khurdha DHH",
+   "nearestEtaMin": 4.4,
+   "nearestMissing": [],
+   "sameHospital": true,
+   "extraDriveMin": 0,
+   "transferMin": null,
+   "nearestFirstMin": null,
+   "savedMin": 0,
+   "arrivalAfterCrashMin": 19.4,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "Not severe: the nearest hospital can manage it."
+  },
+  {
+   "id": "S04",
+   "lang": "en",
+   "title": "Car rollover, two hurt, one unresponsive",
+   "category": "critical",
+   "label": "CRITICAL",
+   "p": 0.731,
+   "uncertain": false,
+   "mci": false,
+   "needs": [
+    "icu",
+    "trauma",
+    "ct",
+    "blood"
+   ],
+   "chosen": "AIIMS BBSR",
+   "chosenTrauma": "L1",
+   "chosenEtaMin": 15.2,
+   "nearest": "Khurdha DHH",
+   "nearestEtaMin": 8.8,
+   "nearestMissing": [
+    "icu",
+    "trauma"
+   ],
+   "sameHospital": false,
+   "extraDriveMin": 6.4,
+   "transferMin": 20.9,
+   "nearestFirstMin": 74.7,
+   "savedMin": 59.5,
+   "arrivalAfterCrashMin": 30.2,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "Fastest hospital with every capability needed, preferring a cashless (PM-JAY / PM-RAHAT) hospital that is at most 5 min further."
+  },
+  {
+   "id": "S05",
+   "lang": "hi",
+   "title": "Scooter skid, minor abrasions, helmet worn",
+   "category": "minor",
+   "label": "MINOR",
+   "p": 0.022,
+   "uncertain": false,
+   "mci": false,
+   "needs": [],
+   "chosen": "Hi-Tech MCH",
+   "chosenTrauma": "L3",
+   "chosenEtaMin": 1.5,
+   "nearest": "Hi-Tech MCH",
+   "nearestEtaMin": 1.5,
+   "nearestMissing": [],
+   "sameHospital": true,
+   "extraDriveMin": 0,
+   "transferMin": null,
+   "nearestFirstMin": null,
+   "savedMin": 0,
+   "arrivalAfterCrashMin": 16.5,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "Not severe: the nearest hospital can manage it."
+  },
+  {
+   "id": "S06",
+   "lang": "or",
+   "title": "Bus vs auto, five hurt, one bleeding heavily",
+   "category": "serious",
+   "label": "SERIOUS",
+   "p": 0.31,
+   "uncertain": false,
+   "mci": false,
+   "needs": [
+    "blood",
+    "surgery",
+    "trauma"
+   ],
+   "chosen": "AIIMS BBSR",
+   "chosenTrauma": "L1",
+   "chosenEtaMin": 6.8,
+   "nearest": "AIIMS BBSR",
+   "nearestEtaMin": 6.8,
+   "nearestMissing": [],
+   "sameHospital": true,
+   "extraDriveMin": 0,
+   "transferMin": null,
+   "nearestFirstMin": null,
+   "savedMin": 0,
+   "arrivalAfterCrashMin": 21.8,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "Fastest hospital with every capability this injury needs, inside the golden hour."
+  },
+  {
+   "id": "S07",
+   "lang": "bn",
+   "title": "Truck hits motorcyclist, chest injury, breathing difficulty",
+   "category": "critical",
+   "label": "CRITICAL",
+   "p": 0.769,
+   "uncertain": false,
+   "mci": false,
+   "needs": [
+    "surgery",
+    "ct",
+    "icu",
+    "blood",
+    "trauma"
+   ],
+   "chosen": "SCB Cuttack",
+   "chosenTrauma": "L1",
+   "chosenEtaMin": 7.5,
+   "nearest": "Sreeram Hosp.",
+   "nearestEtaMin": 6.9,
+   "nearestMissing": [
+    "surgery",
+    "ct",
+    "icu",
+    "blood",
+    "trauma"
+   ],
+   "sameHospital": false,
+   "extraDriveMin": 0.6,
+   "transferMin": 10.7,
+   "nearestFirstMin": 62.6,
+   "savedMin": 55.1,
+   "arrivalAfterCrashMin": 22.5,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "Fastest hospital with every capability this injury needs, inside the golden hour."
+  },
+  {
+   "id": "S08",
+   "lang": "hi",
+   "title": "Night crash, almost no information",
+   "category": "serious",
+   "label": "SERIOUS (low information)",
+   "p": 0.039,
+   "uncertain": true,
+   "mci": false,
+   "needs": [
+    "ct",
+    "trauma"
+   ],
+   "chosen": "SCB Cuttack",
+   "chosenTrauma": "L1",
+   "chosenEtaMin": 15.6,
+   "nearest": "Sreeram Hosp.",
+   "nearestEtaMin": 10.3,
+   "nearestMissing": [
+    "ct",
+    "trauma"
+   ],
+   "sameHospital": false,
+   "extraDriveMin": 5.3,
+   "transferMin": 10.7,
+   "nearestFirstMin": 66,
+   "savedMin": 50.4,
+   "arrivalAfterCrashMin": 30.6,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "Fastest hospital with every capability this injury needs, inside the golden hour."
+  },
+  {
+   "id": "S09",
+   "lang": "ta",
+   "title": "Child struck by lorry, head injury, vomiting, drowsy",
+   "category": "critical",
+   "label": "CRITICAL",
+   "p": 0.917,
+   "uncertain": false,
+   "mci": false,
+   "needs": [
+    "ct",
+    "neuro",
+    "icu",
+    "trauma",
+    "blood"
+   ],
+   "chosen": "AIIMS BBSR",
+   "chosenTrauma": "L1",
+   "chosenEtaMin": 9.2,
+   "nearest": "Manipal",
+   "nearestEtaMin": 7.5,
+   "nearestMissing": [],
+   "sameHospital": false,
+   "extraDriveMin": 1.7,
+   "transferMin": null,
+   "nearestFirstMin": null,
+   "savedMin": 0,
+   "arrivalAfterCrashMin": 24.2,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "Fastest hospital with every capability needed, preferring a cashless (PM-JAY / PM-RAHAT) hospital that is at most 5 min further."
+  },
+  {
+   "id": "S10",
+   "lang": "hi-Latn",
+   "title": "Bus overturned, 8-10 hurt, some trapped, one not breathing",
+   "category": "critical",
+   "label": "CRITICAL",
+   "p": 0.971,
+   "uncertain": false,
+   "mci": true,
+   "needs": [
+    "icu",
+    "trauma",
+    "ct",
+    "blood"
+   ],
+   "chosen": "Capital Hosp.",
+   "chosenTrauma": "L2",
+   "chosenEtaMin": 14.8,
+   "nearest": "Hi-Tech MCH",
+   "nearestEtaMin": 5.6,
+   "nearestMissing": [
+    "trauma"
+   ],
+   "sameHospital": false,
+   "extraDriveMin": 9.2,
+   "transferMin": 12,
+   "nearestFirstMin": 62.6,
+   "savedMin": 47.8,
+   "arrivalAfterCrashMin": 29.8,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": [
+    "Apollo (10.9)",
+    "Capital Hosp. (14.8)",
+    "SCB Cuttack (16.4)"
+   ],
+   "reason": "Fastest hospital with every capability needed, preferring a cashless (PM-JAY / PM-RAHAT) hospital that is at most 5 min further."
+  },
+  {
+   "id": "S11",
+   "lang": "en",
+   "title": "Fender-bender, nobody hurt",
+   "category": "none",
+   "label": "NO INJURY",
+   "p": 0.005,
+   "uncertain": false,
+   "mci": false,
+   "needs": [],
+   "chosen": null,
+   "chosenTrauma": null,
+   "chosenEtaMin": null,
+   "nearest": "SCB Cuttack",
+   "nearestEtaMin": 4.3,
+   "nearestMissing": [],
+   "sameHospital": null,
+   "extraDriveMin": 0,
+   "transferMin": null,
+   "nearestFirstMin": null,
+   "savedMin": 0,
+   "arrivalAfterCrashMin": null,
+   "withinGoldenHour": null,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "No injury reported: no hospital pre-alert. Police / highway patrol informed for traffic only."
+  },
+  {
+   "id": "S12",
+   "lang": "or",
+   "title": "Remote stretch south of Khurda, rider unconscious with head bleed",
+   "category": "critical",
+   "label": "CRITICAL",
+   "p": 0.964,
+   "uncertain": false,
+   "mci": false,
+   "needs": [
+    "ct",
+    "neuro",
+    "icu",
+    "blood",
+    "surgery",
+    "trauma"
+   ],
+   "chosen": "AIIMS BBSR",
+   "chosenTrauma": "L1",
+   "chosenEtaMin": 22.3,
+   "nearest": "Khurdha DHH",
+   "nearestEtaMin": 6.5,
+   "nearestMissing": [
+    "neuro",
+    "icu",
+    "trauma"
+   ],
+   "sameHospital": false,
+   "extraDriveMin": 15.8,
+   "transferMin": 20.9,
+   "nearestFirstMin": 72.4,
+   "savedMin": 50.1,
+   "arrivalAfterCrashMin": 37.3,
+   "withinGoldenHour": true,
+   "routing": "osrm-cache",
+   "mciPlan": null,
+   "reason": "Fastest hospital with every capability needed, preferring a cashless (PM-JAY / PM-RAHAT) hospital that is at most 5 min further."
+  }
+ ],
+ "dido": [
+  {
+   "id": "S01",
+   "dido20": 20.1,
+   "dido45": 45.1,
+   "dido90": 90.1
+  },
+  {
+   "id": "S02",
+   "dido20": 21.3,
+   "dido45": 46.3,
+   "dido90": 91.3
+  },
+  {
+   "id": "S04",
+   "dido20": 34.5,
+   "dido45": 59.5,
+   "dido90": 104.5
+  },
+  {
+   "id": "S06",
+   "dido20": 0,
+   "dido45": 0,
+   "dido90": 0
+  },
+  {
+   "id": "S07",
+   "dido20": 30.1,
+   "dido45": 55.1,
+   "dido90": 100.1
+  },
+  {
+   "id": "S08",
+   "dido20": 25.4,
+   "dido45": 50.4,
+   "dido90": 95.4
+  },
+  {
+   "id": "S09",
+   "dido20": null,
+   "dido45": null,
+   "dido90": null
+  },
+  {
+   "id": "S10",
+   "dido20": 22.8,
+   "dido45": 47.8,
+   "dido90": 92.8
+  },
+  {
+   "id": "S12",
+   "dido20": 25.1,
+   "dido45": 50.1,
+   "dido90": 95.1
+  }
+ ],
+ "extraction": {
+  "fields": {
+   "injured_count": {
+    "right": 11,
+    "n": 11,
+    "misses": []
+   },
+   "consciousness": {
+    "right": 12,
+    "n": 12,
+    "misses": []
+   },
+   "breathing": {
+    "right": 12,
+    "n": 12,
+    "misses": []
+   },
+   "heavy_bleeding": {
+    "right": 4,
+    "n": 4,
+    "misses": []
+   },
+   "trapped": {
+    "right": 2,
+    "n": 2,
+    "misses": []
+   },
+   "head_injury": {
+    "right": 3,
+    "n": 3,
+    "misses": []
+   }
+  },
+  "totalRight": 44,
+  "totalN": 44,
+  "falsePositives": []
+ },
+ "e2e": {
+  "url": "http://localhost:5310",
+  "rows": [
+   {
+    "id": "S01",
+    "httpMs": 1059.1,
+    "serverTotalMs": 1043.3,
+    "desk": 1060.9,
+    "hospital": 1061.3,
+    "witness": 1061.5,
+    "volunteer": 1061.9,
+    "dm": 1062.2
+   },
+   {
+    "id": "S02",
+    "httpMs": 534.7,
+    "serverTotalMs": 523.6,
+    "desk": 535.6,
+    "hospital": 535.9,
+    "witness": 536.1,
+    "volunteer": 536.7,
+    "dm": 537.7
+   },
+   {
+    "id": "S03",
+    "httpMs": 268,
+    "serverTotalMs": 263,
+    "desk": 268.6,
+    "hospital": 268.9,
+    "witness": 269.2,
+    "volunteer": 269.4,
+    "dm": 269.8
+   },
+   {
+    "id": "S04",
+    "httpMs": 520.3,
+    "serverTotalMs": 514,
+    "desk": 521,
+    "hospital": 521.2,
+    "witness": 521.4,
+    "volunteer": 521.6,
+    "dm": 521.9
+   },
+   {
+    "id": "S05",
+    "httpMs": 1047.6,
+    "serverTotalMs": 1040.9,
+    "desk": 1048.2,
+    "hospital": 1048.5,
+    "witness": 1048.7,
+    "volunteer": 1048.9,
+    "dm": 1049.3
+   },
+   {
+    "id": "S06",
+    "httpMs": 269.4,
+    "serverTotalMs": 262.6,
+    "desk": 270.2,
+    "hospital": 270.5,
+    "witness": 270.8,
+    "volunteer": 271.2,
+    "dm": 271.6
+   },
+   {
+    "id": "S07",
+    "httpMs": 516.4,
+    "serverTotalMs": 510.7,
+    "desk": 517.1,
+    "hospital": 517.5,
+    "witness": 517.8,
+    "volunteer": 518.2,
+    "dm": 518.6
+   },
+   {
+    "id": "S08",
+    "httpMs": 745.7,
+    "serverTotalMs": 741,
+    "desk": 746,
+    "hospital": 746.2,
+    "witness": 746.3,
+    "volunteer": 746.5,
+    "dm": 746.8
+   },
+   {
+    "id": "S09",
+    "httpMs": 611.9,
+    "serverTotalMs": 605.1,
+    "desk": 612.9,
+    "hospital": 613.1,
+    "witness": 613.3,
+    "volunteer": 613.5,
+    "dm": 613.7
+   },
+   {
+    "id": "S10",
+    "httpMs": 539.2,
+    "serverTotalMs": 533.2,
+    "desk": 539.6,
+    "hospital": 539.8,
+    "witness": 540,
+    "volunteer": 540.2,
+    "dm": 540.4
+   },
+   {
+    "id": "S12",
+    "httpMs": 520,
+    "serverTotalMs": 514.1,
+    "desk": 520.6,
+    "hospital": 520.8,
+    "witness": 521,
+    "volunteer": 521.1,
+    "dm": 521.3
+   }
+  ]
+ }
+}

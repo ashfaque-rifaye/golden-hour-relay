@@ -1,0 +1,293 @@
+{
+ "_about": "12 test scenarios written by the PoC author. Points are snapped to the real NH-16 geometry from OpenStreetMap by scripts/build-route-cache.mjs. Transcripts are realistic but SCRIPTED (not real calls). 'truth' is the author's labelling of what the speaker said, used to score the extractor. Non-English transcripts were drafted by the author and need native-speaker review.",
+ "scenarios": [
+  {
+   "id": "S01",
+   "title": "Two-wheeler vs truck, rider unconscious, no helmet",
+   "place": "NH-16 near Phulnakhara",
+   "lat": 20.41021,
+   "lon": 85.87997,
+   "time": "23:40",
+   "lang": "hi",
+   "channel": "voice",
+   "transcript": "भैया जल्दी आओ, फुलनाखरा के पास हाईवे पे बाइक वाला गिर गया है, ट्रक ने टक्कर मारी, हेलमेट नहीं था, सिर से खून बह रहा है, बोल नहीं रहा, होश में नहीं है, एक ही आदमी है",
+   "truth": {
+    "injured_count": 1,
+    "consciousness": "unresponsive",
+    "breathing": "unknown",
+    "heavy_bleeding": true,
+    "trapped": null,
+    "head_injury": true
+   },
+   "approx": [
+    20.41,
+    85.88
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S02",
+   "title": "Truck vs car head-on, one trapped, heavy bleeding",
+   "place": "NH-16 near Pahala",
+   "lat": 20.32986,
+   "lon": 85.88398,
+   "time": "06:10",
+   "lang": "or",
+   "channel": "voice",
+   "transcript": "ପାହାଳ ପାଖରେ ଟ୍ରକ ଆଉ କାର ମୁହାଁମୁହିଁ ଧକ୍କା ହେଇଛି, ତିନି ଜଣ ଆହତ, ଜଣେ ଗାଡ଼ି ଭିତରେ ଫସି ଯାଇଛନ୍ତି, ବହୁତ ରକ୍ତ ବାହାରୁଛି",
+   "truth": {
+    "injured_count": 3,
+    "consciousness": "unknown",
+    "breathing": "unknown",
+    "heavy_bleeding": true,
+    "trapped": true,
+    "head_injury": null
+   },
+   "approx": [
+    20.33,
+    85.8836
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S03",
+   "title": "Pedestrian struck, conscious, suspected leg fracture",
+   "place": "NH-16 Khurda bypass",
+   "lat": 20.16962,
+   "lon": 85.61917,
+   "time": "19:20",
+   "lang": "hi-Latn",
+   "channel": "tap+text",
+   "transcript": "Khurda bypass pe ek aadmi ko car ne maar diya, road cross kar raha tha, hosh mein hai, pair toot gaya lagta hai, bahut dard mein hai",
+   "truth": {
+    "injured_count": 1,
+    "consciousness": "alert",
+    "breathing": "unknown",
+    "heavy_bleeding": null,
+    "trapped": null,
+    "head_injury": null
+   },
+   "approx": [
+    20.17,
+    85.619
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S04",
+   "title": "Car rollover, two hurt, one unresponsive",
+   "place": "NH-16 near the Jatni turn",
+   "lat": 20.19931,
+   "lon": 85.66138,
+   "time": "02:15",
+   "lang": "en",
+   "channel": "112-call",
+   "transcript": "There's been a rollover near Jatni on the highway, car flipped over, two people hurt, one is not responding, the other is talking. No fire.",
+   "truth": {
+    "injured_count": 2,
+    "consciousness": "unresponsive",
+    "breathing": "unknown",
+    "heavy_bleeding": null,
+    "trapped": null,
+    "head_injury": null
+   },
+   "approx": [
+    20.2,
+    85.661
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S05",
+   "title": "Scooter skid, minor abrasions, helmet worn",
+   "place": "NH-16 Kuakhai bridge",
+   "lat": 20.30948,
+   "lon": 85.8725,
+   "time": "08:30",
+   "lang": "hi",
+   "channel": "voice",
+   "transcript": "कुआखाई पुल पर स्कूटी फिसल गई, लड़की को हाथ पैर में खरोंच है, होश में है, बात कर रही है, हेलमेट पहना था",
+   "truth": {
+    "injured_count": 1,
+    "consciousness": "alert",
+    "breathing": "unknown",
+    "heavy_bleeding": null,
+    "trapped": null,
+    "head_injury": null
+   },
+   "approx": [
+    20.31,
+    85.872
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S06",
+   "title": "Bus vs auto, five hurt, one bleeding heavily",
+   "place": "NH-16 near Khandagiri / Alugadi",
+   "lat": 20.24969,
+   "lon": 85.78387,
+   "time": "17:45",
+   "lang": "or",
+   "channel": "voice",
+   "transcript": "ଖଣ୍ଡଗିରି ଆଲୁଗଡ଼ି ପାଖରେ ବସ ଆଉ ଅଟୋ ଧକ୍କା, ପାଞ୍ଚ ଜଣ ଆହତ, ଜଣଙ୍କ ଗୋଡ଼ରୁ ବହୁତ ରକ୍ତ ବାହାରୁଛି, ସମସ୍ତେ ଚେତାରେ ଅଛନ୍ତି",
+   "truth": {
+    "injured_count": 5,
+    "consciousness": "alert",
+    "breathing": "unknown",
+    "heavy_bleeding": true,
+    "trapped": null,
+    "head_injury": null
+   },
+   "approx": [
+    20.25,
+    85.783
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S07",
+   "title": "Truck hits motorcyclist, chest injury, breathing difficulty",
+   "place": "NH-16 near Jagatpur, Cuttack",
+   "lat": 20.5109,
+   "lon": 85.93202,
+   "time": "21:05",
+   "lang": "bn",
+   "channel": "voice",
+   "transcript": "জগতপুরের কাছে ট্রাক বাইককে ধাক্কা দিয়েছে, লোকটার বুকে লেগেছে, শ্বাস নিতে কষ্ট হচ্ছে, জ্ঞান আছে",
+   "truth": {
+    "injured_count": 1,
+    "consciousness": "alert",
+    "breathing": "difficult",
+    "heavy_bleeding": null,
+    "trapped": null,
+    "head_injury": null
+   },
+   "approx": [
+    20.51,
+    85.932
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S08",
+   "title": "Night crash, almost no information",
+   "place": "NH-16 north of Jagatpur",
+   "lat": 20.54001,
+   "lon": 85.9632,
+   "time": "01:50",
+   "lang": "hi",
+   "channel": "voice",
+   "transcript": "हाईवे पे एक्सीडेंट हुआ है, अंधेरा है, कुछ दिख नहीं रहा, जल्दी भेजो",
+   "truth": {
+    "injured_count": null,
+    "consciousness": "unknown",
+    "breathing": "unknown",
+    "heavy_bleeding": null,
+    "trapped": null,
+    "head_injury": null
+   },
+   "approx": [
+    20.54,
+    85.963
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S09",
+   "title": "Child struck by lorry, head injury, vomiting, drowsy",
+   "place": "NH-16 between Jatni and Bhubaneswar",
+   "lat": 20.22874,
+   "lon": 85.7349,
+   "time": "15:10",
+   "lang": "ta",
+   "channel": "voice",
+   "transcript": "குழந்தை மேல் லாரி மோதியது, தலையில் அடிபட்டிருக்கிறது, வாந்தி எடுக்கிறது, மயக்கமாக இருக்கிறது",
+   "truth": {
+    "injured_count": 1,
+    "consciousness": "altered",
+    "breathing": "unknown",
+    "heavy_bleeding": null,
+    "trapped": null,
+    "head_injury": true
+   },
+   "approx": [
+    20.23,
+    85.733
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S10",
+   "title": "Bus overturned, 8-10 hurt, some trapped, one not breathing",
+   "place": "NH-16 near Patrapada",
+   "lat": 20.35985,
+   "lon": 85.88966,
+   "time": "04:30",
+   "lang": "hi-Latn",
+   "channel": "112-call",
+   "transcript": "bus palat gayi hai Patrapada ke paas NH16 pe, 8-10 log ghayal hain, kuch log andar fase hain, ek aadmi saans nahi le raha",
+   "truth": {
+    "injured_count": 10,
+    "consciousness": "unknown",
+    "breathing": "not_breathing",
+    "heavy_bleeding": null,
+    "trapped": true,
+    "head_injury": null
+   },
+   "approx": [
+    20.36,
+    85.89
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S11",
+   "title": "Fender-bender, nobody hurt",
+   "place": "NH-16 near Cuttack ring road",
+   "lat": 20.45001,
+   "lon": 85.8985,
+   "time": "12:00",
+   "lang": "en",
+   "channel": "tap+text",
+   "transcript": "minor accident near Cuttack, two cars bumped, nobody is hurt, just arguing",
+   "truth": {
+    "injured_count": 0,
+    "consciousness": "unknown",
+    "breathing": "unknown",
+    "heavy_bleeding": null,
+    "trapped": null,
+    "head_injury": null
+   },
+   "approx": [
+    20.45,
+    85.898
+   ],
+   "snap_m": 0
+  },
+  {
+   "id": "S12",
+   "title": "Remote stretch south of Khurda, rider unconscious with head bleed",
+   "place": "NH-16 south of Khurda",
+   "lat": 20.13954,
+   "lon": 85.59647,
+   "time": "22:30",
+   "lang": "or",
+   "channel": "voice",
+   "transcript": "ଖୋର୍ଦ୍ଧା ଦକ୍ଷିଣରେ ହାଇୱେରେ ବାଇକ ଦୁର୍ଘଟଣା, ଲୋକଟି ଚେତା ନାହିଁ, ମୁଣ୍ଡରୁ ବହୁତ ରକ୍ତ ବାହାରୁଛି",
+   "truth": {
+    "injured_count": 1,
+    "consciousness": "unresponsive",
+    "breathing": "unknown",
+    "heavy_bleeding": true,
+    "trapped": null,
+    "head_injury": true
+   },
+   "approx": [
+    20.14,
+    85.596
+   ],
+   "snap_m": 0
+  }
+ ]
+}

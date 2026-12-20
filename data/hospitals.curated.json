@@ -1,0 +1,36 @@
+{
+  "_about": "Demo corridor: NH-16 Khordha - Bhubaneswar - Cuttack (Odisha). Names and coordinates come from OpenStreetMap (osm field; ODbL). EVERY capability tag below is an ASSUMPTION by the PoC author from public descriptions of these hospitals. None was confirmed with the hospital. 'verified': false everywhere. A pilot must replace these with a verified, shift-wise readiness feed. 'trauma' uses an indicative Level I/II/III scale; Odisha's official designations (3 L-I, 4 L-II, 26 L-III per press/Lok Sabha) were not mapped to named hospitals here.",
+  "fields": {
+    "trauma": "L1 = full trauma centre (assumed), L2 = major trauma capability, L3 = stabilise and refer, none = nursing home / clinic",
+    "ct": "CT scanner available 24x7 (assumed)",
+    "neuro": "neurosurgeon on call (assumed)",
+    "ortho": "orthopaedic surgery (assumed)",
+    "surgery": "emergency general surgery / laparotomy (assumed)",
+    "blood": "in-house blood bank (assumed)",
+    "icu": "ICU / ventilator beds (assumed)",
+    "cashless": "designated for PM-JAY / Cashless Treatment of Road Accident Victims (PM-RAHAT) (assumed)"
+  },
+  "hospitals": [
+    {"id":"aiims","name":"AIIMS Bhubaneswar","short":"AIIMS BBSR","osm":"way/490265841","lat":20.2313,"lon":85.7741,"kind":"govt","trauma":"L1","ct":true,"neuro":true,"ortho":true,"surgery":true,"blood":true,"icu":true,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"scb","name":"SCB Medical College & Hospital, Cuttack","short":"SCB Cuttack","osm":"way/489218218","lat":20.4734,"lon":85.8909,"kind":"govt","trauma":"L1","ct":true,"neuro":true,"ortho":true,"surgery":true,"blood":true,"icu":true,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"capital","name":"Capital Hospital, Bhubaneswar","short":"Capital Hosp.","osm":"way/340644738","lat":20.2601,"lon":85.8227,"kind":"govt","trauma":"L2","ct":true,"neuro":false,"ortho":true,"surgery":true,"blood":true,"icu":true,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"kims","name":"KIMS (Pradyumna Bal Memorial Hospital)","short":"KIMS","osm":"node/7078964748","lat":20.3535,"lon":85.8155,"kind":"private","trauma":"L2","ct":true,"neuro":true,"ortho":true,"surgery":true,"blood":true,"icu":true,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"sum","name":"IMS & SUM Hospital","short":"SUM Hosp.","osm":"node/2445342986","lat":20.2835,"lon":85.7697,"kind":"private","trauma":"L2","ct":true,"neuro":true,"ortho":true,"surgery":true,"blood":true,"icu":true,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"apollo","name":"Apollo Hospitals Bhubaneswar","short":"Apollo","osm":"node/3777142424","lat":20.3056,"lon":85.8316,"kind":"private","trauma":"L2","ct":true,"neuro":true,"ortho":true,"surgery":true,"blood":true,"icu":true,"cashless":false,"verified":false,"lang":"en"},
+    {"id":"manipal","name":"Manipal Hospital Bhubaneswar","short":"Manipal","osm":"way/236359578","lat":20.2602,"lon":85.7775,"kind":"private","trauma":"L2","ct":true,"neuro":true,"ortho":true,"surgery":true,"blood":true,"icu":true,"cashless":false,"verified":false,"lang":"en"},
+    {"id":"hitech","name":"Hi-Tech Medical College & Hospital, Bhubaneswar","short":"Hi-Tech MCH","osm":"node/7079232145","lat":20.3039,"lon":85.8785,"kind":"private","trauma":"L3","ct":true,"neuro":false,"ortho":true,"surgery":true,"blood":true,"icu":true,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"trinity","name":"Trinity Neuro Hospital and Trauma Centre","short":"Trinity Neuro","osm":"node/7709970631","lat":20.2950,"lon":85.8397,"kind":"private","trauma":"L3","ct":true,"neuro":true,"ortho":false,"surgery":false,"blood":false,"icu":true,"cashless":false,"verified":false,"lang":"or"},
+    {"id":"khordha_dhh","name":"Khurdha District Govt Hospital","short":"Khurdha DHH","osm":"way/618312761","lat":20.1868,"lon":85.6090,"kind":"govt","trauma":"L3","ct":true,"neuro":false,"ortho":true,"surgery":true,"blood":true,"icu":false,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"unit4","name":"Unit-4 Govt. Hospital, Bhubaneswar","short":"Unit-4 Govt","osm":"way/585873952","lat":20.2799,"lon":85.8272,"kind":"govt","trauma":"L3","ct":false,"neuro":false,"ortho":false,"surgery":false,"blood":false,"icu":false,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"esi_bbsr","name":"ESI Hospital, Bhubaneswar","short":"ESI BBSR","osm":"way/466594727","lat":20.3003,"lon":85.8208,"kind":"govt","trauma":"L3","ct":false,"neuro":false,"ortho":true,"surgery":true,"blood":false,"icu":false,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"govt_patrapada","name":"Government Hospital (NH-16, north Bhubaneswar)","short":"Govt Hosp. N-BBSR","osm":"node/7701747908","lat":20.3779,"lon":85.8885,"kind":"govt","trauma":"none","ct":false,"neuro":false,"ortho":false,"surgery":false,"blood":false,"icu":false,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"rudra","name":"Rudra Hospital (Phulnakhara)","short":"Rudra Hosp.","osm":"node/7701747914","lat":20.4146,"lon":85.8797,"kind":"private","trauma":"none","ct":false,"neuro":false,"ortho":false,"surgery":false,"blood":false,"icu":false,"cashless":false,"verified":false,"lang":"or"},
+    {"id":"saikiran","name":"Sai Kiran Hospital (Phulnakhara)","short":"Sai Kiran","osm":"node/7701747930","lat":20.4137,"lon":85.8796,"kind":"private","trauma":"none","ct":false,"neuro":false,"ortho":true,"surgery":false,"blood":false,"icu":false,"cashless":false,"verified":false,"lang":"or"},
+    {"id":"city_ctc","name":"City Hospital, Cuttack","short":"City Hosp. CTC","osm":"way/489211717","lat":20.4673,"lon":85.8681,"kind":"private","trauma":"L3","ct":true,"neuro":false,"ortho":true,"surgery":true,"blood":false,"icu":true,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"ashwini_ctc","name":"Ashwini Hospital, Cuttack","short":"Ashwini CTC","osm":"way/489994956","lat":20.4738,"lon":85.8494,"kind":"private","trauma":"L2","ct":true,"neuro":true,"ortho":true,"surgery":true,"blood":true,"icu":true,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"sreeram_ctc","name":"Sreeram Hospital (Jagatpur, Cuttack)","short":"Sreeram Hosp.","osm":"node/7062480771","lat":20.5264,"lon":85.9117,"kind":"private","trauma":"none","ct":false,"neuro":false,"ortho":true,"surgery":false,"blood":false,"icu":false,"cashless":false,"verified":false,"lang":"or"},
+    {"id":"esic_ctc","name":"ESIC Hospital, Cuttack","short":"ESIC CTC","osm":"node/7710071263","lat":20.5135,"lon":85.8838,"kind":"govt","trauma":"L3","ct":false,"neuro":false,"ortho":true,"surgery":true,"blood":false,"icu":false,"cashless":true,"verified":false,"lang":"or"},
+    {"id":"sayeed","name":"Sayeed Memorial Hospital (south of Bhubaneswar)","short":"Sayeed Mem.","osm":"node/7701568109","lat":20.1548,"lon":85.7144,"kind":"private","trauma":"none","ct":false,"neuro":false,"ortho":false,"surgery":false,"blood":false,"icu":false,"cashless":false,"verified":false,"lang":"or"},
+    {"id":"kalinga_khordha","name":"Kalinga Hospital (Khordha-Bhubaneswar stretch)","short":"Kalinga Hosp. KDA","osm":"node/7701568123","lat":20.1656,"lon":85.6962,"kind":"private","trauma":"none","ct":false,"neuro":false,"ortho":true,"surgery":false,"blood":false,"icu":false,"cashless":false,"verified":false,"lang":"or"}
+  ]
+}

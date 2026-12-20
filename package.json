@@ -1,0 +1,25 @@
+{
+  "name": "golden-hour-relay",
+  "version": "0.1.0",
+  "description": "Golden Hour Relay - one crash report sets off verified volunteers, a distress translator, right-hospital-first routing and a confidential Good Samaritan reward. PoC for the IIT Madras CoERS Road Safety Hackathon 2027, Theme 3.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "bench": "node scripts/bench.mjs",
+    "test": "node scripts/test.mjs",
+    "fetch:osm": "node scripts/fetch-osm.mjs",
+    "build:routes": "node scripts/build-route-cache.mjs",
+    "ai:live": "node scripts/ai-live.mjs"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "leaflet": "^1.9.4"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+.env
+_backup*/
+*.bak-*/
+public.bak-20dec/
+server.bak-20dec/
+.vercel/
+.env.*
+!.env.example

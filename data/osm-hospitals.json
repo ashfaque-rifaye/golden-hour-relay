@@ -1,0 +1,2379 @@
+{
+ "source": "OpenStreetMap via Overpass API",
+ "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+ "fetched": "2026-12-18T17:13:55.753Z",
+ "bbox": "20.10,85.55,20.60,86.00",
+ "count": 237,
+ "hospitals": [
+  {
+   "osm": "node/2445342986",
+   "name": "IMS SUM Hospital",
+   "lat": 20.2834826,
+   "lon": 85.7696633,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/2445343009",
+   "name": "Institute of Dental Sciences",
+   "lat": 20.2828486,
+   "lon": 85.7673727,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/2928932109",
+   "name": "Lion's Eye Hospital",
+   "lat": 20.2932299,
+   "lon": 85.8114232,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/2935070101",
+   "name": "kids hospital ground",
+   "lat": 20.2442831,
+   "lon": 85.7851433,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/3134943544",
+   "name": "Zenith Clinic",
+   "lat": 20.2610038,
+   "lon": 85.7863147,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/3777142424",
+   "name": "Apollo Hospitals",
+   "lat": 20.305642,
+   "lon": 85.8316432,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": "private",
+   "beds": null
+  },
+  {
+   "osm": "node/3777142895",
+   "name": "Shree Hospitals",
+   "lat": 20.2483697,
+   "lon": 85.8415191,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/4568155198",
+   "name": "ESI Hospital",
+   "lat": 20.5423548,
+   "lon": 85.9111866,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/4568155202",
+   "name": "ARC Hospital",
+   "lat": 20.5456527,
+   "lon": 85.9039749,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/4794225133",
+   "name": "Care hospital unit 2",
+   "lat": 20.3214309,
+   "lon": 85.8128616,
+   "emergency": "yes",
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/5858016552",
+   "name": "SAI SANJIBANI HOSPITAL",
+   "lat": 20.1819728,
+   "lon": 85.6114878,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/5885220473",
+   "name": "CDMO OFFICE KHURDHA",
+   "lat": 20.185905,
+   "lon": 85.6200811,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/5896490959",
+   "name": "SHOUTH CITY HOHPITAL",
+   "lat": 20.1638859,
+   "lon": 85.6116939,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7048463726",
+   "name": "Chanakya Hospital",
+   "lat": 20.4685247,
+   "lon": 85.8934267,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7051098081",
+   "name": "Jagannath Hospital",
+   "lat": 20.2899524,
+   "lon": 85.8448559,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7051124622",
+   "name": "Jagannath Seva Sadan",
+   "lat": 20.2605818,
+   "lon": 85.8372905,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7051222587",
+   "name": "Susruta Hospital",
+   "lat": 20.4665378,
+   "lon": 85.8835921,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7051296367",
+   "name": "Millenium Hospitals Private Limited",
+   "lat": 20.2859719,
+   "lon": 85.807323,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7051329498",
+   "name": "Moon Hospitals Pvt. Ltd.",
+   "lat": 20.4637933,
+   "lon": 85.9109704,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7053681974",
+   "name": "Lions Eye Hospital, Khordha",
+   "lat": 20.293277,
+   "lon": 85.8117187,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7053682407",
+   "name": "Lilima Hospital and Research Centre",
+   "lat": 20.4671268,
+   "lon": 85.8841207,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7053772988",
+   "name": "Sanjeevani Medicare",
+   "lat": 20.2322348,
+   "lon": 85.8414093,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7053773770",
+   "name": "Sanjukta Curatives",
+   "lat": 20.4644347,
+   "lon": 85.886573,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7053878070",
+   "name": "Shakti Hospital",
+   "lat": 20.4640201,
+   "lon": 85.9105569,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7053891246",
+   "name": "Shanti Memorial Hospital, Cuttack",
+   "lat": 20.4690889,
+   "lon": 85.8829538,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7059164419",
+   "name": "Matrenity Care Hospital",
+   "lat": 20.2943263,
+   "lon": 85.8441536,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7059175549",
+   "name": "Medi-Era Hospitals and Research Institute",
+   "lat": 20.4709868,
+   "lon": 85.8963702,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7059199672",
+   "name": "Shree Maa Hospital",
+   "lat": 20.4768164,
+   "lon": 85.8857077,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7062152957",
+   "name": "Utkal Ayurveda Pratisthan",
+   "lat": 20.2654456,
+   "lon": 85.8330927,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7062208483",
+   "name": "Ultra Hospital & Diagnostic Center",
+   "lat": 20.4970583,
+   "lon": 85.9339921,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7062480771",
+   "name": "Sreeram Hospital",
+   "lat": 20.526363,
+   "lon": 85.9116998,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7068378002",
+   "name": "Sabarmati General Hospital And Research Centre",
+   "lat": 20.4652665,
+   "lon": 85.9129316,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7068378015",
+   "name": "Riverine Hospital",
+   "lat": 20.4744044,
+   "lon": 85.8294729,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7068838455",
+   "name": "Government Hospital, Athagarh",
+   "lat": 20.5198351,
+   "lon": 85.6376597,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7068857111",
+   "name": "Sub-divisional Hospital, Athagarh",
+   "lat": 20.5195465,
+   "lon": 85.6375517,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": "government",
+   "beds": null
+  },
+  {
+   "osm": "node/7068857140",
+   "name": "Satayu Hospital and Diabetic Research Centre",
+   "lat": 20.2635981,
+   "lon": 85.8467915,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7068857191",
+   "name": "Sai Sanjibani Hospital",
+   "lat": 20.454928,
+   "lon": 85.9152906,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7078964748",
+   "name": "Pradyumna Bal Memorial Hospital (Kalinga Inst Of Medical Sciences)",
+   "lat": 20.3534661,
+   "lon": 85.8154891,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7078978769",
+   "name": "Sun Hospital Pvt Ltd",
+   "lat": 20.4804245,
+   "lon": 85.8588966,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7078978783",
+   "name": "The Child",
+   "lat": 20.4670963,
+   "lon": 85.8879021,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7078980206",
+   "name": "Health Care Nurshing Home",
+   "lat": 20.4607509,
+   "lon": 85.8875714,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7078980384",
+   "name": "Sonar Hospital",
+   "lat": 20.4646523,
+   "lon": 85.8864261,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7078980398",
+   "name": "Melvin Jones Lions Eye Hospital",
+   "lat": 20.482097,
+   "lon": 85.8566401,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7079057896",
+   "name": "Sparsh Hospital & Critical Care Pvt. Ltd.",
+   "lat": 20.2953994,
+   "lon": 85.8433176,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7079057923",
+   "name": "Sriram Hospital",
+   "lat": 20.4744051,
+   "lon": 85.9012642,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7079216286",
+   "name": "Good Luck Hospital Pvt Ltd",
+   "lat": 20.4752569,
+   "lon": 85.8866412,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7079216302",
+   "name": "Spandan Hospital and Research Centre, Cuttack",
+   "lat": 20.4676717,
+   "lon": 85.8810851,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7079232000",
+   "name": "Health Line",
+   "lat": 20.4665773,
+   "lon": 85.8874713,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7079232025",
+   "name": "Annapurnanursing Homeand Disgonstic Centre",
+   "lat": 20.4767277,
+   "lon": 85.8893082,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7079232145",
+   "name": "Hi Tech Medical College, Bhubaneswar",
+   "lat": 20.3039069,
+   "lon": 85.87846,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7079268142",
+   "name": "Hemlata Hospitals and Research Centre",
+   "lat": 20.3159425,
+   "lon": 85.8168758,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7081521239",
+   "name": "Om Suvam Hospital",
+   "lat": 20.4683803,
+   "lon": 85.8928362,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7081521244",
+   "name": "Padhi Medical and Research Centre",
+   "lat": 20.4746928,
+   "lon": 85.8880471,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7081521249",
+   "name": "Padma Hospital",
+   "lat": 20.2718248,
+   "lon": 85.8493111,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7081521254",
+   "name": "HCG Panda Cancer Hospital",
+   "lat": 20.3872408,
+   "lon": 85.8866879,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7081686541",
+   "name": "Ayush Hospital",
+   "lat": 20.2961441,
+   "lon": 85.8341166,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7081686566",
+   "name": "Lv Prasad Eye Institute",
+   "lat": 20.3464101,
+   "lon": 85.8161745,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7081686574",
+   "name": "M. M. Medicare",
+   "lat": 20.4503739,
+   "lon": 85.9021106,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7081842631",
+   "name": "Deepak Clinic And Nursing Home",
+   "lat": 20.2922322,
+   "lon": 85.8447242,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7081843195",
+   "name": "Bibhuti Bhusan Memorial Dental Hospital and Research Center",
+   "lat": 20.469944,
+   "lon": 85.888424,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7081843200",
+   "name": "Neelachal Hospital Pvt Ltd - Bhubaneshwar",
+   "lat": 20.2707865,
+   "lon": 85.8454296,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085146034",
+   "name": "Department Of Cardiology",
+   "lat": 20.4711931,
+   "lon": 85.8931338,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085203023",
+   "name": "Prime Hopital",
+   "lat": 20.4487426,
+   "lon": 85.8943778,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085358079",
+   "name": "Annapurna Memorial Hospital",
+   "lat": 20.2464631,
+   "lon": 85.836615,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085410058",
+   "name": "Cuttack Laparoscopic Hospital",
+   "lat": 20.4524972,
+   "lon": 85.8856477,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085479263",
+   "name": "Kar Vision Eye Hospital",
+   "lat": 20.2797771,
+   "lon": 85.8442306,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085481899",
+   "name": "Add Hospital Pvt Ltd",
+   "lat": 20.4679556,
+   "lon": 85.8952377,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085481906",
+   "name": "Aditya Ashwini Hospital",
+   "lat": 20.3302101,
+   "lon": 85.8224773,
+   "emergency": "yes",
+   "speciality": "general",
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085652269",
+   "name": "Westend Hospital",
+   "lat": 20.4769432,
+   "lon": 85.8415217,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085654900",
+   "name": "Devi Nursing Home",
+   "lat": 20.4694888,
+   "lon": 85.8958617,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085654967",
+   "name": "CHC, Haladia",
+   "lat": 20.2782122,
+   "lon": 85.5720935,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085703183",
+   "name": "Kanungo Insitute Of Diabetes Specialities",
+   "lat": 20.2450522,
+   "lon": 85.7851317,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085744413",
+   "name": "Prachi Institute of mother and child care",
+   "lat": 20.4766667,
+   "lon": 85.8316158,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7085744484",
+   "name": "Vision Care Eye Hospital",
+   "lat": 20.284683,
+   "lon": 85.8496208,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7087304400",
+   "name": "Bhagatpur Medical",
+   "lat": 20.5814896,
+   "lon": 85.9746406,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7087304436",
+   "name": "Ananta Jyot Eye Hospital",
+   "lat": 20.3149112,
+   "lon": 85.8216242,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7087304446",
+   "name": "Bhubaneswar Medical Research Institute and Nursing Home",
+   "lat": 20.3219121,
+   "lon": 85.8198577,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7087305348",
+   "name": "Drishti Eye care",
+   "lat": 20.4763157,
+   "lon": 85.8858935,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7087641247",
+   "name": "Sadguru Medical And Research Centre Pvt Ltd",
+   "lat": 20.4951811,
+   "lon": 85.9323419,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7206421468",
+   "name": "Hosp. Nuabanta",
+   "lat": 20.3688686,
+   "lon": 85.8573443,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7208902737",
+   "name": "Goverment hospital,Bhingarpur",
+   "lat": 20.2610963,
+   "lon": 85.9312767,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7210922180",
+   "name": "Chandralaya Hospital",
+   "lat": 20.4727538,
+   "lon": 85.8734912,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7211674878",
+   "name": "Government Hospital, Mangarajpur",
+   "lat": 20.5995674,
+   "lon": 85.8886121,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7212038213",
+   "name": "Secretariate Zonal Dispensary",
+   "lat": 20.2739449,
+   "lon": 85.8384629,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7213903856",
+   "name": "Government Hospital, Pipli",
+   "lat": 20.108828,
+   "lon": 85.8343748,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7213919111",
+   "name": "Leprosy Home & Hospital",
+   "lat": 20.4609344,
+   "lon": 85.9180406,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7214144390",
+   "name": "Government Hospital, Harirajpur",
+   "lat": 20.1482602,
+   "lon": 85.7398669,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7239476217",
+   "name": "Government Hospital, Jagiapada",
+   "lat": 20.4523096,
+   "lon": 85.5600791,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568080",
+   "name": "Sai Saburi Hospitals Private Hospital",
+   "lat": 20.1982244,
+   "lon": 85.8921327,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568085",
+   "name": "Janani Hospital",
+   "lat": 20.2169039,
+   "lon": 85.8524348,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568089",
+   "name": "Nature Tech Hospital",
+   "lat": 20.163507,
+   "lon": 85.612234,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568090",
+   "name": "South City Hospital",
+   "lat": 20.1889538,
+   "lon": 85.6065486,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568094",
+   "name": "Government Ayurvedic Hospital",
+   "lat": 20.1936121,
+   "lon": 85.8991655,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568097",
+   "name": "Arogya Hospital",
+   "lat": 20.1879592,
+   "lon": 85.6068587,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568099",
+   "name": "Muncipal Hospital",
+   "lat": 20.2309511,
+   "lon": 85.8420358,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568100",
+   "name": "Jeevan Jyoti Hospital",
+   "lat": 20.1660589,
+   "lon": 85.6132876,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568107",
+   "name": "Arogya Hospital",
+   "lat": 20.184809,
+   "lon": 85.6130646,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568109",
+   "name": "Sayeed Memorial Hospital",
+   "lat": 20.1547876,
+   "lon": 85.7143998,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568119",
+   "name": "Parkland Hospital",
+   "lat": 20.1750608,
+   "lon": 85.6201713,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568122",
+   "name": "Central Hospital",
+   "lat": 20.1111184,
+   "lon": 85.8326456,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568123",
+   "name": "Kalinga Hospital",
+   "lat": 20.1656173,
+   "lon": 85.6962338,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568125",
+   "name": "Sara Hospital",
+   "lat": 20.2349312,
+   "lon": 85.8429377,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568133",
+   "name": "Nandighosa Hospital",
+   "lat": 20.1892124,
+   "lon": 85.6085517,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568138",
+   "name": "Sara Gastro & Laparoscopic Hospital",
+   "lat": 20.2375006,
+   "lon": 85.840364,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568143",
+   "name": "C.J.M Hospital",
+   "lat": 20.189109,
+   "lon": 85.607015,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568149",
+   "name": "Omm Subham Hospital",
+   "lat": 20.1901739,
+   "lon": 85.6098915,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701568158",
+   "name": "Sahajog Hospital",
+   "lat": 20.1818655,
+   "lon": 85.6120109,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701747907",
+   "name": "S S Hospital",
+   "lat": 20.5213271,
+   "lon": 85.6387509,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701747908",
+   "name": "Government Hospital",
+   "lat": 20.3778991,
+   "lon": 85.8884547,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701747911",
+   "name": "BBS Health Care Hospital",
+   "lat": 20.2476984,
+   "lon": 85.9870827,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701747914",
+   "name": "Rudra Hospital",
+   "lat": 20.4145623,
+   "lon": 85.8797351,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701747918",
+   "name": "NDRF Hospital",
+   "lat": 20.4331514,
+   "lon": 85.7737423,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701747920",
+   "name": "Welfare Hospital",
+   "lat": 20.4541843,
+   "lon": 85.5613201,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701747921",
+   "name": "Olatpur Hospital",
+   "lat": 20.241071,
+   "lon": 85.987985,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701747930",
+   "name": "Sai Kiran Hospital",
+   "lat": 20.4137204,
+   "lon": 85.8796058,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701747940",
+   "name": "Ayurvedic Hospital",
+   "lat": 20.4561407,
+   "lon": 85.5528181,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7701747944",
+   "name": "Laxmi Hospital",
+   "lat": 20.4147646,
+   "lon": 85.8587099,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755694",
+   "name": "Shrushti Hospital",
+   "lat": 20.2624874,
+   "lon": 85.7955432,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755697",
+   "name": "Government Ayurvedic Hospital",
+   "lat": 20.260842,
+   "lon": 85.787017,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755704",
+   "name": "Eye Hospital",
+   "lat": 20.3519588,
+   "lon": 85.8265447,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755707",
+   "name": "Advanced Eye Care Hospital",
+   "lat": 20.278541,
+   "lon": 85.7948213,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755713",
+   "name": "Bhubaneshwar Hospital",
+   "lat": 20.3339609,
+   "lon": 85.8097418,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755715",
+   "name": "Baidyanath Memorial Hospital",
+   "lat": 20.342354,
+   "lon": 85.823371,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755718",
+   "name": "Pen Hospital",
+   "lat": 20.3474462,
+   "lon": 85.824008,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755720",
+   "name": "ECOS Rotary Royal Eye Hospital",
+   "lat": 20.358408,
+   "lon": 85.831932,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755721",
+   "name": "L V Prasad Eye Hospital",
+   "lat": 20.3510921,
+   "lon": 85.8252999,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755724",
+   "name": "Chandrasekharpur Hospital",
+   "lat": 20.3294222,
+   "lon": 85.8177743,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755726",
+   "name": "Gastro and Kidney Hospital",
+   "lat": 20.324962,
+   "lon": 85.8202648,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755730",
+   "name": "Netralaya Eye Hospital",
+   "lat": 20.3149518,
+   "lon": 85.8214376,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755731",
+   "name": "Health Point Hospital",
+   "lat": 20.3257458,
+   "lon": 85.8191438,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755732",
+   "name": "Apex Hospital and Maternity Centre",
+   "lat": 20.2730944,
+   "lon": 85.7986267,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755734",
+   "name": "Vision Care Eye Hospital",
+   "lat": 20.3642234,
+   "lon": 85.7971041,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755738",
+   "name": "Utkal Hospital",
+   "lat": 20.3227673,
+   "lon": 85.8004875,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755742",
+   "name": "Central Hospital",
+   "lat": 20.3211842,
+   "lon": 85.8355564,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755743",
+   "name": "Government Hospital",
+   "lat": 20.3286739,
+   "lon": 85.8180427,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755745",
+   "name": "Maxfort Hospital",
+   "lat": 20.339782,
+   "lon": 85.821066,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755746",
+   "name": "Baramunda Hospital",
+   "lat": 20.272165,
+   "lon": 85.802735,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755749",
+   "name": "City Primary Hospital",
+   "lat": 20.328592,
+   "lon": 85.838564,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755755",
+   "name": "Government Hospital",
+   "lat": 20.3302566,
+   "lon": 85.814219,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755759",
+   "name": "Baramunda Homeopathy Hospital",
+   "lat": 20.2670943,
+   "lon": 85.7994011,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755761",
+   "name": "Rotary Eye Hospital",
+   "lat": 20.3577862,
+   "lon": 85.8329288,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755763",
+   "name": "Sun Hospital Information Centre",
+   "lat": 20.332058,
+   "lon": 85.8185398,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755768",
+   "name": "Ayurprakruthi Ayurveda Hospital",
+   "lat": 20.260142,
+   "lon": 85.785748,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709755769",
+   "name": "Mamata Hospital",
+   "lat": 20.3216263,
+   "lon": 85.8175039,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970631",
+   "name": "Trinity Neuro Hospital and Trauma Centre",
+   "lat": 20.2950416,
+   "lon": 85.8397433,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970637",
+   "name": "Dr. Agarwal's Eye Hospital",
+   "lat": 20.2870276,
+   "lon": 85.8465823,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970640",
+   "name": "Satyam Hospital",
+   "lat": 20.2590446,
+   "lon": 85.8366439,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970642",
+   "name": "Gastro and Kidney Care Hospital",
+   "lat": 20.2878308,
+   "lon": 85.8106459,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970648",
+   "name": "Lath ENT Centre",
+   "lat": 20.2814711,
+   "lon": 85.8554075,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970654",
+   "name": "Sunshine Hospital",
+   "lat": 20.2690649,
+   "lon": 85.8483738,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970657",
+   "name": "Astang Ayurvedic Hospital",
+   "lat": 20.241578,
+   "lon": 85.806084,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970658",
+   "name": "Global Hospital",
+   "lat": 20.2727519,
+   "lon": 85.835778,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970660",
+   "name": "ASG Eye Hospital",
+   "lat": 20.2746478,
+   "lon": 85.8456043,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970662",
+   "name": "Global Health Care",
+   "lat": 20.2609261,
+   "lon": 85.838825,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970665",
+   "name": "National City Medical",
+   "lat": 20.2813207,
+   "lon": 85.8480983,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970667",
+   "name": "Sanjeevani Panchakarma Center and Piles Clinic",
+   "lat": 20.2873182,
+   "lon": 85.8593787,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970675",
+   "name": "Santosh Memorial Hospital and Rehabilitation Centre",
+   "lat": 20.2983865,
+   "lon": 85.8201822,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970677",
+   "name": "Power Hospital",
+   "lat": 20.2940895,
+   "lon": 85.8365902,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970678",
+   "name": "Vikash Hospital",
+   "lat": 20.2581158,
+   "lon": 85.8461782,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970679",
+   "name": "Amri Hospitals",
+   "lat": 20.2880923,
+   "lon": 85.8466525,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970682",
+   "name": "Government Hospital",
+   "lat": 20.246205,
+   "lon": 85.8081203,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970685",
+   "name": "Shharc Homeopathy Hospital",
+   "lat": 20.2825278,
+   "lon": 85.8574992,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970693",
+   "name": "Sundarpada Hospital",
+   "lat": 20.2319766,
+   "lon": 85.8156911,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970695",
+   "name": "Laxmi Hospital",
+   "lat": 20.2364792,
+   "lon": 85.8130762,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970700",
+   "name": "Ananya Hospital",
+   "lat": 20.2610106,
+   "lon": 85.8513634,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970704",
+   "name": "Police Hospital",
+   "lat": 20.2937411,
+   "lon": 85.8259064,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970706",
+   "name": "Shishu Bhavan Hospital",
+   "lat": 20.2545983,
+   "lon": 85.8320433,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970708",
+   "name": "Government Ayurvedic Hospital",
+   "lat": 20.2525266,
+   "lon": 85.8380208,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970718",
+   "name": "Government Hospital",
+   "lat": 20.294308,
+   "lon": 85.81368,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7709970720",
+   "name": "Satyam Hospital",
+   "lat": 20.2973352,
+   "lon": 85.8165439,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071249",
+   "name": "ESI Hospital",
+   "lat": 20.5437884,
+   "lon": 85.9043817,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071250",
+   "name": "Royal Hospital",
+   "lat": 20.4922584,
+   "lon": 85.8397225,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071251",
+   "name": "Sai Shraddha Hospital",
+   "lat": 20.4590717,
+   "lon": 85.911077,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071252",
+   "name": "Parvati Nursing Home",
+   "lat": 20.4703742,
+   "lon": 85.8966969,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071253",
+   "name": "Ama Clinic",
+   "lat": 20.4746939,
+   "lon": 85.8394911,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071256",
+   "name": "Nilachala Hospital",
+   "lat": 20.4829839,
+   "lon": 85.8177239,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071257",
+   "name": "Poly Hospital",
+   "lat": 20.484799,
+   "lon": 85.8479195,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071258",
+   "name": "Blue Line Hospital",
+   "lat": 20.4758085,
+   "lon": 85.8522216,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071259",
+   "name": "Nityananda Hospital",
+   "lat": 20.4577343,
+   "lon": 85.8929329,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071260",
+   "name": "Nigam Hospital",
+   "lat": 20.4662253,
+   "lon": 85.8841867,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071261",
+   "name": "Das Hospital",
+   "lat": 20.4669683,
+   "lon": 85.8836601,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071263",
+   "name": "ESIC Hospital",
+   "lat": 20.5134735,
+   "lon": 85.8837584,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071266",
+   "name": "Krishna Hospital",
+   "lat": 20.4479268,
+   "lon": 85.8970702,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071267",
+   "name": "South Point Hospital",
+   "lat": 20.4511046,
+   "lon": 85.8862619,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071270",
+   "name": "SaiSonali Hospital",
+   "lat": 20.4543479,
+   "lon": 85.8891888,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071273",
+   "name": "Mahapatra Hospital",
+   "lat": 20.4669352,
+   "lon": 85.8829999,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071274",
+   "name": "Asha Nursing Home",
+   "lat": 20.4968296,
+   "lon": 85.9152362,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071276",
+   "name": "Lipsa Hospital",
+   "lat": 20.4495715,
+   "lon": 85.9002339,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071278",
+   "name": "Riverine Hospital",
+   "lat": 20.4724111,
+   "lon": 85.8402561,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071281",
+   "name": "Sai Kalinga Hospital",
+   "lat": 20.4642442,
+   "lon": 85.8880769,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071282",
+   "name": "Janasevak Hospital",
+   "lat": 20.5282294,
+   "lon": 85.91627,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071283",
+   "name": "Barsha Hospital",
+   "lat": 20.4587732,
+   "lon": 85.8876466,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071284",
+   "name": "Swastik Hospital",
+   "lat": 20.4606892,
+   "lon": 85.8885512,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071285",
+   "name": "Mahima Nursing Home",
+   "lat": 20.4625792,
+   "lon": 85.890757,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071288",
+   "name": "Children Hospital",
+   "lat": 20.463278,
+   "lon": 85.8829823,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071289",
+   "name": "Geeta Memorial Hospital",
+   "lat": 20.4764109,
+   "lon": 85.8996396,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071291",
+   "name": "Silicon Nursing Home",
+   "lat": 20.4519283,
+   "lon": 85.901592,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071292",
+   "name": "Kidy Care Hospital",
+   "lat": 20.485019,
+   "lon": 85.851095,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071298",
+   "name": "Police Hospital",
+   "lat": 20.4841221,
+   "lon": 85.8454459,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071301",
+   "name": "Unique Hospital",
+   "lat": 20.5106791,
+   "lon": 85.9145977,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071302",
+   "name": "Shifa Hospital",
+   "lat": 20.4893857,
+   "lon": 85.8520597,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071303",
+   "name": "Sarp Hospital",
+   "lat": 20.4674866,
+   "lon": 85.8854148,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071305",
+   "name": "Sriram Hospital",
+   "lat": 20.4745095,
+   "lon": 85.9016874,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071306",
+   "name": "Sai Hospital",
+   "lat": 20.4584269,
+   "lon": 85.8725688,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071310",
+   "name": "Ashwini Hospital",
+   "lat": 20.4504653,
+   "lon": 85.889518,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071311",
+   "name": "Swetha Hospital",
+   "lat": 20.4684006,
+   "lon": 85.8843883,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/7710071312",
+   "name": "Railway Hospital",
+   "lat": 20.4646133,
+   "lon": 85.8987227,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/8870030863",
+   "name": "AIIMS Hospital",
+   "lat": 20.2317351,
+   "lon": 85.7736749,
+   "emergency": "no",
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/8870030865",
+   "name": "Vivekananda Hospital",
+   "lat": 20.2792952,
+   "lon": 85.8002264,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/11691500034",
+   "name": "NURSING HOME",
+   "lat": 20.4668942,
+   "lon": 85.8971509,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/11691543911",
+   "name": "DR AGARWAL SKINCARE",
+   "lat": 20.470154,
+   "lon": 85.8962423,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/11691668230",
+   "name": "Dr. S Rajkumar Clinic",
+   "lat": 20.4779549,
+   "lon": 85.8799931,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/11742919629",
+   "name": "SANGAM MEDICINES",
+   "lat": 20.4689886,
+   "lon": 85.8897778,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/11742921120",
+   "name": "MEDPLUS",
+   "lat": 20.4683178,
+   "lon": 85.8959037,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/11742948991",
+   "name": "BP LABS",
+   "lat": 20.4726723,
+   "lon": 85.8861251,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/11742949134",
+   "name": "NEW LIFE",
+   "lat": 20.4740988,
+   "lon": 85.8878319,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/11742968419",
+   "name": "VLCC BEAUTY",
+   "lat": 20.4764829,
+   "lon": 85.8815807,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "node/13546459613",
+   "name": "IGKC Multispecialty Hospital",
+   "lat": 20.2743362,
+   "lon": 85.7640308,
+   "emergency": null,
+   "speciality": "gastroenterology",
+   "operator_type": "private",
+   "beds": null
+  },
+  {
+   "osm": "node/14040461150",
+   "name": "Genesis Healing Centre",
+   "lat": 20.3633402,
+   "lon": 85.8262366,
+   "emergency": "no",
+   "speciality": "de-addiction;rehabilitation;addiction_treatment",
+   "operator_type": "ngo",
+   "beds": null
+  },
+  {
+   "osm": "way/236359578",
+   "name": "Manipal Hospital Bhubaneswar",
+   "lat": 20.2601832,
+   "lon": 85.7774817,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/289339580",
+   "name": "SWARNA HOSPITAL",
+   "lat": 20.2994548,
+   "lon": 85.8206759,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/289349935",
+   "name": "Kalinga Hospital",
+   "lat": 20.3132881,
+   "lon": 85.8186217,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/292410137",
+   "name": "Dr. Agarwal's Eye Hospital",
+   "lat": 20.4483604,
+   "lon": 85.8985369,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/340644738",
+   "name": "Capital Hospital (Bhubaneswar)",
+   "lat": 20.2601247,
+   "lon": 85.8227126,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/466594727",
+   "name": "ESI Hospital",
+   "lat": 20.3003264,
+   "lon": 85.8208004,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/489211717",
+   "name": "City Hospital, Cuttack",
+   "lat": 20.4673306,
+   "lon": 85.8681075,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/489218218",
+   "name": "Srirama Chandra Bhanja Medical College and Hospital",
+   "lat": 20.4734234,
+   "lon": 85.8909496,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/489994956",
+   "name": "Ashwini Hospital",
+   "lat": 20.4737608,
+   "lon": 85.8494357,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/489998729",
+   "name": "Jpm Rotary Eye Hospital and Research Institute",
+   "lat": 20.4735302,
+   "lon": 85.8461153,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/490265841",
+   "name": "AIIMS, Bhubaneswar",
+   "lat": 20.2312541,
+   "lon": 85.7740685,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/585873952",
+   "name": "Unit-4 Govt. Hospital",
+   "lat": 20.2798851,
+   "lon": 85.8271871,
+   "emergency": "yes",
+   "speciality": "general;paediatrics;gynaecology;emergency",
+   "operator_type": "public",
+   "beds": null
+  },
+  {
+   "osm": "way/618312761",
+   "name": "KHURDHA DISTRICT GOVT HOSPITAL",
+   "lat": 20.1867976,
+   "lon": 85.6089896,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/619940387",
+   "name": "EYE HOSPITAL",
+   "lat": 20.1856795,
+   "lon": 85.6098834,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/1139255374",
+   "name": "Sara Gastro & Laparoscopic Hospital",
+   "lat": 20.2539844,
+   "lon": 85.8458422,
+   "emergency": "no",
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/1344840197",
+   "name": "Railway Hospital",
+   "lat": 20.1529319,
+   "lon": 85.7038065,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/1428305062",
+   "name": "Munna medicine store",
+   "lat": 20.239965,
+   "lon": 85.8332946,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  },
+  {
+   "osm": "way/1428930775",
+   "name": "Baimundi Nursing Home",
+   "lat": 20.4858924,
+   "lon": 85.8398785,
+   "emergency": null,
+   "speciality": null,
+   "operator_type": null,
+   "beds": null
+  }
+ ]
+}

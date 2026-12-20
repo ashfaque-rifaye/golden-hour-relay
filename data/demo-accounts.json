@@ -1,0 +1,48 @@
+{
+  "_note": "Demo sign-in, not production auth. Fictional numbers: no SMS is sent. In demo mode the one-time code is shown on screen. No passwords exist.",
+  "accounts": [
+    {
+      "phone": "+919999900000",
+      "username": "presenter",
+      "name": "Demo presenter (all role screens)",
+      "roles": [
+        "volunteer",
+        "desk",
+        "hospital",
+        "dm"
+      ]
+    },
+    {
+      "phone": "+919999900001",
+      "username": "volunteer.ravi",
+      "name": "Ravi K. (simulated volunteer)",
+      "roles": [
+        "volunteer"
+      ]
+    },
+    {
+      "phone": "+919999900002",
+      "username": "desk.khurda",
+      "name": "Desk officer (demo)",
+      "roles": [
+        "desk"
+      ]
+    },
+    {
+      "phone": "+919999900003",
+      "username": "hospital.scb",
+      "name": "SCB emergency desk (demo)",
+      "roles": [
+        "hospital"
+      ]
+    },
+    {
+      "phone": "+919999900004",
+      "username": "dm.khordha",
+      "name": "District office (demo)",
+      "roles": [
+        "dm"
+      ]
+    }
+  ]
+}
