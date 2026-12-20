@@ -1,7 +1,9 @@
-# Golden Hour Relay: idea document
+# Raahat: idea document
+
+*Help on the way, in the first hour.* (Formerly Golden Hour Relay.)
 
 **IIT Madras CoERS Road Safety Hackathon 2027 · Theme 3: Emergency care that saves crash victims**
-Team: **Stormbreakers** (solo entry) · Stage: **working proof of concept** (local web app, five live role screens, tests and benchmark in the repo)
+Team: **Stormbreakers** (solo entry) · Stage: **working app, live online** (https://golden-hour-relay.vercel.app; six live screens, 121 tests and a benchmark in the repo)
 
 ---
 
@@ -17,12 +19,18 @@ After a highway crash in India, the first 10–20 minutes are lost. Nobody train
 
 ## 3. Proposed solution
 
-**One report, from anyone, in any supported language, sets off four things automatically:**
+**Help can start in two ways:**
 
-1. **Verified volunteers within 3 km are alerted.** NSS/NCC cadets, Aapda Mitras, nurses, pharmacists and dhaba owners get the location, a real-road route and ETA, what to bring, and first-aid cards in their own language.
-2. **Distress translator.** The witness's voice note (Hindi, Odia, Bengali, Tamil, Telugu, English or Hinglish) becomes structured facts: injured count, consciousness, breathing, bleeding, trapped, head or chest injury, vehicles. Every screen (volunteer, 108/112, hospital) sees those facts in its own language.
-3. **Right hospital first.** A D-Call-Net-*style* severity score turns the facts into needed capabilities (CT, neurosurgery, ICU, blood bank, emergency surgery, trauma-centre level). The relay picks the fastest hospital on real roads that has *all* of them inside the golden hour, prefers PM-JAY / PM-RAHAT cashless hospitals, and sends that hospital a pre-alert with ETA and summary.
-4. **Confidential helper protection and reward.** The helper's identity is encrypted in a vault held by the District Magistrate's office. Police and 112 see only "verified Good Samaritan GS-XXXX-XX". A tamper-evident evidence chain (report time, GPS, volunteer arrival, handover, hospital admission) pre-fills the Rah-Veer ₹25,000 claim. Identity is released only to the District Appraisal Committee, with a logged reason.
+- **The rider's own phone or watch.** Raahat notices when you are travelling and switches itself on. If the phone or a watch feels a hard crash or fall, it asks "Are you okay?" with a 15-second countdown. With no answer, it sends the alert itself: location, speed before impact, impact force, live heart rate from the watch, battery, blood group, allergies and family contacts. It keeps sending heart rate and location every few seconds.
+  - **No signal?** It saves the alert and sends it the moment any signal returns. It sends an SMS to 112 and the family, because SMS often works when data doesn't. In the phone app it also passes the alert over Bluetooth to nearby phones running Raahat, which forward it when they reach a network. (The web demo shows how that would look; a browser can't use Bluetooth this way.)
+- **A bystander.** No account and no forms: speak or type in your own language, add up to 3 photos (resized on the phone, location data stripped), and the location is tagged automatically.
+
+**Either way, four things happen at once:**
+
+1. **Trained volunteers within 3 km are alerted.** NSS/NCC cadets, Aapda Mitras, nurses, pharmacists and dhaba owners get the location, a real-road route and ETA, what to bring, and first-aid cards in their own language.
+2. **Facts in any language.** The witness's voice note (Hindi, Odia, Bengali, Tamil, Telugu, English or Hinglish) becomes clear facts: injured count, consciousness, breathing, bleeding, trapped, head or chest injury, vehicles. Every screen (volunteer, 108/112, hospital) sees those facts in its own language.
+3. **Right hospital first.** A D-Call-Net-*style* severity score turns the facts into needed capabilities (CT, neurosurgery, ICU, blood bank, emergency surgery, trauma-centre level). The relay picks the fastest hospital on real roads that has *all* of them inside the golden hour, prefers PM-JAY / PM-RAHAT cashless hospitals, and sends that hospital a heads-up with the facts, photos and live vitals. The hospital taps **Send ambulance**, and the rider's phone shows the arrival time.
+4. **The helper is protected and rewarded.** The helper's name is encrypted and held by the District Magistrate's office. Police and 112 see only a helper number. A record that can't be quietly changed (report time, GPS, volunteer arrival, handover, hospital admission) fills in the ₹25,000 Rah-Veer reward form. The name is shown only to the district committee that approves the reward, and every look is recorded.
 
 **AI and voice (live in the prototype):**
 - **Rules first.** A rules engine extracts the facts and sends the alerts in milliseconds, offline if needed.
@@ -33,8 +41,9 @@ After a highway crash in India, the first 10–20 minutes are lost. Nobody train
 
 ## 4. Novelty: what is new compared with today
 
-- Each piece exists somewhere: volunteer responders for cardiac arrest (HeartRunner, GoodSAM), EMS translation (Japan's Kyukyu VoiceTra), severity-based dispatch (Japan's D-Call Net), confidential informant codes (India's Income Tax informant scheme). **Nobody links them into one automatic chain triggered by a single bystander report, and nobody in India or abroad adds the confidential-reward layer.**
-- It is **not an SOS app**. "Crash alert + nearest hospital" already won the CoERS BIMSTEC hackathon (RoadSoS). Our differences are *which* hospital (the right one, with the minutes justified on real roads), *who* arrives first (verified volunteers with language-matched first aid), and *why people help* (protection and a pre-filled reward).
+- **Help that starts itself and survives no signal.** Phones and watches already detect crashes, but they call a number; they don't pick the hospital that can treat the injury, send live vitals, or pass the alert phone to phone when there is no network.
+- Each piece exists somewhere: volunteer responders for cardiac arrest (HeartRunner, GoodSAM), EMS translation (Japan's Kyukyu VoiceTra), severity-based dispatch (Japan's D-Call Net), confidential informant codes (India's Income Tax informant scheme). **Nobody links them into one automatic chain triggered by a crash or a single bystander report, and nobody in India or abroad adds the confidential-reward layer.**
+- It is **not an SOS app**. "Crash alert + nearest hospital" already won the CoERS BIMSTEC hackathon (RoadSoS). Our differences are *which* hospital (the right one, with the minutes justified on real roads), *who* arrives first (trained volunteers with first aid in their language), and *why people help* (protection and a pre-filled reward).
 - It **fixes a policy contradiction rather than ignoring it**: the law says helpers cannot be compelled to identify themselves, but Rah-Veer pays only if they do. A confidential code that only the appraisal committee can open satisfies both.
 - It is **honest by design**: the claim is fact extraction and routing, not "AI saves lives". The evidence for AI call triage is mixed (Copenhagen RCT).
 
@@ -67,10 +76,10 @@ We will not quote a lives-saved number before a pilot measures these.
 ## 7. Feasibility: who deploys it, rough cost
 
 **Who deploys:**
-- **State 112 (ERSS) / 108 operator** hosts the relay as an external signal source. MHA's ERSS 2.0 guidelines (Jan 2026) describe a Push API for external signals; whether third parties can use it is unverified.
-- **District Magistrate / District Road Safety Committee** holds the vault key and runs the Rah-Veer appraisal.
-- **State health department / PM-JAY SHA** maintains the verified hospital capability registry.
-- **NSS, NCC, NDMA Aapda Mitra, nursing and pharmacy colleges** supply verified, first-aid-trained volunteers.
+- **State 112 (ERSS) / 108 operator** hosts Raahat as an extra alert source. MHA's ERSS 2.0 guidelines (Jan 2026) describe a Push API for external signals; whether third parties can use it is unverified.
+- **District Magistrate / District Road Safety Committee** holds the key to helpers' names and runs the Rah-Veer appraisal.
+- **State health department / PM-JAY SHA** keeps the list of what each hospital can treat up to date.
+- **NSS, NCC, NDMA Aapda Mitra, nursing and pharmacy colleges** supply checked, first-aid-trained volunteers.
 
 **Rough cost for one 60-km corridor pilot, 6 months** (author estimates, to be firmed up with the deploying agency):
 

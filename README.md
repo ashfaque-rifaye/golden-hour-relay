@@ -2,11 +2,18 @@
 
 *Help on the way, in the first hour.* (Formerly Golden Hour Relay.)
 
-**One crash report, in any Indian language, automatically does four things: alerts verified volunteers nearby, turns panicked speech into structured facts, pre-alerts the hospital that can actually treat the injury, and protects the helper's identity while pre-filling their ₹25,000 Rah-Veer claim.**
+**Help after a road crash, in the first hour.** If you crash while riding, your phone or watch notices, asks if you're okay, and calls the right hospital by itself, even with no signal. If you see a crash, you can report it in your own language, with photos and the location, without an account. The hospital that can treat the injury gets a heads-up and confirms the ambulance; trained volunteers nearby are alerted; and the helper's name stays private while their ₹25,000 Rah-Veer reward form is filled in.
 
-Proof of concept for the IIT Madras CoERS Road Safety Hackathon 2027, **Theme 3: Emergency care that saves crash victims**. Demo corridor: NH-16, Khordha – Bhubaneswar – Cuttack, Odisha.
+Built for the IIT Madras CoERS Road Safety Hackathon 2027, **Theme 3: Emergency care that saves crash victims**. Demo corridor: NH-16, Khordha – Bhubaneswar – Cuttack, Odisha.
 
-> Status: working local prototype. Hospital capabilities are *assumed* (not verified with hospitals), volunteers and the 108/112 link are *simulated*, and the triage weights are *hand-set*, not trained. Every screen labels what is simulated.
+> This is a demo. No real ambulance, hospital or SMS is contacted unless you send the SMS yourself. Hospital capabilities are assumed (not yet checked with hospitals), volunteers and the 108/112 link are pretend, and the triage weights are set by hand.
+
+## Ride mode (`/ride`)
+
+- Notices when you are travelling (motion and GPS speed) and switches itself on. A "Pretend I'm riding" toggle runs a demo trip on NH-16.
+- A hit harder than about 4 g followed by stillness (or the watch's fall detection) opens **"Are you okay?"** with a 15-second countdown. No answer: the alert goes out with location, speed, impact force, live heart rate, battery, blood group, allergies and family contacts, then keeps streaming vitals.
+- **No signal:** the alert is saved on the phone and sent when signal returns; an SMS goes to 112 and the family; and in the phone app nearby Raahat phones relay it over Bluetooth (the web demo shows this as an animation, since browsers can't).
+- The hospital sees live vitals and taps **Send ambulance**; the rider's phone shows the arrival time. Server: `server/crash.js` (`POST /api/crash`, `/vitals`, `/cancel`, `/ambulance`).
 
 ---
 
@@ -14,7 +21,7 @@ Proof of concept for the IIT Madras CoERS Road Safety Hackathon 2027, **Theme 3:
 ## Live demo
 
 - **App:** https://golden-hour-relay.vercel.app
-  - Presenter view, all five screens: `/demo`.
+  - Ride mode: `/ride`. Presenter view, all screens: `/demo`.
   - Witness: `/witness`. No account needed.
   - Responders sign in with a fictional demo number and a one-time code shown on screen; no SMS is sent. Numbers: `data/demo-numbers.md`.
 - **Hosting:** the relay server keeps live state and streams events (SSE), so it runs on Google Cloud Run (`asia-south1`): https://golden-hour-relay-upm6wwty7q-el.a.run.app. The Vercel project is a thin proxy in front of it (`deploy/vercel/`).
