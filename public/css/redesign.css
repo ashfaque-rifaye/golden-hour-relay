@@ -398,3 +398,12 @@ html.embed .rd-desk .desk-journey { display: none; }
 /* Google Maps base tiles: no CSS filter (styled server-side by Google); small badge */
 .leaflet-tile.tiles-google { filter: none !important; }
 .gmap::after { content: 'Google Maps'; position: absolute; left: 10px; bottom: 10px; z-index: 500; pointer-events: none; font: 600 11px/1 Inter, system-ui, sans-serif; color: #e8eef5; background: rgba(10,16,24,.7); border: 1px solid rgba(255,255,255,.14); padding: 5px 8px; border-radius: 999px; }
+
+/* Logo (public/img/brand/ghr-mark.svg) */
+.ghr-logo { display: block; flex: none; }
+.brand-logo { display: flex; align-items: center; gap: 10px; }
+.brand-logo > span { min-width: 0; }
+.brand-logo-only { display: inline-flex; align-items: center; margin-right: 2px; }
+.hx-nav .brand .ghr-word { font-family: var(--head); font-weight: 700; letter-spacing: -.02em; }
+.hx-nav .brand .ghr-word b { color: #FFB21E; font-weight: 700; }
+.hx-nav .brand .ghr-word .ghr-r { display: inline; text-transform: uppercase; background: none; width: auto; height: auto; font: 700 11px/1 'JetBrains Mono', monospace; letter-spacing: .32em; color: #FF3B4E; margin-left: 4px; vertical-align: 2px; }

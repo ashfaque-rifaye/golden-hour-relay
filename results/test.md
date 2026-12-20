@@ -1,6 +1,6 @@
 # Test results
 
-`node scripts/test.mjs` on 2026-12-20T14:37:06.083Z (offline, rules engine, cached routes).
+`node scripts/test.mjs` on 2026-12-20T14:51:54.493Z (offline, rules engine, cached routes).
 
 **96 passed, 0 failed, 2 known limitations reproduced.**
 
@@ -65,7 +65,7 @@
 | pass | volunteer screen: no witness name/phone, no volunteer phone (9 messages) |  |
 | pass | dm screen: no witness name/phone, no volunteer phone (3 messages) |  |
 | pass | police copy: no names, only "verified Good Samaritan" codes |  |
-| pass | witness gets a GS code | GS-GS48-8Y |
+| pass | witness gets a GS code | GS-T5ZM-4A |
 | pass | vault stores ciphertext only (no plaintext name) |  |
 
 ## vault
@@ -157,14 +157,14 @@
 
 | Result | Case | Detail |
 |---|---|---|
-| pass | desk and volunteer views carry acceptedAt once a volunteer accepts (drives the animation) | 1797777426055 |
+| pass | desk and volunteer views carry acceptedAt once a volunteer accepts (drives the animation) | 1797778314466 |
 
 ## AI (offline)
 
 | Result | Case | Detail |
 |---|---|---|
 | pass | with AI_OFFLINE=1 extraction falls back to the rules engine | rules: AI offline: rules engine |
-| pass | incident records which engine produced the facts (ai.engine = rules) | {"engine":"rules","ms":0.41,"pending":false,"model":null} |
+| pass | incident records which engine produced the facts (ai.engine = rules) | {"engine":"rules","ms":0.48,"pending":false,"model":null} |
 | pass | Gemini merge never lowers severity (keeps unresponsive, bleeding, count 2) but adds new danger signs | {"injured_count":"rules","consciousness":"rules","breathing":"rules","heavy_bleeding":"rules","trapped":"gemini-test","head_injury":"rules","chest_injury":"rules","abdominal_injury":"rules","limb_fracture":"rules","burns":"rules","vomiting":"rules","fire_risk":"rules","child_or_elderly":"rules","helmet":"gemini-test","vehicles":"gemini-test","mechanism":"rules","no_injury":"rules","minor_injury":"rules","landmark":"rules"} |
 | pass | /api/ai/status reports offline (rules engine) | AI offline · rules engine |
 | pass | /api/ai/status holds no secret values |  |

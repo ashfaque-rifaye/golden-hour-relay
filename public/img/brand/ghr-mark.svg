@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Golden Hour Relay">
+  <defs>
+    <linearGradient id="ghArc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF8A00"/><stop offset="1" stop-color="#FFD34D"/></linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="26" fill="#0E1116"/>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#262B33" stroke-width="4.5"/>
+  <!-- the golden hour: most of the 60 minutes still left, sweeping clockwise from 12 o'clock -->
+  <path d="M32 7A25 25 0 1 1 10.35 19.5" fill="none" stroke="url(#ghArc)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- the relay: from the witness (dot), one heartbeat, to the hospital that can treat (cross) -->
+  <circle cx="13.5" cy="35" r="2.9" fill="#F4F7FA"/>
+  <path d="M17 35h4.6l3.2-9.5 5.4 19 4.3-14.5 2.6 5h3.4" fill="none" stroke="#FF3B4E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46.6 28.4v13.2M40 35h13.2" stroke="#FF3B4E" stroke-width="4.6" stroke-linecap="round"/>
+  <circle cx="32" cy="7" r="3.5" fill="#FFD34D" stroke="#0E1116" stroke-width="1.6"/>
+</svg>

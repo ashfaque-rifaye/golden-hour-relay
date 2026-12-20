@@ -54,12 +54,13 @@
   @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .d, .bottom { grid-column: auto; } .bottom { grid-template-columns: 1fr; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 <link rel="stylesheet" href="/css/redesign.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body class="rd-demo rd-dark">
 <div class="demostrip" style="display:flex"><span class="tag sim">DEMO MODE</span>No real 108, hospital or volunteer systems are contacted. Responders and hospital replies are simulated.</div>
 <div class="signbar hidden" id="signbar"><span>The role screens need the demo sign-in.</span><button class="btn primary sm" id="signin">Sign in as presenter</button><span class="fine">Mobile + OTP. Demo numbers in <code>data/demo-numbers.md</code></span></div>
 <div class="pbar" role="banner">
-  <a href="/" class="title" style="text-decoration:none;color:inherit">Golden Hour Relay<small>Presenter view · five live screens</small></a>
+  <a href="/" class="title brand-logo" style="text-decoration:none;color:inherit"><img class="ghr-logo" src="/img/brand/ghr-mark.svg" width="28" height="28" alt="" aria-hidden="true"><span>Golden Hour Relay<small>Presenter view · five live screens</small></span></a>
   <select id="sc" aria-label="Crash scenario"></select>
   <button class="btn primary" id="play"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 5l12 7-12 7V5z"/></svg>Play voice note</button>
   <button class="btn" id="watch" title="Replay the pane highlights for this crash">Replay highlights</button>
