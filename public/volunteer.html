@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Volunteer · Golden Hour Relay</title>
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("raahat.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First-aider · Raahat</title>
 <meta name="theme-color" content="#16181A">
-<meta name="description" content="Volunteer responder: accept a nearby crash, follow the route, give first aid until 108 arrives. Demo: volunteers are simulated.">
+<meta name="description" content="Volunteer responder: accept a nearby crash, follow the route, give first aid until 108 arrives. This is a demo.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GH Volunteer">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
@@ -45,17 +45,18 @@
   .foot { margin-top: auto; }
 </style>
 <link rel="stylesheet" href="/css/redesign.css">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/img/brand/raahat-icon-180.png">
 </head>
 <body class="phone-page dark rd-vol">
 <main class="phone">
   <div class="appbar">
-    <div class="brand brand-logo"><img class="ghr-logo" src="/img/brand/ghr-mark.svg" width="28" height="28" alt="" aria-hidden="true"><span>Volunteer<small id="who">Demo sign-in</small></span></div>
+    <div class="brand brand-logo"><img class="ghr-logo" src="/img/brand/raahat-mark.svg" width="28" height="28" alt="" aria-hidden="true"><span>Volunteer<small id="who">Demo sign-in</small></span></div>
     <span id="conn" class="conn" title="connecting"></span>
     <select id="lang" class="pill-select" aria-label="Screen language" style="max-width:96px"></select>
+    <button class="iconbtn theme-btn" id="themeBtn" type="button"></button>
     <button class="iconbtn" id="voice" aria-pressed="false" aria-label="Read steps aloud"></button>
   </div>
-  <div class="row" style="gap:10px"><span class="tag sim">DEMO ALERT</span><span class="fine">Simulated volunteer network</span></div>
+  <div class="row" style="gap:10px"><span class="tag sim">Demo</span><span class="fine">This is a demo. No real crash or ambulance.</span></div>
   <section id="idle" class="stack">
     <div class="duty">
       <div class="ring" id="dutyIc"></div>
@@ -64,9 +65,9 @@
       <span class="tag live" style="margin-top:8px">LIVE CHANNEL</span>
     </div>
     <details class="more"><summary>What happens when a crash is reported</summary><div class="in fine" style="line-height:1.6">
-      Your phone shows the distance, the ETA and the injury in one sentence. Tap "I'm going" or "Can't go"; if you can't, others are alerted. Follow the route and the first-aid steps (read aloud if you turn on the speaker). Your identity is sealed like the witness's: police see only your Good Samaritan code.
+      Your phone shows the distance, the ETA and the injury in one sentence. Tap "I'm going" or "Can't go"; if you can't, others are alerted. Follow the route and the first-aid steps (read aloud if you turn on the speaker). Your name is never shown to the police. They see a helper number, not you.
     </div></details>
-    <p class="fine">Volunteers in this demo are simulated people on the real NH-16 map. <button class="linkbtn" id="out" style="color:#8CC4F5">Sign out</button></p>
+    <p class="fine">The first-aiders here are pretend people on the real NH-16 map. <button class="linkbtn" id="out" style="color:#8CC4F5">Sign out</button></p>
   </section>
   <section id="active" class="stack hidden" aria-live="polite"></section>
 </main>

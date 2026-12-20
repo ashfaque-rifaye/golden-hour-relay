@@ -1,4 +1,4 @@
-// Hand-built SVG characters for Golden Hour Relay. Original drawings, no external assets.
+// Hand-built SVG characters for Raahat. Original drawings, no external assets.
 // Side view, facing right, origin at the feet (y = 0 is the ground). CSS in /css/characters.css animates them.
 // Rules: no injuries or blood are ever drawn; the injured person sits calmly with the helmet on.
 // Responders are SIMULATED in this demo; every place that shows them says so.
@@ -134,7 +134,7 @@ export function ambulance() {
 }
 
 /** A hospital. Add .lit to switch the windows on and show the pre-alert badge. */
-export function hospital({ label = 'Trauma centre', badge = 'Pre-alert received' } = {}) {
+export function hospital({ label = 'Trauma centre', badge = 'Heads-up received' } = {}) {
   const wins = [];
   for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) wins.push(`<rect class="ch-win" style="--d:${(r * 4 + c) * 60}ms" x="${-88 + c * 46}" y="${-118 + r * 30}" width="26" height="18" rx="2"/>`);
   return `<g class="ch ch-hosp">
@@ -161,15 +161,15 @@ function tree(x, y, s = 1) {
 
 // ------------------------------------------------------------------ 1. landing story: "How one report travels"
 const STORY = [
-  { t: 'Witness reports', d: 'A witness taps Report and speaks in their own language. No account, no name shown.' },
-  { t: 'Volunteer rides in', d: 'The nearest trained volunteer gets the alert and rides in to give first aid.' },
-  { t: '108 on the way', d: 'The 108 desk sees the same facts. An ambulance is sent with the right equipment.' },
-  { t: 'Hospital ready', d: 'The right trauma centre gets a pre-alert before the patient arrives.' },
+  { t: 'Someone reports', d: 'A person who stopped taps Report and speaks in their own language. No account, and their name is never shown.' },
+  { t: 'A first-aider rides in', d: 'The nearest trained first-aider gets the alert and rides in to help.' },
+  { t: '108 on the way', d: 'The 108 desk sees the same report and photos, and sends an ambulance with the right kit.' },
+  { t: 'Hospital ready', d: 'The right hospital gets a heads-up and confirms before the patient arrives.' },
 ];
 
 export function mountStory(root, { auto = false } = {}) {
   root.innerHTML = `
-    <div class="story-head"><h2 id="storyH">How one report travels</h2><span class="tag sim">Illustration · simulated responders</span></div>
+    <div class="story-head"><h2 id="storyH">How one report travels</h2><span class="tag sim">Illustration · Demo: these responders are pretend</span></div>
     <div class="story-stage">
       <svg class="story" viewBox="0 0 1200 340" role="img" aria-labelledby="storyH storyCap" preserveAspectRatio="xMidYMid meet">
         <rect width="1200" height="340" fill="#F6E9D6"/>
@@ -259,11 +259,11 @@ export function mountStory(root, { auto = false } = {}) {
  * prefers-reduced-motion: static positions (half-way while en route), no timers, no glow, no burst.
  * opts: { simSpeed, size: 'sm'|'md'|'lg', theme: 'light'|'dark', focus: null|'volunteer'|'ambulance', label }
  */
-export function mountRelayStrip(root, { simSpeed = 20, size = 'md', theme = 'light', focus = null, label = 'SIMULATED RESPONDERS' } = {}) {
+export function mountRelayStrip(root, { simSpeed = 20, size = 'md', theme = 'light', focus = null, label = 'Demo: these responders are pretend' } = {}) {
   const H = 92, GROUND = 70, S = { sm: 0.9, md: 1.2, lg: 1.55 }[size] || 1.2;
   root.classList.add('rj-host', 'rj-' + size, 'rj-' + theme);
   const dark = theme === 'dark';
-  root.innerHTML = `<div class="rj-stage"><svg class="relay" height="${Math.round(H * S)}" role="img" aria-label="Simulated responders on the road, positioned by the live relay events">
+  root.innerHTML = `<div class="rj-stage"><svg class="relay" height="${Math.round(H * S)}" role="img" aria-label="Responders on the road (demo), moved by the live report events">
       <defs><linearGradient id="rjSky${size}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark ? '#161A22' : '#FBF3E6'}"/><stop offset="1" stop-color="${dark ? '#0F1115' : '#F1E4CF'}"/></linearGradient>
         <radialGradient id="rjGlow${size}"><stop offset="0" stop-color="#FF3B4E" stop-opacity=".55"/><stop offset="1" stop-color="#FF3B4E" stop-opacity="0"/></radialGradient></defs>
       <rect x="0" y="0" width="100%" height="${H}" fill="url(#rjSky${size})"/>
@@ -274,7 +274,7 @@ export function mountRelayStrip(root, { simSpeed = 20, size = 'md', theme = 'lig
       <line class="rj-trail rj-trail-v" y1="${GROUND + 5}" y2="${GROUND + 5}" x1="0" x2="0"/>
       <line class="rj-trail rj-trail-a" y1="${GROUND + 13}" y2="${GROUND + 13}" x1="0" x2="0"/>
       <g class="rs-scene"></g>
-      <g class="rs-hosp"><g class="rs-hosp-in">${hospital({ label: '', badge: 'Pre-alert received' })}</g></g>
+      <g class="rs-hosp"><g class="rs-hosp-in">${hospital({ label: '', badge: 'Heads-up received' })}</g></g>
       <g class="rs-wit"><g transform="scale(.52)">${witness()}</g></g>
       <g class="rj-ai" style="display:none"><g class="rj-ai-in">${[[0, 0, 6], [-9, 5, 3.5], [8, 6, 3]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) scale(${r / 10})" d="M0 -10C.6 -4 4 -.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10z" fill="#A78BFA"/>`).join('')}</g>
         <text class="rj-ai-t" x="16" y="3">Gemini read the report</text></g>
@@ -283,8 +283,8 @@ export function mountRelayStrip(root, { simSpeed = 20, size = 'md', theme = 'lig
       <g class="rs-rider" style="display:none"><g transform="scale(.48)">${rider()}</g>
         <g class="rj-chip rj-chip-v" transform="translate(4 -48)"><rect rx="7" height="15" y="-11"/><text y="0"></text></g></g>
     </svg>
-    <div class="rs-note"><span class="tag sim">${label}</span><span class="rs-how">Moved by live relay events</span></div></div>
-    <ol class="rj-steps">${['Witness reports', 'Volunteer rides', '108 on the way', 'Hospital ready', 'Admitted'].map((t, i) => `<li data-s="${i}"><i>${i + 1}</i><span>${t}</span></li>`).join('')}</ol>
+    <div class="rs-note"><span class="tag sim">${label}</span><span class="rs-how">Moves as the report moves</span></div></div>
+    <ol class="rj-steps">${['Someone reports', 'First-aider rides', '108 on the way', 'Hospital ready', 'Admitted'].map((t, i) => `<li data-s="${i}"><i>${i + 1}</i><span>${t}</span></li>`).join('')}</ol>
     <div class="rj-cap rs-txt" id="rsTxt" aria-live="polite">Waiting for a report.</div>`;
   const svgEl = root.querySelector('svg');
   const q = (s) => root.querySelector(s);
@@ -301,7 +301,7 @@ export function mountRelayStrip(root, { simSpeed = 20, size = 'md', theme = 'lig
     q('.rs-scene').innerHTML = `<g transform="translate(${px(X.scene)} ${GROUND - 2})"><g transform="scale(.5)">${seated()}</g></g>`;
     q('.rj-hills').innerHTML = `<path d="M0 ${GROUND - 2} Q ${px(.12)} ${GROUND - 26} ${px(.24)} ${GROUND - 6} T ${px(.5)} ${GROUND - 10} T ${px(.78)} ${GROUND - 8} T ${W} ${GROUND - 14} V ${GROUND} H 0z" fill="${dark ? '#1D222B' : '#E8D7BA'}"/>`;
     const hn = hospName();
-    q('.rs-labels').innerHTML = [[X.start, 'Volunteer start'], [X.scene, 'Crash scene'], [X.base, '108 base'], [X.hosp, hn]]
+    q('.rs-labels').innerHTML = [[X.start, 'First-aider'], [X.scene, 'Crash scene'], [X.base, '108 base'], [X.hosp, hn]]
       .map(([f, t]) => `<text x="${px(f)}" y="${H - 3}" text-anchor="middle" class="rs-lbl">${esc(t)}</text>`).join('');
     tick();
   }
@@ -376,9 +376,9 @@ export function mountRelayStrip(root, { simSpeed = 20, size = 'md', theme = 'lig
     const pa = paStatus(), admitted = inc.status === 'admitted' || inc.admitted;
     const hEl = q('.rs-hosp-in .ch-hosp');
     hEl.classList.toggle('lit', Boolean(pa)); hEl.classList.toggle('rj-pulse', Boolean(pa) && !admitted && !still());
-    const bt = admitted ? 'Patient admitted' : pa === 'accepted' ? 'Trauma team ready' : 'Pre-alert received';
+    const bt = admitted ? 'Patient admitted' : pa === 'accepted' ? 'Trauma team ready' : 'Heads-up received';
     const bEl = hEl.querySelector('.ch-badge-t'); if (bEl.textContent !== bt) bEl.textContent = bt;
-    if (pa) { st[3] = pa === 'accepted' || admitted ? 'done' : 'now'; if (st[3] === 'now') cap.push(`${hn} got the pre-alert`); else if (!admitted && a?.status !== 'transporting') cap.push(`${hn} trauma team is ready`); }
+    if (pa) { st[3] = pa === 'accepted' || admitted ? 'done' : 'now'; if (st[3] === 'now') cap.push(`${hn} got the heads-up`); else if (!admitted && a?.status !== 'transporting') cap.push(`${hn} trauma team is ready`); }
     if (admitted) { st[4] = 'done'; cap.length = 0; cap.push(`Patient admitted at ${hn}`); }
     // Gemini sparkle: once, when the AI refinement first arrives for this incident
     const aiDone = inc.ai && inc.ai.engine && inc.ai.engine !== 'rules' && !inc.ai.pending;
@@ -417,8 +417,8 @@ export function mountRelayStrip(root, { simSpeed = 20, size = 'md', theme = 'lig
 
 /** Landing page: an idle, scripted loop of one made-up incident (no live data), labelled as an illustration. */
 export function idleJourney(root, opts = {}) {
-  const strip = mountRelayStrip(root, { ...opts, simSpeed: 20, label: 'Illustration · simulated responders' });
-  root.querySelector('.rs-how').textContent = 'Scripted loop, no live data';
+  const strip = mountRelayStrip(root, { ...opts, simSpeed: 20, label: 'Illustration · Demo: these responders are pretend' });
+  root.querySelector('.rs-how').textContent = 'A short loop, not live';
   const base = () => ({ id: 'DEMO', hospital: { chosen: { short: 'SCB Cuttack' } }, triage: { category: 'critical' } });
   if (reduced()) { const t = Date.now(); strip.update({ ...base(), volunteers: [{ id: 1, first: 'Ravi', status: 'en route', etaMin: 3, acceptedAt: t }], ambulance: { status: 'en route to scene', toSceneS: 150, departedAt: t }, preAlert: { status: 'sent' }, ai: { engine: 'gemini' } }); return strip; }
   let timers = [];

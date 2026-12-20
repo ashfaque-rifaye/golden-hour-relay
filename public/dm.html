@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>District office · Golden Hour Relay</title>
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("raahat.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>District office · Raahat</title>
 <meta name="theme-color" content="#FAF9F6">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/ghr.css">
@@ -33,19 +33,19 @@
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } .fr { grid-template-columns: 120px 1fr; } .totals { font-size: 17px; } }
 </style>
 <link rel="stylesheet" href="/css/redesign.css">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/img/brand/raahat-icon-180.png">
 </head>
 <body class="rd-dm">
-<div class="demostrip"><span class="tag sim">DEMO MODE</span>Demo records. No real person's identity is stored; helper names are fictional.</div>
+<div class="demostrip"><span class="tag sim">Demo</span>This is a demo. The names and records here are made up.</div>
 <header class="topbar">
-  <div class="row" style="gap:14px;flex-wrap:wrap"><a href="/" class="brand-logo-only" aria-label="Golden Hour Relay home"><img class="ghr-logo" src="/img/brand/ghr-mark.svg" width="28" height="28" alt="" aria-hidden="true"></a><span class="title">District office</span><span class="sub">Good Samaritan reward desk · Khordha / Cuttack</span><span id="conn" class="conn" title="connecting"></span></div>
-  <div class="row"><span class="sub" id="who">Demo sign-in</span><button class="linkbtn" id="out">Sign out</button></div>
+  <div class="row" style="gap:14px;flex-wrap:wrap"><a href="/" class="brand-logo-only" aria-label="Raahat home"><img class="ghr-logo" src="/img/brand/raahat-mark.svg" width="28" height="28" alt="" aria-hidden="true"></a><span class="title">District office</span><span class="sub">Rewards for people who helped · Khordha / Cuttack</span><span id="conn" class="conn" title="connecting"></span></div>
+  <div class="row"><button class="iconbtn theme-btn" id="themeBtn" type="button"></button><span class="sub" id="who">Demo sign-in</span><button class="linkbtn" id="out">Sign out</button></div>
 </header>
 <main class="main">
   <p class="totals" id="totals">No cases yet.</p>
   <div class="cols">
     <aside id="cases" aria-label="Cases"><p class="fine">Cases appear here as soon as someone reports a crash.</p></aside>
-    <section id="detail" class="stack"><div class="empty">Identities stay sealed. Only Good Samaritan codes are shown until the committee opens one, and every opening is logged.</div></section>
+    <section id="detail" class="stack"><div class="empty">Helpers' names stay hidden. You see a helper number until the committee needs a name to pay the reward, and every time someone looks, it is written down.</div></section>
   </div>
 </main>
 <script type="module" src="/js/dm.js"></script>

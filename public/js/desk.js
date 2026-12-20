@@ -2,7 +2,8 @@
 // the original language next to "What we understood"; "Right hospital, not nearest" and who has responded on the right.
 // Everything downstream of the report (volunteers, 108, hospital replies) is simulated and says so.
 import { mountRelayStrip } from './characters.js';
-import { $, h, esc, config, connect, makeMap, icon, hospitalMarker, animateAlong, srcLangLabel, signInGate, signOut, act, post, aiTag, mountAiPill } from './common.js';
+import { $, h, esc, config, connect, makeMap, icon, hospitalMarker, animateAlong, srcLangLabel, signInGate, signOut, act, post, aiTag, mountAiPill, initTheme } from './common.js';
+initTheme();
 
 const cfg = await config();
 for (const s of cfg.scenarios) $('#scSel').append(h('option', { value: s.id }, `${s.id} · ${s.title}`));
@@ -83,21 +84,21 @@ function renderQueue() {
 function build() {
   if (built) return; built = true;
   $('#centre').innerHTML = `<div class="mapcard"><div id="map" class="map" role="img" aria-label="Map: scene, chosen hospital route (green), nearest hospital (dashed grey), volunteers (blue) and 108"></div></div>
-    <div class="maphud" aria-hidden="true"><span><i style="background:#22C55E"></i>Right hospital route</span><span><i style="background:#8A8F96"></i>Nearest (dashed)</span><span><i style="background:#5AA9F0"></i>Volunteers · simulated</span><span><i style="background:#60A5FA"></i>108 · simulated</span></div>`;
+    <div class="maphud" aria-hidden="true"><span><i style="background:#22C55E"></i>Right hospital route</span><span><i style="background:#8A8F96"></i>Nearest (dashed)</span><span><i style="background:#5AA9F0"></i>First-aiders (demo)</span><span><i style="background:#60A5FA"></i>108 (demo)</span></div>`;
   $('#side').innerHTML = `<div id="deskJourney" class="desk-journey"></div>
     <div class="incH" id="incH"></div>
     <div class="cells" id="cells"></div>
     <div class="words" id="words"></div>
     <div class="acts" id="acts"></div>
     <div id="sideInfo" class="stack" style="gap:12px"></div>
-    <details class="more" id="dTrace"><summary>Relay timeline and measured delivery <span class="tag real" style="margin-left:6px">MEASURED</span></summary><div class="in">
+    <details class="more" id="dTrace"><summary>What happened and how fast <span class="tag real" style="margin-left:6px">Measured</span></summary><div class="in">
       <ul class="tlist" id="timeline"></ul><div class="lat" id="lat"></div><p class="fine" id="latNote"></p></div></details>
-    <details class="more" id="dSev"><summary>Why this severity</summary><div class="in" id="sev"></div></details>
+    <details class="more" id="dSev"><summary>Why we think it's this serious</summary><div class="in" id="sev"></div></details>
     <details class="more" id="dPol"><summary>Police copy (no reporter identity)</summary><div class="in"><div class="police" id="police"></div></div></details>`;
   if (!document.documentElement.classList.contains('embed')) journey = mountRelayStrip($('#deskJourney'), { simSpeed: cfg.simSpeed, size: 'sm', theme: 'dark' });
   makeMap($('#map'), { theme: 'dark', center: cfg.corridor.center, zoom: 11 }).then(m => {
     map = m; hospLayer = L.layerGroup().addTo(map); layers = { inc: L.layerGroup().addTo(map), mov: L.layerGroup().addTo(map) };
-    for (const v of cfg.volunteers) L.marker([v.lat, v.lon], { icon: icon('<div class="vmark idle"></div>', '', [10, 10]) }).bindTooltip(`${v.first} · simulated volunteer`, { className: 'gh' }).addTo(map);
+    for (const v of cfg.volunteers) L.marker([v.lat, v.lon], { icon: icon('<div class="vmark idle"></div>', '', [10, 10]) }).bindTooltip(`${v.first} · first-aider (demo)`, { className: 'gh' }).addTo(map);
     drawHospitals(null);
     const inc = store.get(selected); if (inc) drawMap(inc, true);
   });
@@ -108,7 +109,7 @@ function render(fit) {
   const inc = store.get(selected); if (!inc) return;
   build();
   const t = inc.triage, f = inc.facts || {}, src = inc.sources[0];
-  $('#incH').innerHTML = `<div class="stack" style="gap:6px"><div class="fine"><span class="mono">${esc(inc.id)}</span> · reported <span data-ago="${inc.createdAt}">${ago(inc.createdAt)}</span> ago by ${src.channel === '112-call' ? 'a simulated 112 caller' : 'an anonymous witness'} · ${esc(inc.place)}</div><h1>${esc(headline(inc))}</h1></div>
+  $('#incH').innerHTML = `<div class="stack" style="gap:6px"><div class="fine"><span class="mono">${esc(inc.id)}</span> · reported <span data-ago="${inc.createdAt}">${ago(inc.createdAt)}</span> ago by ${src.channel === '112-call' ? 'a practice 112 caller' : 'someone at the scene (name hidden)'} · ${esc(inc.place)}</div><h1>${esc(headline(inc))}</h1></div>
     <div class="row" style="gap:12px;flex:none">${ring(inc.createdAt, 76, 6, 'ghr-big')}<div class="badge ${t.category}">${esc(t.category.toUpperCase())}</div></div>`;
   const yn = (v, yes, no = 'No', unk = 'Unknown') => v === true || v === 'yes' ? yes : v === false || v === 'no' ? no : unk;
   $('#cells').innerHTML = [
@@ -119,23 +120,25 @@ function render(fit) {
   ].map(([k, v], i) => `<div><div class="k">${k}${byAI(inc, CELL_KEYS[i]) ? ' ' + aiTag('Gemini', { twinkle: true, title: 'Added by Gemini; the rules engine missed it' }) : ''}</div><div class="v">${esc(v)}</div></div>`).join('');
   const msgs = (inc._msgs || []).slice(-3);
   const fresh = aiFresh.delete(inc.id);
-  $('#words').innerHTML = `<div class="row"><span class="eyebrow grow">${src.text ? `Witness words · ${esc(srcLangLabel(src.lang))}` : 'Witness words'}</span>${inc.corroboration > 1 ? `<span class="tag real">${inc.corroboration} INDEPENDENT REPORTS</span>` : ''}</div>
-    <div class="orig" lang="${esc(String(src.lang || '').split('-')[0])}">${esc(src.text) || '<i>Tap only: location sent, no words. Treated as serious until someone confirms.</i>'}</div>
+  $('#words').innerHTML = `<div class="row"><span class="eyebrow grow">${src.text ? `What they said · ${esc(srcLangLabel(src.lang))}` : 'What they said'}</span>${inc.corroboration > 1 ? `<span class="tag real">${inc.corroboration} separate reports</span>` : ''}</div>
+    <div class="orig" lang="${esc(String(src.lang || '').split('-')[0])}">${esc(src.text) || '<i>They sent their location without words. We treat it as serious until someone confirms.</i>'}</div>
+    ${(inc.photos || []).length ? `<div class="eyebrow">Photos from the scene · ${inc.photos.length}</div><div class="ph-strip" id="deskPhotos">${inc.photos.map((p, i) => `<a href="${esc(p.src)}" target="_blank" rel="noopener" aria-label="Open photo ${i + 1}"><img src="${esc(p.src)}" alt="Scene photo ${i + 1} from the person who reported"></a>`).join('')}</div>` : ''}
+    ${inc.located?.accuracyM ? `<div class="fine">Location tagged by their phone GPS, within ${esc(inc.located.accuracyM)} m.</div>` : ''}
     <div class="und">What we understood ${aiMark(inc)}: ${esc(inc.factsEn.join(', ') || 'no details')}.</div>
     ${inc.extraction?.translation_en ? `<div class="ai-box${fresh ? ' ai-new' : ''}" lang="en">${aiTag('Gemini translation', { twinkle: true })} "${esc(inc.extraction.translation_en)}"</div>` : ''}
     ${inc.extraction?.summary_en ? `<div class="ai-box${fresh ? ' ai-new' : ''}" lang="en">${aiTag('Gemini summary', { twinkle: true })} ${esc(inc.extraction.summary_en)}</div>` : ''}
     <div class="fine">${engineLine(inc)}${inc.extraction.unsupported_script ? ' This script is not covered offline: ask the caller questions.' : ''}</div>
     ${msgs.map(m => `<div class="fine" style="border-top:1px solid var(--line);padding-top:6px"><b>${esc(m.from)} (${esc(m.lang)}):</b> ${esc(m.text)}${m.translations?.en && m.lang !== 'en' ? ` · EN: ${esc(m.translations.en)}` : ''}</div>`).join('')}`;
   const a = inc.ambulance;
-  $('#acts').innerHTML = `<button class="btn primary" disabled title="The demo dispatches the simulated 108 automatically">${a ? `Ambulance sent (simulated) · ${esc(a.status)}` : 'No ambulance needed'}</button>
-    <button class="btn" id="msgBtn">Message witness</button>
-    <button class="btn" id="corrBtn">Simulate a second 112 caller</button>`;
-  $('#msgBtn').onclick = async () => { const text = prompt('Message to the witness (auto-translated to their language):', 'Help is coming. Is the person breathing?'); if (text) await act('desk', '/api/message', { id: inc.id, from: 'desk', lang: 'en', text }); };
+  $('#acts').innerHTML = `<button class="btn primary" disabled title="In this demo the ambulance is sent automatically">${a ? `Ambulance sent · ${esc(a.status)}` : 'No ambulance needed'}</button>
+    <button class="btn" id="msgBtn">Message the person who reported</button>
+    <button class="btn" id="corrBtn">Add a second practice caller</button>`;
+  $('#msgBtn').onclick = async () => { const text = prompt('Message to the person who reported (we translate it into their language):', 'Help is coming. Is the person breathing?'); if (text) await act('desk', '/api/message', { id: inc.id, from: 'desk', lang: 'en', text }); };
   $('#corrBtn').onclick = () => post('/api/trigger', { lat: inc.scene[0] + 0.0004, lon: inc.scene[1] + 0.0003, channel: '112-call', device: 'erss-second-caller-' + inc.id, text: 'Highway pe accident hua hai, ek aadmi behosh hai, khoon beh raha hai, jaldi ambulance bhejo', place: inc.place });
   renderSide(inc);
   journey?.update(inc);
   renderTimeline(inc); renderLatency(inc);
-  $('#sev').innerHTML = `<div class="fine">${esc(t.label)} · p(severe) ${Math.round(t.p * 100)}%. Hand-set weights from field-triage criteria; not trained on Indian outcome data.</div>
+  $('#sev').innerHTML = `<div class="fine">${esc(t.label)} · about ${Math.round(t.p * 100)}% chance it is serious. This is a rough guide built from standard first-response checklists, not yet tested on Indian hospital data.</div>
     <div class="contrib">${t.contributions.slice(0, 8).map(x => `<span>${esc(x.label)}</span><span class="num">+${x.w}</span>`).join('') || '<span>No severity signals</span>'}</div>`;
   $('#police').textContent = JSON.stringify(inc.police, null, 1);
   if (map) drawMap(inc, fit);
@@ -159,20 +162,20 @@ function renderSide(inc) {
   const hs = inc.hospital, c = hs?.comparison, a = inc.ambulance;
   const right = hs?.chosen, near = hs?.nearest;
   const pa = inc.preAlert?.status;
-  $('#sideInfo').innerHTML = `<div class="eyebrow">Right hospital, not nearest</div>
+  $('#sideInfo').innerHTML = `<div class="eyebrow">The right hospital, not just the nearest</div>
     ${right ? `<div class="hosp right"><div class="top"><b>${esc(right.short)}</b><b class="ok">${right.etaMin} min</b></div><div class="s">${esc(right.trauma)} · ${inc.needsLabels.length ? 'has ' + esc(inc.needsLabels.join(', ')) : 'can treat'} · chosen</div></div>
       ${near && near.id !== right.id ? `<div class="hosp"><div class="top"><b style="color:#4A4F56">${esc(near.short)}</b><b class="dim">${near.etaMin} min</b></div><div class="s">Nearest${near.missing?.length ? ', but no ' + esc(near.missing.join(', ')) : ''}</div></div>` : '<p class="fine">The nearest hospital is also the right one.</p>'}
       ${c && !c.sameHospital && c.savedMin != null ? `<p class="saved"><b>${c.savedMin} min sooner</b> to definitive care than going to the nearest first (${c.nearestEtaMin} + ${c.didoMin} assumed door-in-door-out + ${c.transferMin} transfer).</p>` : ''}
       ${hs.mciPlan ? `<p class="saved"><b>Mass casualty:</b> split across ${hs.mciPlan.map(x => esc(x.short) + ' (' + x.etaMin + ' min)').join(', ')}.</p>` : ''}
       <p class="fine">${hs.withinGoldenHour ? 'Arrival is inside the golden hour' : 'Arrival is beyond the golden hour'} (about ${hs.arrivalAfterCrashMin} min after the crash). Capability tags are assumptions, not verified with hospitals.</p>`
-      : '<p class="fine">No injury reported: no hospital pre-alert.</p>'}
+      : '<p class="fine">Nobody is hurt, so no hospital heads-up.</p>'}
     <div class="eyebrow" style="margin-top:8px">Who has responded</div>
     <div class="resp">
       ${inc.volunteers.map(v => `<div><span>Volunteer ${esc(v.first)}</span><span class="${v.status === 'declined' ? 'dim' : v.status === 'alerted' ? 'wait' : 'ok'}">${esc(cap(v.status))}${v.status === 'en route' ? ' · ' + Math.round(v.etaMin) + ' min' : ''}</span></div>`).join('') || '<div><span>No volunteer within 3 km</span></div>'}
       ${a ? `<div><span>108 · ${esc(a.base)}</span><span class="${a.status === 'en route to scene' ? 'wait' : 'ok'}">${esc(cap(a.status))}</span></div>` : ''}
       ${right ? `<div><span>${esc(right.short)} emergency</span><span class="${pa === 'accepted' ? 'ok' : 'wait'}">${pa === 'accepted' ? 'Accepted' : 'Awaiting reply'}</span></div>` : ''}
     </div>
-    <p class="fine">Volunteers, ambulance and hospital replies in this demo are simulated. <span class="tag sim">SIMULATED</span></p>`;
+    <p class="fine">This is a demo. No real ambulance or hospital is contacted.</p>`;
 }
 
 function drawMap(inc, fit) {
@@ -194,7 +197,7 @@ function drawMap(inc, fit) {
     let m = mk.vols[v.id];
     if (!m) m = mk.vols[v.id] = L.marker([v.lat, v.lon], { zIndexOffset: 800 }).addTo(mk.group);
     m.setIcon(icon(`<div class="vmark ${cls}"></div>`, '', [14, 14]));
-    m.unbindTooltip().bindTooltip(`${v.first} · ${v.status} · ${v.etaMin} min (simulated)`, { className: 'gh', direction: 'right', offset: [8, 0] });
+    m.unbindTooltip().bindTooltip(`${v.first} · ${v.status} · ${v.etaMin} min`, { className: 'gh', direction: 'right', offset: [8, 0] });
     if (v.status === 'arrived' || v.status === 'handed over') { cancelAnimationFrame(m._anim); m.setLatLng(inc.scene); }
     const key = `${inc.id}:${v.id}:${v.status}`;
     if (v.status === 'en route' && route && !animated.has(key)) { animated.add(key); animateAlong(m, route, (v.etaMin * 60 / cfg.simSpeed) * 1000); }
@@ -204,7 +207,7 @@ function drawMap(inc, fit) {
   if (a) {
     if (a.route) L.polyline(a.route, { color: '#60A5FA', weight: 3, opacity: .85 }).addTo(L_);
     if (!mk.amb) mk.amb = L.marker(a.from, { icon: icon('<div class="amark"></div>', '', [18, 18]), zIndexOffset: 850 }).addTo(mk.group);
-    mk.amb.unbindTooltip().bindTooltip(`108 · ${a.status} (simulated)`, { className: 'gh', direction: 'left' });
+    mk.amb.unbindTooltip().bindTooltip(`108 · ${a.status}`, { className: 'gh', direction: 'left' });
     if (a.status === 'at scene') { cancelAnimationFrame(mk.amb._anim); mk.amb.setLatLng(inc.scene); }
     if (a.status === 'arrived at hospital' && inc.hospital?.chosen) { cancelAnimationFrame(mk.amb._anim); mk.amb.setLatLng([inc.hospital.chosen.lat, inc.hospital.chosen.lon]); }
     const k1 = `${inc.id}:amb:${a.status}`;

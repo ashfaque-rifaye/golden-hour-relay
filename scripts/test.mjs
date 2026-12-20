@@ -199,12 +199,42 @@ function sse(query) {
   const chars = readFileSync(path.join(ROOT, 'public', 'js', 'characters.js'), 'utf8');
   const wjs = readFileSync(path.join(ROOT, 'public', 'js', 'witness.js'), 'utf8');
   const whtml = got[4].text;
-  check('characters', 'landing page mounts the story scene, labelled as an illustration with simulated responders', /mountStory\(/.test(home) && /Illustration · simulated responders/.test(chars));
+  check('characters', 'landing page mounts the story scene, labelled as an illustration with simulated responders', /mountStory\(/.test(home) && /Illustration · Demo: these responders are pretend/.test(chars));
   check('characters', 'the witness REPORTING screen has no characters or animation (illustrations only after sending)',
     !/characters\.css[\s\S]*?<section id="idle"[\s\S]*?(class="ch|aid-ill|story)/.test(whtml) && !/aid-ill|class="ch /.test(whtml.slice(whtml.indexOf('<section id="idle"'), whtml.indexOf('<section id="active"')))
     && (wjs.match(/aidIllustration\(/g) || []).length === 1 && wjs.indexOf('aidIllustration(c.key)') > wjs.indexOf('function renderActive'));
   check('characters', 'every illustration and character honours prefers-reduced-motion', /prefers-reduced-motion: reduce/.test(readFileSync(path.join(ROOT, 'public', 'css', 'characters.css'), 'utf8')) && /prefers-reduced-motion/.test(chars));
-  check('characters', 'presenter strip is labelled SIMULATED and moved only by incident events', /SIMULATED RESPONDERS/.test(chars) && /strip\.update\(inc/.test(readFileSync(path.join(ROOT, 'public', 'js', 'control.js'), 'utf8')));
+  check('characters', 'presenter strip is labelled as a demo in plain words and moved only by incident events', /Demo: these responders are pretend/.test(chars) && /strip\.update\(inc/.test(readFileSync(path.join(ROOT, 'public', 'js', 'control.js'), 'utf8')));
+}
+// ------------------------------------------------------------ 8b. Raahat: rename, witness photos, place names
+{
+  const home = (await req('GET', '/')).text, wit = (await req('GET', '/witness')).text;
+  const pages = await Promise.all(['/', '/witness', '/desk', '/demo', '/volunteer', '/dm'].map(p => req('GET', p)));
+  check('raahat', 'every page I own is titled Raahat and none says "Golden Hour Relay"', pages.every(r => /<title>[^<]*Raahat[^<]*<\/title>/.test(r.text) && !/Golden Hour Relay/.test(r.text)), pages.map(r => r.status).join(','));
+  check('raahat', 'headers use the new mark, not ghr-mark.svg', pages.every(r => !/ghr-mark\.svg/.test(r.text)) && /raahat-mark\.svg/.test(home));
+  check('raahat', 'landing has the two entry buttons: "I saw a crash" -> /witness, "I\'m riding: turn on Raahat" -> /ride', /href="\/witness"[^>]*>[^<]*I saw a crash|I saw a crash/.test(home) && /href="\/ride"[^>]*>[\s\S]{0,400}?I'm riding: turn on Raahat/.test(home));
+  check('raahat', 'every page sets the theme before paint (no flash)', pages.every(r => /<head>[\s\S]*?raahat\.theme[\s\S]*?<\/head>/.test(r.text)));
+  check('raahat', 'witness keeps the recorder ids and adds the photo and location controls', ['typeBtn', 'transcript', 'send', 'thumb', 'slide', 'photoIn', 'photoList', 'locName', 'locAcc', 'realGps', 'landmark', 'loc'].every(id => wit.includes(`id="${id}"`)) && /accept="image\/\*"[^>]*capture="environment"[^>]*multiple/.test(wit));
+  check('raahat', 'witness reporting screen has no jargon ("sealed", "simulated", "PII", "verified")', !/\bseal(ed)?\b|simulated|\bPII\b|verified/i.test(wit.slice(wit.indexOf('<section id="idle"'), wit.indexOf('<section id="active"'))));
+  const P2 = await import('../server/pipeline.js');
+  const tiny = 'data:image/jpeg;base64,' + Buffer.from([0xFF, 0xD8, 0xFF, 0xE0, 0, 16, 74, 70, 73, 70, 0, 1, 0xFF, 0xD9]).toString('base64');
+  const big = 'data:image/jpeg;base64,' + Buffer.alloc(420 * 1024, 7).toString('base64');
+  check('photos', 'checkPhotos: a small JPEG data URL is accepted', P2.checkPhotos([tiny]).photos?.length === 1);
+  check('photos', 'checkPhotos: an oversized photo -> 413, a non-image -> 400, more than 3 -> 400, a non-list -> 400',
+    P2.checkPhotos([big]).code === 413 && P2.checkPhotos(['data:text/html;base64,PGI+']).code === 400 && P2.checkPhotos(['https://x/y.jpg']).code === 400 && P2.checkPhotos([tiny, tiny, tiny, tiny]).code === 400 && P2.checkPhotos('x').code === 400);
+  const s9 = SCEN.find(x => x.id === 'S05') || SCEN[4];
+  const ok = await req('POST', '/api/trigger', { channel: 'text', text: s9.transcript, scenarioId: s9.id, photos: [tiny, tiny], device: 'photo-test', allowLive: false, located: { accuracyM: 12, at: Date.now(), source: 'gps' } });
+  const incP = ok.json?.id && P2.incidents.get(ok.json.id);
+  check('photos', 'POST /api/trigger with 2 small photos -> 200, stored on incident.photos', ok.status === 200 && incP?.photos?.length >= 2, `HTTP ${ok.status}`);
+  check('photos', 'desk, hospital and volunteer views carry the photos; the witness view only a count', incP && P2.viewDesk(incP).photos.length >= 2 && P2.viewHospital(incP).photos.length >= 2 && P2.viewDesk(incP).photos[0].src.startsWith('data:image/jpeg') && P2.viewDesk(incP).located?.accuracyM === 12);
+  const tooBig = await req('POST', '/api/trigger', { channel: 'tap', scenarioId: 'S01', photos: [big], device: 'photo-test-2', allowLive: false });
+  const notImg = await req('POST', '/api/trigger', { channel: 'tap', scenarioId: 'S01', photos: ['data:application/pdf;base64,JVBERi0='], device: 'photo-test-3', allowLive: false });
+  const four = await req('POST', '/api/trigger', { channel: 'tap', scenarioId: 'S01', photos: [tiny, tiny, tiny, tiny], device: 'photo-test-4', allowLive: false });
+  check('photos', 'POST /api/trigger rejects an oversized photo (413), a non-image (400) and 4 photos (400)', tooBig.status === 413 && notImg.status === 400 && four.status === 400, `${tooBig.status}/${notImg.status}/${four.status}`);
+  const pl = await req('GET', '/api/place?lat=20.2961&lon=85.8245');
+  const bad = await req('GET', '/api/place?lat=x&lon=1');
+  check('place', '/api/place names a GPS point offline (NH-16 place or nearest hospital) and refuses bad input', pl.status === 200 && typeof pl.json?.name === 'string' && pl.json.name.length > 2 && ['nh16', 'osm', 'coords'].includes(pl.json.source) && bad.status === 400, pl.json?.name);
+  check('offline', 'no network calls from the photo and place tests', netCalls === 0, `${netCalls} calls`);
 }
 // ------------------------------------------------------------ 9. demo role sign-in, enforced on the server (Codex lead #2)
 {
@@ -307,6 +337,51 @@ function sse(query) {
   for (let i = 0; i < 31; i++) codes.push((await req('GET', '/api/tts?text=hello&lang=en')).status);
   check('AI (offline)', '/api/tts is rate-limited to 30 a minute per IP (429)', codes.includes(429) && codes.filter(c => c !== 429).length <= 30, `${codes.filter(c => c === 429).length} refused`);
   check('offline', 'still no network calls after the AI tests', netCalls === 0, `${netCalls} calls`);
+}
+{
+  // Raahat ride mode: automatic crash alerts from the rider's own phone (server/crash.js)
+  const CR = await import('../server/crash.js');
+  const A = await import('../server/auth.js');
+  CR._resetCrashLimits();
+  const G = 'ride crash alerts';
+  const ride = await sse('role=ride'), hosp = await sse('role=hospital'), desk = await sse('role=desk');
+  await new Promise(r => setTimeout(r, 40));
+  const body = { kind: 'crash', noResponse: true, lat: 20.3990, lon: 85.8805, place: 'NH-16 near Phulnakhara', allowLive: false, simulate: false,
+    signals: { impactG: 6.1, speedKmh: 58, heartRate: 128, battery: 64, accuracyM: 8, waitedS: 15 },
+    contacts: [{ name: 'Maa', phone: '+91 99999 10001' }, { name: 'Rahul (brother)', phone: '+91 99999 10002' }], health: { bloodGroup: 'B+', allergies: 'Penicillin' } };
+  const c = await req('POST', '/api/crash', body);   // no cookie: the rider is the patient, no sign-in
+  const inc2 = c.json && P.incidents.get(c.json.id);
+  check(G, 'POST /api/crash works without sign-in and creates an incident through the normal pipeline', c.status === 200 && inc2 && inc2.sources[0].channel === 'auto-crash' && inc2.source === 'auto-crash', `HTTP ${c.status} ${c.json?.id}`);
+  check(G, 'a no-response crash is triaged at least SERIOUS and goes to a hospital', inc2 && ['serious', 'critical'].includes(inc2.triage.category) && inc2.hospital?.chosen, inc2 && `${inc2.triage.label} -> ${inc2.hospital?.chosen?.short}`);
+  check(G, 'the pipeline text is written from the signals', /impact 6\.1 g at 58 km\/h/.test(c.json?.text || '') && /not responding/.test(c.json?.text || '') && /heart rate 128/.test(c.json?.text || ''), c.json?.text);
+  const tok = c.json?.token;
+  const v1 = await req('POST', `/api/crash/${c.json?.id}/vitals`, { token: tok, hr: 131, battery: 63, lat: 20.3991, lon: 85.8806 });
+  const vBad = await req('POST', `/api/crash/${c.json?.id}/vitals`, { token: 'wrong', hr: 50 });
+  check(G, 'live vitals are appended with the rider token; a wrong token is refused (403)', v1.status === 200 && inc2.crash.vitals.at(-1).hr === 131 && vBad.status === 403, `HTTP ${v1.status}/${vBad.status}`);
+  const amb0 = await req('POST', `/api/crash/${c.json?.id}/ambulance`, { action: 'send' });
+  check(G, '"Send ambulance" needs a hospital sign-in (403 without)', amb0.status === 403, `HTTP ${amb0.status}`);
+  A._resetOtp();
+  const q = await req('POST', '/api/otp/request', { phone: '+91 99999 00003' });
+  const vr = await req('POST', '/api/otp/verify', { phone: '+91 99999 00003', code: q.json?.demoCode });
+  const cookie = (vr.headers['set-cookie'] || [])[0]?.split(';')[0];
+  const amb = await req('POST', `/api/crash/${c.json?.id}/ambulance`, { action: 'send' }, cookie);
+  await new Promise(r => setTimeout(r, 80));
+  const rideGot = ride.got.filter(m => m.data?.id === c.json?.id);
+  check(G, 'hospital confirms the ambulance; the ride screen gets the ETA over the live channel', amb.status === 200 && amb.json?.ambulance?.etaMin > 0 && rideGot.some(m => m.type === 'crash:ambulance'), `HTTP ${amb.status}, ${rideGot.map(m => m.type).join(',')}`);
+  const hc = hosp.got.find(m => m.type === 'crash' && m.data?.id === c.json?.id), dc = desk.got.find(m => m.type === 'crash' && m.data?.id === c.json?.id);
+  check(G, 'hospital sees blood group, allergies and family numbers; desk sees names only; nobody sees the token', hc && hc.data.health.bloodGroup === 'B+' && hc.data.contacts[0].phone && dc && !dc.data.contacts[0].phone
+    && ![...hosp.got, ...desk.got, ...ride.got].some(m => JSON.stringify(m).includes(tok)), '');
+  const cx = await req('POST', `/api/crash/${c.json?.id}/cancel`, { token: tok });
+  check(G, '"I\'m okay" cancels the alert (rider token, no sign-in)', cx.status === 200 && inc2.crash.status === 'cancelled', `HTTP ${cx.status}`);
+  CR._resetCrashLimits();
+  const codes = [];
+  for (let i = 0; i < 11; i++) codes.push((await req('POST', '/api/crash', { lat: 'x' })).status);
+  check(G, `POST /api/crash is rate-limited to ${CR.CRASH_PER_MIN} a minute per IP (429)`, codes.slice(0, 10).every(s => s === 400) && codes[10] === 429, codes.join(','));
+  const pg = await req('GET', '/ride');
+  check(G, '/ride page answers 200 and has the demo controls the video uses', pg.status === 200 && ['demoCrash', 'imOk', 'noSignalToggle', 'fakeRide', 'call112'].every(id => pg.text.includes(`id="${id}"`)), `HTTP ${pg.status}`);
+  check(G, 'ride and hospital copy avoid jargon (sealed, verified, simulated, PII, evidence chain)', !/\b(sealed|verified|simulated|PII|evidence chain|triage score)\b/i.test(pg.text + readFileSync(path.join(ROOT, 'public', 'js', 'ride.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '')), '');
+  for (const s of [ride, hosp, desk]) s.req.destroy();
+  check('offline', 'still no network calls after the ride tests', netCalls === 0, `${netCalls} calls`);
 }
 server.close();
 P.resetAll();

@@ -2,7 +2,7 @@
 // Sending needs a slide or a hold, then a short countdown with a big Cancel (Uber's emergency button).
 // After sending: a live six-step status timeline (simulated steps have a dashed dot and say so) and
 // one-step-per-card first aid (NHS care cards) with "Hear it" and "Not yet reviewed by a clinician".
-import { $, h, esc, post, config, connect, recognizer, speak, stopSpeaking, hasVoice, qs, pref, setPref, fillLangSelect, langName, srcLangLabel, svg, aiTag, aiStatus } from './common.js';
+import { $, h, esc, post, config, connect, recognizer, speak, stopSpeaking, hasVoice, qs, pref, setPref, fillLangSelect, langName, srcLangLabel, svg, aiTag, aiStatus, initTheme } from './common.js';
 // Illustrations appear ONLY on the after-sending screen (renderActive). The reporting screen stays minimal on purpose.
 import { aidIllustration, mountRelayStrip } from './characters.js';
 
@@ -21,6 +21,9 @@ $('#micIc').innerHTML = svg('mic', 64, '#fff', 2);
 $('#kbIc').innerHTML = svg('keyboard', 20);
 $('#pinIc').innerHTML = svg('pin', 20);
 $('#thumb').innerHTML = svg('arrow', 24, '#fff', 2.5);
+$('#camIc').innerHTML = svg('camera', 28);
+$('#pinBig').innerHTML = svg('pin', 26);
+initTheme();
 
 fillLangSelect($('#lang'), cfg.langs, lang);
 fillLangSelect($('#speechLang'), cfg.langs, speechLang);
@@ -76,7 +79,7 @@ $('#typeBtn').onclick = () => { showCompose(null); $('#transcript').focus(); };
 for (const s of cfg.scenarios) $('#samples').append(h('button', { class: 'btn', title: s.title, onclick: () => playScript(s.id) }, `${s.id} · ${srcLangLabel(s.lang)}`));
 async function playScript(id, auto = true) {
   const s = cfg.scenarios.find(x => x.id === id); if (!s) return;
-  $('#loc').value = s.id;
+  $('#loc').value = s.id; locMode = 'demo'; paintLoc();
   showCompose(s.lang);
   const box = $('#transcript'); box.textContent = '';
   box.setAttribute('lang', s.lang.split('-')[0]);
@@ -110,12 +113,74 @@ $('#sos').onclick = () => {
 };
 $('#send').onclick = () => { if (!$('#transcript').textContent.trim()) { $('#transcript').focus(); return; } review('text'); };
 $('#tapOnly').onclick = () => review('tap');
-let realPos = null;
-$('#realGps').onclick = (e) => {
-  e.preventDefault();
-  if (!navigator.geolocation) { $('#hint').textContent = 'GPS is not available here.'; return; }
-  navigator.geolocation.getCurrentPosition(p => { realPos = [p.coords.latitude, p.coords.longitude]; $('#loc').prepend(h('option', { value: 'real', selected: true }, `My GPS ${realPos.map(x => x.toFixed(4)).join(', ')}`)); }, err => { $('#hint').textContent = 'GPS unavailable: ' + err.message; });
+// ---------------------------------------------------------------- location: phone GPS first, demo places as the fallback
+// geo = { lat, lon, acc, at, name }. locMode 'gps' uses it; 'demo' uses the NH-16 place picked in #loc.
+let geo = null, locMode = 'demo';
+const hhmm = (t) => new Date(t).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+function paintLoc() {
+  if (locMode === 'gps' && geo) {
+    $('#locName').textContent = geo.name || `${geo.lat.toFixed(4)}, ${geo.lon.toFixed(4)}`;
+    $('#locAcc').textContent = `Location tagged at ${hhmm(geo.at)} · within ${Math.max(1, Math.round(geo.acc))} m`;
+    $('#locPin').classList.add('ok');
+  } else {
+    const sc = cfg.scenarios.find(x => x.id === $('#loc').value) || cfg.scenarios[0];
+    $('#locName').textContent = sc.place;
+    $('#locAcc').textContent = 'Demo place on NH-16';
+    $('#locPin').classList.remove('ok');
+  }
+}
+function locate() {
+  if (!navigator.geolocation) { $('#locDenied').classList.remove('hidden'); paintLoc(); return; }
+  $('#locName').textContent = 'Finding your location…'; $('#locAcc').textContent = '';
+  navigator.geolocation.getCurrentPosition(async (p) => {
+    geo = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy || 0, at: Date.now(), name: null };
+    locMode = 'gps'; $('#locDenied').classList.add('hidden'); paintLoc();
+    try { const r = await fetch(`/api/place?lat=${geo.lat}&lon=${geo.lon}`); if (r.ok) { geo.name = (await r.json()).name; paintLoc(); } } catch {}
+  }, () => { locMode = 'demo'; $('#locDenied').classList.remove('hidden'); paintLoc(); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+}
+$('#realGps').onclick = (e) => { e.preventDefault(); locate(); };
+$('#loc').onchange = () => { locMode = 'demo'; paintLoc(); };
+paintLoc();
+if (window.parent === window) locate();   // the presenter view (/demo) drives the phone with demo places instead
+function locLine() {
+  const lm = $('#landmark').value.trim();
+  if (locMode === 'gps' && geo) return `Location tagged at ${hhmm(geo.at)}: ${geo.name || 'your GPS position'} (within ${Math.max(1, Math.round(geo.acc))} m)${lm ? ' · ' + lm : ''}`;
+  return `Location: ${$('#locName').textContent}${lm ? ' · ' + lm : ''}`;
+}
+
+// ---------------------------------------------------------------- photos: up to 3, resized to 1024 px JPEG (re-encoding drops EXIF, including GPS tags)
+const MAX_PHOTOS = 3;
+const photos = [];   // data URLs
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const k = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    let q = 0.7, d = c.toDataURL('image/jpeg', q);
+    while (d.length * 0.75 > 250 * 1024 && q > 0.35) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+    return d;
+  } finally { URL.revokeObjectURL(url); }
+}
+function paintPhotos() {
+  const list = $('#photoList'); list.innerHTML = '';
+  photos.forEach((src, i) => list.append(h('div', { class: 'w-th' }, h('img', { src, alt: `Photo ${i + 1}` }),
+    h('button', { class: 'w-rm', type: 'button', 'aria-label': `Remove photo ${i + 1}`, onclick: () => { photos.splice(i, 1); paintPhotos(); } }))));
+  for (const [i, b] of [...list.querySelectorAll('.w-rm')].entries()) b.innerHTML = svg('close', 16, '#fff', 3);
+  $('#photoCount').textContent = photos.length ? `${photos.length} of ${MAX_PHOTOS}` : 'Up to 3';
+  $('#addPhoto').classList.toggle('hidden', photos.length >= MAX_PHOTOS);
+}
+$('#photoIn').onchange = async (e) => {
+  const files = [...e.target.files].filter(f => f.type.startsWith('image/'));
+  e.target.value = '';
+  for (const file of files) {
+    if (photos.length >= MAX_PHOTOS) { $('#photoNote').textContent = 'That is 3 photos, which is plenty. Thank you.'; break; }
+    try { photos.push(await shrink(file)); } catch { $('#photoNote').textContent = "That photo couldn't be read. Try another one."; }
+    paintPhotos();
+  }
 };
+paintPhotos();
 
 // ---------------------------------------------------------------- review -> slide/hold -> countdown -> send
 let pendingChannel = null, countTimer = null;
@@ -123,8 +188,9 @@ function review(channel, { auto = false } = {}) {
   if (myIncident) return;
   pendingChannel = channel;
   const text = channel === 'tap' ? '' : $('#transcript').textContent.trim();
-  $('#rvWords').textContent = text || 'Location only, no words. Help is still sent.';
-  $('#rvLoc').textContent = 'Location: ' + ($('#loc').selectedOptions[0]?.textContent || '');
+  $('#rvWords').textContent = text || "No words, just your location. That's enough for us to send help.";
+  $('#rvLoc').textContent = locLine();
+  $('#rvPhotos').innerHTML = photos.map((src, i) => `<div class="w-th"><img src="${src}" alt="Photo ${i + 1}"></div>`).join('');
   $('#sheet').classList.remove('hidden'); $('#review').classList.remove('hidden'); $('#counting').classList.add('hidden');
   resetSlide();
   if (auto) startCountdown(3, 'Demo voice note: sending automatically. Cancel now to stop.');
@@ -170,23 +236,26 @@ $('#thumb').addEventListener('pointerup', endDrag);
 $('#thumb').addEventListener('pointercancel', endDrag);
 $('#thumb').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startCountdown(3); } });
 
-let sending = false;
+let sending = false, sentLoc = '', sentPhotos = [];
 async function send(channel) {
   if (sending || myIncident) return; sending = true;
   const text = channel === 'tap' ? '' : $('#transcript').textContent.trim();
   const sc = cfg.scenarios.find(x => x.id === $('#loc').value) || cfg.scenarios[0];
   const body = { channel, text, uiLang: lang, device: 'witness-phone-demo', witness: $('#sealOn').checked ? { name: $('#wName').value, phone: $('#wPhone').value } : null };
-  if ($('#loc').value === 'real' && realPos) Object.assign(body, { lat: realPos[0], lon: realPos[1], place: 'My GPS location' });
-  else Object.assign(body, { scenarioId: sc.id, place: sc.place });
+  const lm = $('#landmark').value.trim();
+  if (locMode === 'gps' && geo) Object.assign(body, { lat: geo.lat, lon: geo.lon, place: (geo.name || 'GPS location') + (lm ? ' · ' + lm : ''), located: { accuracyM: Math.round(geo.acc), at: geo.at, source: 'gps' } });
+  else Object.assign(body, { scenarioId: sc.id, place: lm ? `${sc.place} · ${lm}` : sc.place, located: { at: Date.now(), source: 'demo place' } });
+  if (photos.length) body.photos = photos.slice(0, MAX_PHOTOS);
   try {
     const r = await post('/api/trigger', body);
-    if (!r.id) throw new Error(r.error || 'no id');
+    if (!r.id) { if (r.error && /photo/i.test(r.error)) { $('#hint').textContent = 'One of the photos is too big. Remove it and try again.'; sending = false; return; } throw new Error(r.error || 'no id'); }
+    sentLoc = locLine(); sentPhotos = photos.slice();
     myIncident = r.id; sentAt = Date.now();
     $('#idle').classList.add('hidden'); $('#active').classList.remove('hidden');
     renderActive();
     window.scrollTo(0, 0);
   } catch (e) {
-    $('#hint').textContent = 'Could not send. Check the connection, or call 112 from your phone.';
+    $('#hint').textContent = "We couldn't send it. Please check your signal, or call 112 from your phone.";
   } finally { sending = false; }
 }
 
@@ -209,26 +278,26 @@ function msgText(m) {
 function steps(d) {
   const L = lang, en = L === 'en';
   const S = [{ sim: false, st: 'done', t: 'Report sent', s: myIncident + (sentAt ? ' · ' + new Date(sentAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false }) : '') }];
-  if (!d) { S.push({ sim: false, st: 'now', t: 'Understanding your report…', s: 'Usually under a second' }); return S; }
+  if (!d) { S.push({ sim: false, st: 'now', t: 'Reading your report…', s: 'This takes a second' }); return S; }
   const facts = (d.factsBy?.en || []).slice(0, 2).join(' · ');
-  S.push({ sim: false, st: 'done', t: 'Report understood', s: facts || 'No details: help is sent anyway' });
-  if (d.category === 'none') { S.push({ sim: true, st: 'done', t: 'Nobody hurt: no ambulance needed', s: 'Simulated 108 desk, not a real dispatch' }); return S; }
+  S.push({ sim: false, st: 'done', t: 'We understood your report', s: facts || "No details needed. Help is coming anyway." });
+  if (d.category === 'none') { S.push({ sim: true, st: 'done', t: "Nobody is hurt, so no ambulance is needed", s: 'Thank you for letting us know' }); return S; }
   const live = d.volunteers.filter(x => x.status !== 'declined').sort((a, b) => a.etaMin - b.etaMin);
   const there = d.volunteers.find(x => x.status === 'arrived' || x.status === 'handed over');
   const going = live.find(x => x.status === 'en route');
-  if (there) S.push({ sim: true, st: 'done', t: `Volunteer ${there.first} is with the injured person`, s: 'Simulated volunteer' });
-  else if (going) S.push({ sim: true, st: 'now', t: en ? `Volunteer ${going.first} is coming · ${Math.round(going.etaMin)} min` : T('volunteer_eta', L, { name: going.first, m: Math.round(going.etaMin) }), s: 'Simulated volunteer' });
-  else if (live.length) S.push({ sim: true, st: 'now', t: `${live.length} nearby volunteer${live.length > 1 ? 's' : ''} alerted`, s: 'Simulated volunteers' });
-  else S.push({ sim: true, st: 'wait', t: 'No volunteer nearby: 108 is coming', s: 'Simulated volunteers' });
+  if (there) S.push({ sim: true, st: 'done', t: `Volunteer ${there.first} is with the injured person`, s: 'A trained first-aider from nearby' });
+  else if (going) S.push({ sim: true, st: 'now', t: en ? `Volunteer ${going.first} is coming · ${Math.round(going.etaMin)} min` : T('volunteer_eta', L, { name: going.first, m: Math.round(going.etaMin) }), s: 'A trained first-aider from nearby' });
+  else if (live.length) S.push({ sim: true, st: 'now', t: `We've asked ${live.length} trained first-aider${live.length > 1 ? 's' : ''} nearby to come`, s: 'Waiting for one to say yes' });
+  else S.push({ sim: true, st: 'wait', t: 'No first-aider close by, but the ambulance is coming', s: '' });
   const a = d.ambulance;
   const aDone = a && ['at scene', 'transporting', 'arrived at hospital'].includes(a.status);
-  S.push({ sim: true, st: aDone ? 'done' : a ? 'now' : 'wait', t: aDone ? '108 ambulance has reached the scene' : a ? (en ? `108 ambulance · about ${Math.round(a.etaMin)} min` : T('amb_eta', L, { m: Math.round(a.etaMin) })) : '108 ambulance', s: 'Simulated 108 desk, not a real dispatch' });
+  S.push({ sim: true, st: aDone ? 'done' : a ? 'now' : 'wait', t: aDone ? '108 ambulance has reached the scene' : a ? (en ? `108 ambulance · about ${Math.round(a.etaMin)} min` : T('amb_eta', L, { m: Math.round(a.etaMin) })) : '108 ambulance', s: aDone ? 'The crew is with the injured person' : 'The 108 team knows where you are' });
   const hs = d.hospital;
   if (hs) {
     const ok = hs.accepted === 'accepted';
-    S.push({ sim: true, st: ok ? 'done' : 'now', t: ok ? `${hs.short} trauma team is ready` : (en ? `${hs.short} trauma centre told` : T('hospital', L, { h: hs.short })), s: 'Simulated hospital pre-alert' });
+    S.push({ sim: true, st: ok ? 'done' : 'now', t: ok ? `${hs.short} is ready for the patient` : (en ? `We've told ${hs.short} what you saw` : T('hospital', L, { h: hs.short })), s: ok ? 'The hospital confirmed the ambulance' : 'Waiting for the hospital to confirm' });
     const arrived = a?.status === 'arrived at hospital';
-    S.push({ sim: true, st: arrived ? 'done' : a?.status === 'transporting' ? 'now' : 'wait', t: arrived ? `Patient reached ${hs.short}` : a?.status === 'transporting' ? `On the way to ${hs.short}` : 'Patient taken to hospital', s: 'Simulated' });
+    S.push({ sim: true, st: arrived ? 'done' : a?.status === 'transporting' ? 'now' : 'wait', t: arrived ? `Patient reached ${hs.short}` : a?.status === 'transporting' ? `On the way to ${hs.short}` : 'Patient taken to hospital', s: '' });
   }
   return S;
 }
@@ -255,8 +324,9 @@ function renderActive() {
   const c = cards[aidIdx];
   const factsEn = d?.factsBy?.en || [];
   $('#active').innerHTML = `
-    <div class="thanks"><h1>${L === 'en' ? 'Thank you. Your report is in.' : esc(T('help_coming', L))}</h1>
-      <p>Stay with the injured person if it is safe. You don't need to do anything else on this phone.</p></div>
+    <div class="thanks"><h1>${L === 'en' ? 'Thank you. Help is on the way.' : esc(T('help_coming', L))}</h1>
+      <p>Stay with the injured person if it's safe. You don't need to do anything else on this phone.</p></div>
+    ${sentLoc || sentPhotos.length ? `<div class="card tight w-sum"><div class="row" style="gap:10px"><span class="w-pin-ic ok">${svg('pin', 20)}</span><div class="grow fine">${esc(sentLoc)}</div></div>${sentPhotos.length ? `<div class="w-thumbs sm">${sentPhotos.map((src, i) => `<div class="w-th"><img src="${src}" alt="Photo ${i + 1} you sent"></div>`).join('')}</div><div class="fine">${sentPhotos.length} photo${sentPhotos.length > 1 ? 's' : ''} sent with your report</div>` : ''}</div>` : ''}
     ${d && d.category !== 'none' ? '<div id="wJourney"></div>' : ''}
     <div class="card">${timelineHtml(steps(d))}</div>
     ${c ? `<div class="aid" aria-live="polite">
@@ -265,22 +335,22 @@ function renderActive() {
       <div class="step-text" lang="${esc(L)}">${esc(c.text)}</div>
       <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="hear">${svg('speaker', 18, '#fff')}Hear it</button>${ai.chirp ? aiTag(L === 'or' ? 'Voice: Chirp 3 (en-IN)' : 'Voice: Chirp 3', { title: L === 'or' ? 'No Chirp 3 Odia voice: reads the English step in en-IN' : 'Google Chirp 3 HD voice' }) : ''}
         <button class="btn outline-c" id="nextAid">${aidIdx + 1 < cards.length ? 'Next step' : 'Start again'}</button></div>
-      <div class="row" style="flex-wrap:wrap;gap:8px"><span class="tag ncr">NOT CLINICALLY REVIEWED</span><span class="ncr-line">Not yet reviewed by a clinician. Fixed cards chosen by rules, not AI advice.</span></div>
+      <p class="fine">General first-aid tips. A doctor hasn't checked them yet.</p>
       <div id="voiceNote" class="fine hidden"></div>
     </div>` : ''}
-    ${d?.code ? `<div class="card row" style="gap:14px;align-items:flex-start"><span style="color:var(--green)">${svg('shield', 28)}</span><div class="grow"><div class="eyebrow">Your Good Samaritan code</div><div class="code">${esc(d.code)}</div><div class="fine" style="margin-top:4px">${esc(T('protected', L, { code: d.code }))}</div>${d.claimReady ? `<div class="fine" style="margin-top:6px;color:var(--green-ink);font-weight:700">${esc(T('reward', L))}</div>` : ''}</div></div>` : ''}
+    ${d?.code ? `<div class="card row" style="gap:14px;align-items:flex-start"><span style="color:var(--green)">${svg('shield', 28)}</span><div class="grow"><div class="eyebrow">Your helper number</div><div class="code">${esc(d.code)}</div><div class="fine" style="margin-top:4px">${esc(T('protected', L, { code: d.code }))}</div>${d.claimReady ? `<div class="fine" style="margin-top:6px;color:var(--green-ink);font-weight:700">${esc(T('reward', L))}</div>` : ''}</div></div>` : ''}
     <details class="more" id="dSaid"><summary>What you said</summary><div class="in">
       <div class="row"><span class="eyebrow grow">Your words · ${esc(srcLangLabel(d?.witnessLang))}</span></div>
-      <div class="orig" lang="${esc(String(d?.witnessLang || '').split('-')[0])}">${esc(d?.witnessText) || '<i>Tap only: location sent, no words.</i>'}</div>
-      <div class="eyebrow">What we understood · English ${d?.ai && d.ai.engine !== 'rules' ? aiTag('Gemini') : ''}</div>
-      <div class="chips">${factsEn.map(f => `<span class="chip">${esc(f)}</span>`).join('') || '<span class="fine">No details yet: help is sent anyway.</span>'}</div>
+      <div class="orig" lang="${esc(String(d?.witnessLang || '').split('-')[0])}">${esc(d?.witnessText) || '<i>You sent your location without words.</i>'}</div>
+      <div class="eyebrow">What we understood ${d?.ai && d.ai.engine !== 'rules' ? aiTag('Gemini') : ''}</div>
+      <div class="chips">${factsEn.map(f => `<span class="chip">${esc(f)}</span>`).join('') || '<span class="fine">No details yet. Help is coming anyway.</span>'}</div>
     </div></details>
-    <details class="more" id="dMsg"><summary>Message the volunteer <span class="muted" style="font-weight:400">· auto-translated</span></summary><div class="in">
+    <details class="more" id="dMsg"><summary>Message the first-aider <span class="muted" style="font-weight:400">· in your language</span></summary><div class="in">
       ${msgs.slice(-4).map(m => { const x = msgText(m); return `<div class="msg"><b>${esc(m.from)}:</b> ${esc(x.text)}${x.note ? `<small>${esc(x.note)}</small>` : ''}</div>`; }).join('')}
       <div class="row"><input id="msgIn" class="grow" placeholder="Type a message" aria-label="Message to the volunteer"><button class="btn primary" id="msgSend" aria-label="Send message">${svg('send', 18, '#fff')}</button></div>
     </div></details>
     <div class="foot"><a class="btn outline big block" href="tel:112">${svg('phone', 20)}Call 112 from your phone</a>
-      <p class="fine" style="text-align:center">Volunteers, the 108 desk and hospitals in this demo are simulated. Your name and number are never shown to anyone.</p></div>`;
+      <p class="fine" style="text-align:center">This is a demo. No real ambulance or hospital is contacted. Your name and number are never shown to anyone.</p></div>`;
   journeyAfterSend(d);
   for (const id of openIds) $('#' + id)?.setAttribute('open', '');
   const cEn = (d?.cardsBy?.en || [])[aidIdx]?.text;

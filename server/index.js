@@ -6,7 +6,8 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { CONFIG, ROOT } from './env.js';
 import * as bus from './bus.js';
-import { incidents, trigger, volunteerAction, respondPreAlert, postMessage, viewDM, resetAll } from './pipeline.js';
+import { incidents, trigger, volunteerAction, respondPreAlert, postMessage, viewDM, resetAll, checkPhotos } from './pipeline.js';
+import { placeName } from './place.js';
 import { HOSPITALS } from './hospitals.js';
 import { VOLUNTEERS, AMBULANCES } from './volunteers.js';
 import { routeStats, cacheInfo } from './routing.js';
@@ -16,6 +17,7 @@ import { aiStats, chirpSpeak, voiceReady, GEMINI_MODEL } from './googleai.js';
 import { translatorAvailable, PB } from './translate.js';
 import { WEIGHTS, THRESHOLDS } from './triage.js';
 import * as auth from './auth.js';
+import { crashRoute } from './crash.js';   // Raahat ride mode: automatic crash / fall alerts
 import { fileURLToPath } from 'node:url';
 
 const PUB = path.join(ROOT, 'public');
@@ -24,7 +26,7 @@ const SCENARIOS = data('scenarios.json').scenarios;
 const OSM = data('osm-hospitals.json');
 const NH16 = data('nh16.json');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
-const ROLES = ['witness', 'volunteer', 'desk', 'hospital', 'dm', 'control'];
+const ROLES = ['witness', 'volunteer', 'desk', 'hospital', 'dm', 'control', 'ride'];
 
 // Chirp 3 voice: at most 400 characters, 30 requests a minute per IP, so /api/tts is not an open TTS proxy.
 const TTS_MAX = 400, TTS_PER_MIN = 30;
@@ -103,9 +105,12 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/ai/status') return send(res, 200, aiStatus());
         if (p === '/api/tts') return tts(req, res, url.searchParams.get('text'), url.searchParams.get('lang'));
         if (p === '/api/streams') return send(res, 200, { streams: bus.clientCount(), roles: bus.rolesOnline() });
+        if (p.startsWith('/api/crash/') && await crashRoute(req, res, p, {}, send, refuse)) return;   // Raahat ride mode (rider token)
+        if (p === '/api/place') { const pl = await placeName(url.searchParams.get('lat'), url.searchParams.get('lon')); return send(res, pl ? 200 : 400, pl || { error: 'lat and lon required' }); }
       }
       if (req.method === 'POST') {
         const b = await body(req);
+        if (p.startsWith('/api/crash') && await crashRoute(req, res, p, b, send, refuse)) return;   // Raahat ride mode: no sign-in (the rider is the patient), rate-limited
         if (p === '/api/tts') return tts(req, res, b.text, b.lang);
         if (p === '/api/otp/request') { const r = auth.requestOtp(b.phone); return send(res, r.code, r.body); }
         if (p === '/api/otp/verify') {
@@ -119,7 +124,9 @@ const server = http.createServer(async (req, res) => {
           const sc = b.scenarioId ? SCENARIOS.find(s => s.id === b.scenarioId) : null;
           if (sc && (lat == null || lon == null)) { lat = sc.lat; lon = sc.lon; }
           if (lat == null || lon == null) return send(res, 400, { error: 'lat/lon or scenarioId required' });
-          const inc = await trigger({ ...b, lat, lon, place: b.place || sc?.place });
+          const ph = checkPhotos(b.photos);
+          if (ph.error) return send(res, ph.code, { error: ph.error });
+          const inc = await trigger({ ...b, lat, lon, place: b.place || sc?.place, photos: ph.photos });
           return send(res, 200, { id: inc.id, metrics: inc.metrics, triage: inc.triage.label, hospital: inc.hospital?.chosen?.short || null });
         }
         if (p === '/api/volunteer') { if (refuse(req, res, 'volunteer')) return; const inc = volunteerAction(b.incidentId, b.vid, b.action, 'volunteer phone'); return send(res, inc ? 200 : 404, { ok: Boolean(inc) }); }
@@ -179,7 +186,7 @@ export { server };
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) server.listen(CONFIG.port, () => {
   const c = config();
-  console.log(`\n  Golden Hour Relay (PoC) - http://localhost:${CONFIG.port}`);
+  console.log(`\n  Raahat (demo) - http://localhost:${CONFIG.port}`);
   console.log(`  Role chooser: http://localhost:${CONFIG.port}/   Presenter view (all 5 screens): http://localhost:${CONFIG.port}/demo`);
   console.log(`  Demo sign-in (not production auth): mobile + OTP. Numbers: ${auth.demoNumbers().map(a => `${a.phone} ${a.username}`).join(', ')}. ${auth.OTP_DEMO_SHOW_CODE ? 'No SMS is sent; the code is shown on screen.' : 'OTP_DEMO_SHOW_CODE=0: codes are not shown.'}`);
   console.log(`  Screens: /witness  /volunteer  /desk  /hospital  /dm`);

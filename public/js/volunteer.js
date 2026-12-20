@@ -1,6 +1,7 @@
 // Volunteer phone (demo sign-in, role "volunteer"; actions are checked on the server).
 // One decision per screen: distance, ETA, the injury in one sentence, then equal-size "Can't go" / "I'm going".
-import { $, esc, config, connect, speak, stopSpeaking, hasVoice, qs, makeMap, icon, pref, setPref, fillLangSelect, langName, srcLangLabel, svg, signInGate, signOut, act, aiTag, aiStatus } from './common.js';
+import { $, esc, config, connect, speak, stopSpeaking, hasVoice, qs, makeMap, icon, pref, setPref, fillLangSelect, langName, srcLangLabel, svg, signInGate, signOut, act, aiTag, aiStatus, initTheme } from './common.js';
+initTheme();
 import { rideTrack, celebrate, reduced, mountRelayStrip } from './characters.js';
 
 const cfg = await config();
@@ -94,6 +95,7 @@ function render(d) {
       <p class="what" lang="${esc(L)}">${esc(sentence)} ${aiMark(d)}</p>
       ${d.aiSummary ? `<div class="ai-box fine" lang="en">${aiTag('Gemini summary', { twinkle: true })} ${esc(d.aiSummary)}</div>` : ''}
     </div>
+    ${(d.photos || []).length ? `<div class="ph-strip" aria-label="Photos from the scene">${d.photos.map((p, i) => `<a href="${esc(p.src)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="Scene photo ${i + 1}"></a>`).join('')}</div>` : ''}
     ${going || there ? '<div id="vJourney"></div>' : ''}
     <div class="trio">
       <div><span class="k">108</span><span class="v">${d.ambulanceEtaMin ? Math.round(d.ambulanceEtaMin) + ' min' : 'not needed'}</span></div>
@@ -101,19 +103,19 @@ function render(d) {
       <div><span class="k">Bring</span><span class="v" title="${esc(d.bring.join(', '))}">${esc(d.bring[0] || 'Gloves')}</span></div>
     </div>
     ${me.status === 'alerted' ? `<div class="two"><button class="btn huge" id="decl">Can't go</button><button class="btn go huge" id="acc">${esc(L === 'en' ? "I'm going" : T('accept', L))}</button></div>
-      <p class="fine" style="text-align:center;margin:0">If nobody taps, the demo accepts for you in a few seconds. <span class="tag sim">SIMULATED</span></p>` : ''}
-    ${me.status === 'declined' ? '<div class="card">You said you can\'t go. Other volunteers have been alerted.</div>' : ''}
-    ${going ? `<button class="btn light huge block" id="arr">${esc(L === 'en' ? "I've arrived" : T('arrived', L))}</button><p class="fine" style="text-align:center;margin:0">Arrival is normally detected by a GPS geofence. <span class="tag sim">SIMULATED</span></p>` : ''}
-    ${there ? `<div class="card row" style="gap:14px;align-items:flex-start"><span style="color:#1F9D5C">${svg('shield', 28)}</span><div><div class="eyebrow">Your Good Samaritan code</div><div class="codebox">${esc(me.code)}</div><div class="fine">${me.status === 'handed over' ? 'Handed over to 108. Thank you.' : 'Stay until 108 arrives. Police see only this code.'}</div></div></div>` : ''}
+      <p class="fine" style="text-align:center;margin:0">If nobody taps, the demo says yes for you in a few seconds.</p>` : ''}
+    ${me.status === 'declined' ? '<div class="card">That\'s okay. We\'ve asked other first-aiders nearby.</div>' : ''}
+    ${going ? `<button class="btn light huge block" id="arr">${esc(L === 'en' ? "I've arrived" : T('arrived', L))}</button><p class="fine" style="text-align:center;margin:0">Normally your phone notices when you get there.</p>` : ''}
+    ${there ? `<div class="card row" style="gap:14px;align-items:flex-start"><span style="color:#1F9D5C">${svg('shield', 28)}</span><div><div class="eyebrow">Your helper number</div><div class="codebox">${esc(me.code)}</div><div class="fine">${me.status === 'handed over' ? 'Handed over to 108. Thank you.' : 'Stay until 108 arrives. Police see only this code.'}</div></div></div>` : ''}
     ${c && me.status !== 'alerted' && me.status !== 'declined' ? `<div class="aidd">
       <div class="eyebrow">First aid · ${aidIdx + 1} of ${cards.length}</div>
       <div class="step-text" lang="${esc(L)}">${esc(c.text)}</div>
       <div class="row" style="flex-wrap:wrap"><button class="btn light" id="hear">${svg('speaker', 18)}Hear it${ai.chirp ? ` ${aiTag(L === 'or' ? 'Voice: Chirp 3 (en-IN)' : 'Voice: Chirp 3', { twinkle: true, title: L === 'or' ? 'No Chirp 3 Odia voice: reads the English step in en-IN' : 'Google Chirp 3 HD voice' })}` : ''}</button><button class="btn" id="nextAid">${aidIdx + 1 < cards.length ? 'Next step' : 'Start again'}</button></div>
-      <div class="row" style="gap:8px;flex-wrap:wrap"><span class="tag ncr">NOT CLINICALLY REVIEWED</span><span class="fine">Fixed cards chosen by rules, not AI advice.</span></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><span class="fine">General first-aid tips. A doctor hasn't checked them yet.</span></div>
       <div id="voiceNote" class="fine hidden"></div></div>` : ''}
-    <details class="more" id="vSaid"><summary>Witness said <span class="muted" style="font-weight:400">· ${esc(srcLangLabel(d.witnessLang))}</span></summary><div class="in">
-      <div class="orig" lang="${esc(String(d.witnessLang || '').split('-')[0])}">${esc(d.witnessText) || '<i>Tap only: no words.</i>'}</div>
-      <div class="eyebrow">What we understood · English ${aiMark(d)}</div>
+    <details class="more" id="vSaid"><summary>What the person who reported said <span class="muted" style="font-weight:400">· ${esc(srcLangLabel(d.witnessLang))}</span></summary><div class="in">
+      <div class="orig" lang="${esc(String(d.witnessLang || '').split('-')[0])}">${esc(d.witnessText) || '<i>They sent their location without words.</i>'}</div>
+      <div class="eyebrow">What we understood ${aiMark(d)}</div>
       <div class="chips">${factsEn.map(f => `<span class="chip">${esc(f)}</span>`).join('')}</div>
       ${witnessMsgs.map(m => { const x = msgText(m); return `<div class="msg">${esc(x.text)}${x.note ? `<small>${esc(x.note)}${x.orig ? ': ' + esc(x.orig) : ''}</small>` : ''}</div>`; }).join('')}
       <div class="row"><input id="reply" class="grow" placeholder="Reply (auto-translated)" aria-label="Reply to the witness"><button class="btn go" id="send" aria-label="Send reply">${svg('send', 18, '#fff')}</button></div>
@@ -121,9 +123,9 @@ function render(d) {
     <details class="more" id="vMore"><summary>What to bring and who else is going</summary><div class="in fine">
       <div>Bring: ${d.bring.map(esc).join(', ')}. Your kit: ${esc(me.kit || 'basic first-aid kit')}.</div>
       <div>Others: ${d.others.map(o => `${esc(o.first)} (${esc(o.status)}, ${Math.round(o.etaMin)} min)`).join(' · ') || 'none'}</div>
-      ${d.hospital ? `<div>Patient will go to ${esc(d.hospital.short)} (simulated pre-alert).</div>` : ''}
+      ${d.hospital ? `<div>Patient will go to ${esc(d.hospital.short)} (they've had a heads-up).</div>` : ''}
     </div></details>
-    <p class="fine foot" style="text-align:center">Only go if it is safe. Your identity stays sealed; the witness never sees it.</p>
+    <p class="fine foot" style="text-align:center">Only go if it's safe. Your name is never shown to anyone, including the person who reported.</p>
     </div>`;
   for (const id of openIds) $('#' + id)?.setAttribute('open', '');
   const A = (action) => act('volunteer', '/api/volunteer', { incidentId: d.id, vid: me.id, action });

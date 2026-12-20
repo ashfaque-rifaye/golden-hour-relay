@@ -287,12 +287,12 @@
    "or": "ଡାକ୍ତରଖାନା ପ୍ରସ୍ତୁତ: {h}"
   },
   "protected": {
-   "en": "You are protected. Police see only your code {code}, never your name or number.",
+   "en": "Your name stays private. Police only see your helper number {code}, never your name or phone number.",
    "hi": "आप सुरक्षित हैं। पुलिस को सिर्फ आपका कोड {code} दिखेगा, नाम या नंबर कभी नहीं।",
    "or": "ଆପଣ ସୁରକ୍ଷିତ। ପୋଲିସ କେବଳ ଆପଣଙ୍କ କୋଡ {code} ଦେଖିବ, ନାମ ବା ନମ୍ବର କେବେ ନୁହେଁ।"
   },
   "reward": {
-   "en": "You may be eligible for the ₹25,000 Rah-Veer award. Your claim is pre-filled.",
+   "en": "You could get the government's ₹25,000 Rah-Veer reward for helping. We've filled in the form for you.",
    "hi": "आप ₹25,000 राह-वीर पुरस्कार के पात्र हो सकते हैं। आपका दावा पहले से भरा है।",
    "or": "ଆପଣ ₹25,000 ରାହ-ବୀର ପୁରସ୍କାର ପାଇଁ ଯୋଗ୍ୟ ହୋଇପାରନ୍ତି। ଦାବି ଆଗରୁ ଭରାଯାଇଛି।"
   },

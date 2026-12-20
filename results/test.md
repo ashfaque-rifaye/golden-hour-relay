@@ -1,8 +1,8 @@
 # Test results
 
-`node scripts/test.mjs` on 2026-12-20T14:51:54.493Z (offline, rules engine, cached routes).
+`node scripts/test.mjs` on 2026-12-20T16:16:51.497Z (offline, rules engine, cached routes).
 
-**96 passed, 0 failed, 2 known limitations reproduced.**
+**121 passed, 0 failed, 2 known limitations reproduced.**
 
 
 ## extraction (scripted scenarios)
@@ -65,7 +65,7 @@
 | pass | volunteer screen: no witness name/phone, no volunteer phone (9 messages) |  |
 | pass | dm screen: no witness name/phone, no volunteer phone (3 messages) |  |
 | pass | police copy: no names, only "verified Good Samaritan" codes |  |
-| pass | witness gets a GS code | GS-T5ZM-4A |
+| pass | witness gets a GS code | GS-5LU5-5V |
 | pass | vault stores ciphertext only (no plaintext name) |  |
 
 ## vault
@@ -127,7 +127,40 @@
 | pass | landing page mounts the story scene, labelled as an illustration with simulated responders |  |
 | pass | the witness REPORTING screen has no characters or animation (illustrations only after sending) |  |
 | pass | every illustration and character honours prefers-reduced-motion |  |
-| pass | presenter strip is labelled SIMULATED and moved only by incident events |  |
+| pass | presenter strip is labelled as a demo in plain words and moved only by incident events |  |
+
+## raahat
+
+| Result | Case | Detail |
+|---|---|---|
+| pass | every page I own is titled Raahat and none says "Golden Hour Relay" | 200,200,200,200,200,200 |
+| pass | headers use the new mark, not ghr-mark.svg |  |
+| pass | landing has the two entry buttons: "I saw a crash" -> /witness, "I'm riding: turn on Raahat" -> /ride |  |
+| pass | every page sets the theme before paint (no flash) |  |
+| pass | witness keeps the recorder ids and adds the photo and location controls |  |
+| pass | witness reporting screen has no jargon ("sealed", "simulated", "PII", "verified") |  |
+
+## photos
+
+| Result | Case | Detail |
+|---|---|---|
+| pass | checkPhotos: a small JPEG data URL is accepted |  |
+| pass | checkPhotos: an oversized photo -> 413, a non-image -> 400, more than 3 -> 400, a non-list -> 400 |  |
+| pass | POST /api/trigger with 2 small photos -> 200, stored on incident.photos | HTTP 200 |
+| pass | desk, hospital and volunteer views carry the photos; the witness view only a count |  |
+| pass | POST /api/trigger rejects an oversized photo (413), a non-image (400) and 4 photos (400) | 413/400/400 |
+
+## place
+
+| Result | Case | Detail |
+|---|---|---|
+| pass | /api/place names a GPS point offline (NH-16 place or nearest hospital) and refuses bad input | Jaydev Vihar Flyover, NH-16 |
+
+## offline
+
+| Result | Case | Detail |
+|---|---|---|
+| pass | no network calls from the photo and place tests | 0 calls |
 
 ## sign-in
 
@@ -157,14 +190,14 @@
 
 | Result | Case | Detail |
 |---|---|---|
-| pass | desk and volunteer views carry acceptedAt once a volunteer accepts (drives the animation) | 1797778314466 |
+| pass | desk and volunteer views carry acceptedAt once a volunteer accepts (drives the animation) | 1797783411293 |
 
 ## AI (offline)
 
 | Result | Case | Detail |
 |---|---|---|
 | pass | with AI_OFFLINE=1 extraction falls back to the rules engine | rules: AI offline: rules engine |
-| pass | incident records which engine produced the facts (ai.engine = rules) | {"engine":"rules","ms":0.48,"pending":false,"model":null} |
+| pass | incident records which engine produced the facts (ai.engine = rules) | {"engine":"rules","ms":0.47,"pending":false,"model":null} |
 | pass | Gemini merge never lowers severity (keeps unresponsive, bleeding, count 2) but adds new danger signs | {"injured_count":"rules","consciousness":"rules","breathing":"rules","heavy_bleeding":"rules","trapped":"gemini-test","head_injury":"rules","chest_injury":"rules","abdominal_injury":"rules","limb_fracture":"rules","burns":"rules","vomiting":"rules","fire_risk":"rules","child_or_elderly":"rules","helmet":"gemini-test","vehicles":"gemini-test","mechanism":"rules","no_injury":"rules","minor_injury":"rules","landmark":"rules"} |
 | pass | /api/ai/status reports offline (rules engine) | AI offline · rules engine |
 | pass | /api/ai/status holds no secret values |  |
@@ -177,5 +210,27 @@
 | Result | Case | Detail |
 |---|---|---|
 | pass | still no network calls after the AI tests | 0 calls |
+
+## ride crash alerts
+
+| Result | Case | Detail |
+|---|---|---|
+| pass | POST /api/crash works without sign-in and creates an incident through the normal pipeline | HTTP 200 GHR-0005 |
+| pass | a no-response crash is triaged at least SERIOUS and goes to a hospital | CRITICAL -> SCB Cuttack |
+| pass | the pipeline text is written from the signals | Automatic crash alert from Raahat: impact 6.1 g at 58 km/h on a motorbike, the rider is not responding to the phone after 15 s, heart rate 128. |
+| pass | live vitals are appended with the rider token; a wrong token is refused (403) | HTTP 200/403 |
+| pass | "Send ambulance" needs a hospital sign-in (403 without) | HTTP 403 |
+| pass | hospital confirms the ambulance; the ride screen gets the ETA over the live channel | HTTP 200, flash,crash,crash,crash:ambulance |
+| pass | hospital sees blood group, allergies and family numbers; desk sees names only; nobody sees the token |  |
+| pass | "I'm okay" cancels the alert (rider token, no sign-in) | HTTP 200 |
+| pass | POST /api/crash is rate-limited to 10 a minute per IP (429) | 400,400,400,400,400,400,400,400,400,400,429 |
+| pass | /ride page answers 200 and has the demo controls the video uses | HTTP 200 |
+| pass | ride and hospital copy avoid jargon (sealed, verified, simulated, PII, evidence chain) |  |
+
+## offline
+
+| Result | Case | Detail |
+|---|---|---|
+| pass | still no network calls after the ride tests | 0 calls |
 
 All robustness utterances were written by the PoC author; non-English ones need native-speaker review.

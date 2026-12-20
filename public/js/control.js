@@ -2,7 +2,8 @@
 // A slim "what just happened" strip lights up as the relay runs, and the pane that changed is outlined.
 // The page holds ONE live stream (window.__ghrHub, created in demo.html); the five panes and this script all
 // subscribe to it. This script does NOT acknowledge messages, so measured latencies stay those of the screens.
-import { $, h, esc, post, config, srcLangLabel, me, signInGate, mountAiPill } from './common.js';
+import { $, h, esc, post, config, srcLangLabel, me, signInGate, mountAiPill, initTheme } from './common.js';
+initTheme();
 import { mountRelayStrip, witness } from './characters.js';
 
 const cfg = await config();
@@ -13,12 +14,12 @@ $('#speed').value = String(cfg.simSpeed);
 const PANE = { w: 'witness phone (1)', v: 'volunteer phone (2)', d: '108 desk (3)', h: 'hospital (4)', m: 'district office (5)' };
 const STEPS = [
   { k: 'report', t: 'Report received', pane: 'w' },
-  { k: 'facts', t: 'Facts extracted', pane: 'd' },
-  { k: 'severity', t: 'Severity scored', pane: 'd' },
+  { k: 'facts', t: 'Report understood', pane: 'd' },
+  { k: 'severity', t: 'How serious it is', pane: 'd' },
   { k: 'hospital', t: 'Right hospital chosen', pane: 'h' },
-  { k: 'volunteers', t: 'Volunteers alerted', pane: 'v', sim: true },
-  { k: 'amb', t: '108 notified', pane: 'd', sim: true },
-  { k: 'sealed', t: 'Helper identity sealed', pane: 'm' },
+  { k: 'volunteers', t: 'First-aiders asked', pane: 'v', sim: true },
+  { k: 'amb', t: '108 told', pane: 'd', sim: true },
+  { k: 'sealed', t: "Helper's name kept private", pane: 'm' },
   { k: 'claim', t: 'Reward claim ready', pane: 'm' },
 ];
 let state = {};            // k -> { st: 'done'|'skip'|'wait', d: detail }
@@ -34,7 +35,7 @@ function drawFlow() {
     const visible = x && shown.has(s.k);
     const cls = visible ? (x.st === 'done' ? 'done' : x.st === 'skip' ? 'skip' : 'wait') : '';
     const detail = visible ? x.d : `shown on the ${PANE[s.pane]}`;
-    $('#flow').append(h('div', { class: `fs ${cls}${s.sim ? ' sim' : ''}`, 'data-k': s.k, title: `${s.t}: ${detail}${s.sim ? ' (simulated)' : ''}`, onclick: () => visible && highlight(s.pane) },
+    $('#flow').append(h('div', { class: `fs ${cls}${s.sim ? ' sim' : ''}`, 'data-k': s.k, title: `${s.t}: ${detail}${s.sim ? ' (demo)' : ''}`, onclick: () => visible && highlight(s.pane) },
       h('span', { class: 'k' }, String(i + 1)), h('span', { class: 't' }, s.t)));
   });
 }
@@ -78,7 +79,7 @@ function pump() {
 }
 function settle() {
   const claim = state.claim;
-  if (claim?.st === 'done') $('#relayState').textContent = 'Claim ready: try "Unseal (logged)" on the district office screen (5)';
+  if (claim?.st === 'done') $('#relayState').textContent = 'Reward ready: the district office (5) can now pay the person who helped';
   else if (Object.keys(state).length) $('#relayState').textContent = 'Relay running: the claim waits for hospital admission';
 }
 
@@ -97,15 +98,15 @@ function fromIncident(inc, instant) {
   const hc = inc.hospital?.chosen;
   setStep('hospital', hc ? 'done' : 'skip', hc ? `${hc.short} · ${hc.etaMin} min` : 'not needed: no injury', instant);
   const n = (inc.volunteers || []).length;
-  setStep('volunteers', n ? 'done' : 'skip', n ? `${n} within ${cfg.alertRadiusM / 1000} km (sim)` : inc.triage?.category === 'none' ? 'not needed' : 'none in range: 108 only', instant);
+  setStep('volunteers', n ? 'done' : 'skip', n ? `${n} within ${cfg.alertRadiusM / 1000} km ` : inc.triage?.category === 'none' ? 'not needed' : 'none in range: 108 only', instant);
   setStep('amb', inc.ambulance ? 'done' : 'skip', inc.ambulance ? `${inc.ambulance.status} (sim)` : 'not needed', instant);
   const codes = (inc.helperCodes || []).length + (inc.volunteers || []).filter(v => v.code).length;
-  setStep('sealed', codes ? 'done' : 'skip', codes ? `${codes} Good Samaritan code${codes > 1 ? 's' : ''}` : 'no identity given', instant);
+  setStep('sealed', codes ? 'done' : 'skip', codes ? `${codes} helper number${codes > 1 ? 's' : ''}` : 'no identity given', instant);
   if (!state.claim) setStep('claim', 'wait', 'waits for hospital admission (sim)', instant);
 }
 function fromDM(c, instant) {
   if (c.id !== current) return;
-  if (c.claim) setStep('claim', 'done', `₹25,000 pre-filled · ${c.chainCheck?.ok ? 'chain verified' : 'chain broken'}`, instant);
+  if (c.claim) setStep('claim', 'done', `₹25,000 filled in · ${c.chainCheck?.ok ? 'records intact' : 'records changed'}`, instant);
 }
 
 // live channel: subscribe to the page's single hub stream (no extra EventSource).

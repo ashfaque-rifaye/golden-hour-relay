@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hospital pre-alert · Golden Hour Relay</title>
-<meta name="theme-color" content="#FAF9F6">
+<title>Emergency department · Raahat</title>
+<script>/* no-flash theme */(function(){try{var t=localStorage.getItem('raahat.theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+<meta name="theme-color" content="#0B0D10">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/ghr.css">
 <link rel="stylesheet" href="/css/characters.css">
@@ -28,19 +29,21 @@
   @media (max-width: 560px) { .pa .bd { grid-template-columns: 1fr; } .eta { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 12px; flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 10px; } .eta .n { font-size: 48px; } .pa h2 { font-size: 20px; } }
 </style>
 <link rel="stylesheet" href="/css/redesign.css">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/img/brand/raahat-mark.svg">
+<link rel="apple-touch-icon" href="/img/brand/raahat-icon-180.png">
 </head>
 <body class="rd-hosp">
-<div class="demostrip"><span class="tag sim">DEMO MODE</span>Simulated hospital. No real hospital receives this pre-alert.</div>
+<div class="demostrip">Demo: no real hospital receives this.</div>
 <header class="topbar">
-  <div class="row" style="gap:14px;flex-wrap:wrap"><a href="/" class="brand-logo-only" aria-label="Golden Hour Relay home"><img class="ghr-logo" src="/img/brand/ghr-mark.svg" width="28" height="28" alt="" aria-hidden="true"></a><span class="title" id="hname">Emergency department</span><span class="sub">Trauma pre-alerts</span><span id="conn" class="conn" title="connecting"></span></div>
-  <div class="row" style="flex-wrap:wrap"><select id="hsel" aria-label="Which hospital" style="min-height:44px;font-size:14px"></select><span class="sub" id="who">Demo sign-in</span><button class="linkbtn" id="out">Sign out</button></div>
+  <div class="row" style="gap:14px;flex-wrap:wrap"><a href="/" class="brand-logo-only" aria-label="Raahat home"><img class="ghr-logo" src="/img/brand/raahat-mark.svg" width="30" height="30" alt="" aria-hidden="true"></a><span class="title" id="hname">Emergency department</span><span class="sub">Patients on their way to you</span><span id="conn" class="conn" title="connecting"></span></div>
+  <div class="row" style="flex-wrap:wrap"><select id="hsel" aria-label="Which hospital" style="min-height:44px;font-size:14px"></select><span class="sub" id="who">Demo sign-in</span><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme"></button><button class="linkbtn" id="out">Sign out</button></div>
 </header>
 <main class="main">
   <div id="hJourney" class="hidden"></div>
-  <div id="incoming"><div class="empty"><b style="color:var(--ink);font-size:18px">No incoming patients</b><span>Pre-alerts appear here seconds after a crash is reported.</span></div></div>
-  <details class="more"><summary>This hospital's capability tags</summary><div class="in"><div class="caps" id="caps">Follows the latest pre-alert.</div><p class="fine">Tags are assumptions from public descriptions, not verified with the hospital. A pilot needs a shift-wise readiness feed.</p></div></details>
-  <p class="fine">Pre-alert card pattern after Pulsara: summary, ETA, one decision. Auto-accepts after a few seconds in the demo if nobody answers. <span class="tag sim">SIMULATED</span></p>
+  <div id="crashAlerts" class="stack" style="gap:16px"></div>
+  <div id="incoming"><div class="empty"><b style="color:var(--ink);font-size:18px">Nobody on the way right now</b><span>When someone reports a crash, or a rider's phone calls for help by itself, the patient shows up here within seconds.</span></div></div>
+  <details class="more"><summary>What this hospital can handle</summary><div class="in"><div class="caps" id="caps">Shows the hospital of the latest patient.</div><p class="fine">We took these from public descriptions. In a real rollout each hospital would keep them up to date, shift by shift.</p></div></details>
+  <p class="fine">One card per patient: what happened, how far away they are, and one decision for you. If nobody answers, the demo answers for you after a short wait.</p>
 </main>
 <script type="module" src="/js/hospital.js"></script>
 </body>

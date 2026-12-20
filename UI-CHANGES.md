@@ -1,3 +1,16 @@
+# UI changes: Raahat rename, witness photos + location, plain words, light and dark themes (20 Dec 2026, 21:28 to 21:45 IST)
+
+Status: **done, and the app works.** `npm test`: **121 passed, 0 failed** (includes the other builder's new tests). Checked with headless Playwright at 390x844 and 1440x900 in both themes.
+
+- **Rename:** Golden Hour Relay is now **Raahat** ("relief"; "raah" is road). Tagline: "Help on the way, in the first hour." Every page I own uses `/img/brand/raahat-mark.svg` and an Apple touch icon. Landing wordmark: "Raahat" in Space Grotesk 700 with "राहत". README and package.json updated. Incident ids stay `GHR-0001` (internal).
+- **Witness photos:** "Add photos" (up to 3; `#photoIn` file input with `capture="environment"`, big tile `#addPhoto`, previews in `#photoList` with remove buttons, count in `#photoCount`). Resized on the phone to 1024 px JPEG at 0.7 (re-encoding drops EXIF). Shown again in the review sheet (`#rvPhotos`) and after sending.
+- **Witness location:** asks for GPS on load (not inside /demo iframes). Pin card `#locPin` with place name `#locName` and "Location tagged at HH:MM · within N m" in `#locAcc`. `#realGps` = "Use my location". If denied: plain message, a landmark box `#landmark`, and the demo NH-16 place picker `#loc` (kept for the presenter view).
+- **Server:** `POST /api/trigger` accepts `photos` (max 3, `data:image/jpeg|png|webp` only, under 400 KB each; otherwise 400 or 413) and `located` (accuracy, time). Stored as `incident.photos`; sent in the desk, hospital and volunteer views (witness view gets only a count). New `GET /api/place?lat=&lon=` (`server/place.js`): Google Geocoding when configured, else the nearest NH-16 place, named NH-16 stretch or OSM hospital; never blocks a report.
+- **Desk and volunteer** show the scene photos; the desk also says when the location came from phone GPS.
+- **Plain words:** "sealed", "simulated", "verified", "evidence chain", "pre-alert", "PROOF OF CONCEPT" and similar are replaced across landing, witness, desk, demo, volunteer and district office. One short demo note per screen: "This is a demo. No real ambulance or hospital is contacted."
+- **Landing story:** five steps (crash; riding with Raahat; bystander report; hospital heads-up; helpers protected and rewarded) beside the 3D logo (swaps by theme), with "I saw a crash" -> /witness and "I'm riding: turn on Raahat" -> /ride.
+- **Themes:** tokens at the top of the "RAAHAT" section at the end of `redesign.css` (`--bg --surface --surface-2 --fg --fg-muted --border --accent --accent-strong --on-accent --gold --ok --warn --link`). `--text` was already the font stack, so text colour is `--fg`. Inline head script sets `data-theme` before paint; `initTheme()` in `common.js` wires the sun/moon `#themeBtn` and syncs open tabs and iframes. The toggle is hidden inside /demo iframes.
+
 # UI changes: redesign (Direction B) + road journey, 20 Dec 2026 (19:36 to 20:10 IST)
 
 Status: **done, and the app works.** `npm test`: **96 passed, 0 failed**. Backups of every changed file: `_backup-redesign/`.

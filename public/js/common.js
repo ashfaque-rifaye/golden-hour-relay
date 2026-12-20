@@ -165,6 +165,10 @@ const P = {
   send: '<path d="M4 12l16-8-6 16-2-6-8-2z"/>',
   play: '<path d="M7 5l12 7-12 7V5z"/>',
   back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 4 15.5l-1-3a1.5 1.5 0 0 1 2.6-1.4L8 14"/>',
 };
 export const svg = (name, size = 20, stroke = 'currentColor', w = 2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
@@ -381,3 +385,30 @@ export function registerSW() {
   navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(e => console.warn('[sw] not registered:', e.message));
 }
 // registerSW() is not called yet: public/sw.js and the manifest icons are not built (see UI-CHANGES.md).
+
+
+// ------------------------------------------------------------------ light / dark theme (Raahat)
+// Each page's <head> sets data-theme before paint (saved choice, else prefers-color-scheme). initTheme() wires the
+// sun/moon button: pass the button (or nothing to use #themeBtn). Choice saved in localStorage 'raahat.theme'.
+export function currentTheme() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
+export function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('raahat.theme', t); } catch {}
+  document.dispatchEvent(new CustomEvent('raahat:theme', { detail: t }));
+  for (const b of document.querySelectorAll('.theme-btn')) paintThemeBtn(b);
+}
+function paintThemeBtn(b) {
+  const t = currentTheme();
+  b.innerHTML = svg(t === 'dark' ? 'sun' : 'moon', 20);
+  b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  b.title = b.getAttribute('aria-label');
+}
+export function initTheme(btn = document.getElementById('themeBtn')) {
+  if (!document.documentElement.dataset.theme) {
+    let t = null; try { t = localStorage.getItem('raahat.theme'); } catch {}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  }
+  if (!window.__raahatThemeSync) { window.__raahatThemeSync = true; addEventListener('storage', (e) => { if (e.key === 'raahat.theme' && e.newValue) { document.documentElement.dataset.theme = e.newValue; for (const b of document.querySelectorAll('.theme-btn')) paintThemeBtn(b); document.dispatchEvent(new CustomEvent('raahat:theme', { detail: e.newValue })); } }); }
+  if (btn) { btn.classList.add('theme-btn'); paintThemeBtn(btn); btn.onclick = () => setTheme(currentTheme() === 'dark' ? 'light' : 'dark'); }
+  return currentTheme();
+}

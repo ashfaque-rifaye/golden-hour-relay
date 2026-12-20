@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>108 desk · Golden Hour Relay</title>
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("raahat.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>108 desk · Raahat</title>
 <meta name="theme-color" content="#0F1115">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -57,27 +57,27 @@
   @media (max-width: 560px) { .incH { flex-direction: column; gap: 10px; } .incH h1 { font-size: 22px; } .lat { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mapcard { height: 220px; } }
 </style>
 <link rel="stylesheet" href="/css/redesign.css">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/img/brand/raahat-icon-180.png">
 </head>
 <body class="rd-desk rd-dark">
-<div class="demostrip"><span class="tag sim">DEMO MODE</span>No real 108, hospital or volunteer systems are contacted from this screen.</div>
+<div class="demostrip"><span class="tag sim">Demo</span>This is a demo. No real ambulance or hospital is contacted.</div>
 <header class="topbar">
-  <div class="row" style="gap:14px"><a href="/" class="brand-logo-only" aria-label="Golden Hour Relay home"><img class="ghr-logo" src="/img/brand/ghr-mark.svg" width="28" height="28" alt="" aria-hidden="true"></a><span class="title">108 desk</span><span class="sub">Khurda district · NH-16 corridor</span><span id="conn" class="conn" title="connecting"></span><span id="aiPill" class="ai-pill off">AI status…</span></div>
-  <div class="row"><span class="sub" id="who">Demo sign-in</span><button class="linkbtn" id="out">Sign out</button></div>
+  <div class="row" style="gap:14px"><a href="/" class="brand-logo-only" aria-label="Raahat home"><img class="ghr-logo" src="/img/brand/raahat-mark.svg" width="28" height="28" alt="" aria-hidden="true"></a><span class="title">108 desk</span><span class="sub">Khurda district · NH-16 corridor</span><span id="conn" class="conn" title="connecting"></span><span id="aiPill" class="ai-pill off">AI status…</span></div>
+  <div class="row"><button class="iconbtn theme-btn" id="themeBtn" type="button"></button><span class="sub" id="who">Demo sign-in</span><button class="linkbtn" id="out">Sign out</button></div>
 </header>
 <div class="cols">
   <aside class="queue" aria-label="Incident queue">
     <div class="eyebrow" id="qh">Queue · 0 open</div>
     <div id="queue" style="display:contents"></div>
     <div class="inject">
-      <div class="row"><span class="eyebrow grow">Inject a 112 call</span><span class="tag sim">SIMULATED</span></div>
+      <div class="row"><span class="eyebrow grow">Add a practice 112 call</span></div>
       <select id="scSel"></select>
-      <button class="btn" id="callBtn">Simulate a 112 call</button>
+      <button class="btn" id="callBtn">Add a practice call</button>
     </div>
   </aside>
-  <main class="centre" id="centre"><div class="empty"><b style="font-size:18px;color:var(--ink)">Waiting for a report</b><span>New crash reports appear here within a second. Trigger one from the witness phone, or inject a simulated 112 call.</span></div></main>
+  <main class="centre" id="centre"><div class="empty"><b style="font-size:18px;color:var(--ink)">Waiting for a report</b><span>New crash reports appear here within a second. Send one from the witness phone, or add a practice 112 call.</span></div></main>
   <aside class="side" id="side">
-    <div class="eyebrow">Right hospital, not nearest</div>
+    <div class="eyebrow">The right hospital, not just the nearest</div>
     <p class="fine">The chosen trauma centre and the nearest hospital appear here for each crash.</p>
   </aside>
 </div>

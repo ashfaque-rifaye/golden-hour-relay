@@ -1,4 +1,6 @@
-# Golden Hour Relay
+# Raahat
+
+*Help on the way, in the first hour.* (Formerly Golden Hour Relay.)
 
 **One crash report, in any Indian language, automatically does four things: alerts verified volunteers nearby, turns panicked speech into structured facts, pre-alerts the hospital that can actually treat the injury, and protects the helper's identity while pre-filling their ₹25,000 Rah-Veer claim.**
 

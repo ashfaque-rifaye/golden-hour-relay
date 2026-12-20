@@ -28,6 +28,27 @@ const pending = new Map(); // key -> timeout handle (kept OUT of serialised obje
 const setPending = (key, h) => { clearPending(key); pending.set(key, h); };
 const clearPending = (key) => { const h = pending.get(key); if (h) { clearTimeout(h); timers.delete(h); pending.delete(key); } };
 
+// ------------------------------------------------------------------ witness photos
+// Up to 3 photos per report, sent by the phone as data URLs (already resized and re-encoded there, which strips EXIF).
+export const PHOTO_MAX = 3, PHOTO_MAX_BYTES = 400 * 1024;
+const PHOTO_RE = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/;
+/** Returns { photos } or { code, error }. Bytes are counted from the base64 payload. */
+export function checkPhotos(list) {
+  if (list == null) return { photos: [] };
+  if (!Array.isArray(list)) return { code: 400, error: 'photos must be a list' };
+  if (list.length > PHOTO_MAX) return { code: 400, error: `at most ${PHOTO_MAX} photos` };
+  const out = [];
+  for (const p of list) {
+    const m = typeof p === 'string' ? PHOTO_RE.exec(p) : null;
+    if (!m) return { code: 400, error: 'photos must be JPEG, PNG or WebP images' };
+    const bytes = Math.floor(m[2].length * 3 / 4) - (m[2].endsWith('==') ? 2 : m[2].endsWith('=') ? 1 : 0);
+    if (bytes > PHOTO_MAX_BYTES) return { code: 413, error: `each photo must be under ${PHOTO_MAX_BYTES / 1024} KB` };
+    out.push({ src: p, type: 'image/' + m[1], bytes, t: Date.now() });
+  }
+  return { photos: out };
+}
+const photosOut = (inc) => (inc.photos || []).map(p => ({ src: p.src, bytes: p.bytes, t: p.t }));
+
 export function resetAll() { for (const h of timers) clearTimeout(h); timers.clear(); pending.clear(); incidents.clear(); }
 
 // ------------------------------------------------------------------ views (role-safe payloads)
@@ -51,7 +72,7 @@ export function viewDesk(inc) {
     volunteers: inc.volunteers.map(volPublic), volunteerSource: inc.volunteerSource,
     ambulance: inc.ambulance, preAlert: inc.preAlert, timeline: inc.timeline, metrics: inc.metrics, status: inc.status,
     corroboration: inc.sources.length, helperCodes: inc.helpers.map(h => ({ code: h.code, role: h.role })),
-    police: viewPolice(inc), summaryEn: summaryEn(inc),
+    police: viewPolice(inc), summaryEn: summaryEn(inc), photos: photosOut(inc), located: inc.located || null,
   };
 }
 
@@ -77,7 +98,7 @@ export function viewHospital(inc) {
     transportEtaMin: h?.etaMin, ambulanceStatus: inc.ambulance?.status, preAlert: inc.preAlert,
     corroboration: new Set(inc.sources.map(s => s.deviceHash)).size, reason: inc.hospital.reason, comparison: inc.hospital.comparison,
     createdAt: inc.createdAt, transcriptEn: inc.extraction?.translation_en || null, firstSourceLang: inc.sources[0].lang,
-    aiSummary: inc.extraction?.summary_en || null, ai: inc.ai,
+    aiSummary: inc.extraction?.summary_en || null, ai: inc.ai, photos: photosOut(inc),
   };
 }
 
@@ -91,7 +112,7 @@ function viewWitness(inc) {
     volunteers: inc.volunteers.map(v => ({ first: firstName(v.name), role: v.role, etaMin: r1(v.etaS / 60), status: v.status, lat: v.lat, lon: v.lon })),
     ambulance: inc.ambulance && { etaMin: r1(inc.ambulance.toSceneS / 60), status: inc.ambulance.status },
     hospital: inc.hospital.chosen && { short: inc.hospital.chosen.short, accepted: inc.preAlert?.status }, status: inc.status, scene: inc.scene,
-    claimReady: Boolean(inc.claim), ai: inc.ai,
+    claimReady: Boolean(inc.claim), ai: inc.ai, photoCount: (inc.photos || []).length, place: inc.place, located: inc.located || null,
   };
 }
 
@@ -104,6 +125,7 @@ function viewVolunteer(inc, v) {
     hospital: inc.hospital.chosen && { short: inc.hospital.chosen.short, etaMin: inc.hospital.chosen.etaMin },
     ambulanceEtaMin: inc.ambulance ? r1(inc.ambulance.toSceneS / 60) : null, witnessText: inc.sources[0].text, witnessLang: inc.sources[0].lang,
     ai: inc.ai, aiSummary: inc.extraction?.summary_en || null,
+    photos: photosOut(inc),
     others: inc.volunteers.filter(o => o.id !== v.id).map(o => ({ first: firstName(o.name), etaMin: r1(o.etaS / 60), status: o.status })),
   };
 }
@@ -132,7 +154,7 @@ function mark(inc, label, extra = {}) {
 }
 
 // ------------------------------------------------------------------ main entry
-export async function trigger({ channel = 'tap', text = '', lat, lon, place = null, lang = null, uiLang = null, scenarioId = null, witness = null, device = null, allowLive = true, simulate = true }) {
+export async function trigger({ channel = 'tap', text = '', lat, lon, place = null, lang = null, uiLang = null, scenarioId = null, witness = null, device = null, allowLive = true, simulate = true, photos = [], located = null }) {
   const tStart = performance.now();
   const scene = [Number(lat), Number(lon)];
   const deviceHash = hashDevice(device || `${channel}:${Math.random()}`);
@@ -140,7 +162,7 @@ export async function trigger({ channel = 'tap', text = '', lat, lon, place = nu
   // De-duplicate / corroborate: same crash reported again within 400 m and 20 min
   for (const inc of incidents.values()) {
     if (inc.status !== 'closed' && haversineM(inc.scene, scene) < 400 && Date.now() - inc.createdAt < 20 * 60000) {
-      return corroborate(inc, { channel, text, lang, uiLang, deviceHash, witness, allowLive });
+      return corroborate(inc, { channel, text, lang, uiLang, deviceHash, witness, allowLive, photos });
     }
   }
 
@@ -148,6 +170,7 @@ export async function trigger({ channel = 'tap', text = '', lat, lon, place = nu
   const inc = {
     id, t0: tStart, createdAt: Date.now(), scene, place: place || 'NH-16 corridor', scenarioId, sources: [], helpers: [], volunteers: [],
     timeline: [], metrics: {}, status: 'open', preAlert: null, ambulance: null, claim: null,
+    photos: (photos || []).slice(0, PHOTO_MAX), located: located && typeof located === 'object' ? { accuracyM: Number(located.accuracyM) || null, at: Number(located.at) || Date.now(), source: String(located.source || 'gps').slice(0, 20) } : null,
   };
   incidents.set(id, inc);
   mark(inc, `Trigger received (${channel})`);
@@ -255,7 +278,8 @@ async function enrich(inc, { allowLive, text }) {
   }
 }
 
-async function corroborate(inc, { channel, text, lang, uiLang, deviceHash, witness, allowLive }) {
+async function corroborate(inc, { channel, text, lang, uiLang, deviceHash, witness, allowLive, photos = [] }) {
+  if (photos?.length) inc.photos = [...(inc.photos || []), ...photos].slice(-6);
   const ex = extractRules(text);
   const src = { channel, text, lang: lang || ex.lang, uiLang, deviceHash, t: Date.now(), translation: null };
   if (witness && (witness.name || witness.phone)) {

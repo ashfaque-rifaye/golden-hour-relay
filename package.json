@@ -1,7 +1,7 @@
 {
   "name": "golden-hour-relay",
   "version": "0.1.0",
-  "description": "Golden Hour Relay - one crash report sets off verified volunteers, a distress translator, right-hospital-first routing and a confidential Good Samaritan reward. PoC for the IIT Madras CoERS Road Safety Hackathon 2027, Theme 3.",
+  "description": "Raahat (formerly Golden Hour Relay): help on the way, in the first hour. Report a road crash with photos and location, no account needed; the right hospital gets a heads-up, a nearby first-aider is asked to come, and helpers are protected and rewarded. Demo for the IIT Madras CoERS Road Safety Hackathon 2027, Theme 3.",
   "type": "module",
   "private": true,
   "license": "MIT",
