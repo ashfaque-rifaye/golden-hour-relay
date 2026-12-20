@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": false },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "https://golden-hour-relay-upm6wwty7q-el.a.run.app/$1" }
+  ]
+}

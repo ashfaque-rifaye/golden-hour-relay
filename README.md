@@ -8,6 +8,22 @@ Proof of concept for the IIT Madras CoERS Road Safety Hackathon 2027, **Theme 3:
 
 ---
 
+
+## Live demo
+
+- **App:** https://golden-hour-relay.vercel.app
+  - Presenter view, all five screens: `/demo`.
+  - Witness: `/witness`. No account needed.
+  - Responders sign in with a fictional demo number and a one-time code shown on screen; no SMS is sent. Numbers: `data/demo-numbers.md`.
+- **Hosting:** the relay server keeps live state and streams events (SSE), so it runs on Google Cloud Run (`asia-south1`): https://golden-hour-relay-upm6wwty7q-el.a.run.app. The Vercel project is a thin proxy in front of it (`deploy/vercel/`).
+- **Google stack:**
+  - **Gemini 3 Flash on Vertex AI:** refines facts, translates and summarises. It runs after the rules engine, can raise severity but never lower it, and never writes first aid.
+  - **Chirp 3 HD:** voices.
+  - **Google Routes API:** traffic-aware drive times, for the hospital and volunteer ranking and the route lines.
+  - **Google Maps (Map Tiles API):** the base maps.
+  - **Cloud Run:** hosts the server.
+- **Fallbacks:** OSRM, then cached routes, then a straight-line estimate; OpenStreetMap tiles; the browser voice. All are offline-safe.
+
 ## 1. Theme and problem
 
 After a highway crash the first 10–20 minutes are usually lost:
