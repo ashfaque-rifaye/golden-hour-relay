@@ -160,7 +160,7 @@ npm run build:routes   # rebuild the OSRM route cache (needs internet)
 
 Speech recognition uses the browser's Web Speech API (best in Chrome or Edge). In Chrome it is processed online by the browser vendor and needs network. Without it, type the report, use the tap-only button, or play a scripted voice note.
 
-## 5. Real vs simulated
+## 5. What is real and what is demo
 
 | Part | Status |
 |---|---|
@@ -278,17 +278,25 @@ Evidence sources cited above (see `IDEAS.md` at the project root for the full li
 - **Geofence by straight line, rank by road ETA,** with a walking option, because divided highways make road distance misleading.
 - **Simulated parts auto-advance** (hospital accepts after 6 s, the first volunteer after 9 s) so the demo runs hands-free. Clicking on any screen overrides this.
 - **Port 5310** to avoid common dev ports. Simulated clock ×20.
-- Map tiles are OSM's standard tiles with a CSS dark filter, because CARTO's dark tiles need a key.
+- Map tiles are Google Maps (Map Tiles API, dark style) where the browser key allows it, otherwise OpenStreetMap's standard tiles with a CSS dark filter.
 
 ## 9. Demo and pitch
 
-- Demo video: *to be recorded and linked by the team* (script: [`submission/video-script.md`](submission/video-script.md))
-- Pitch deck: [`submission/pitch-deck.md`](submission/pitch-deck.md)
-- Idea document: [`submission/idea-document.md`](submission/idea-document.md)
+- **Demo video (1:58):** [`submission/Raahat-demo.mp4`](submission/Raahat-demo.mp4). Also on Google Drive: *Drive link added at submission*.
+- **Pitch deck (10 slides, PDF):** [`submission/Raahat-pitch-deck.pdf`](submission/Raahat-pitch-deck.pdf)
+- **Idea document (PDF):** [`submission/Raahat-idea.pdf`](submission/Raahat-idea.pdf). Source: [`submission/idea-document.md`](submission/idea-document.md)
+- **Try it live:** https://golden-hour-relay.vercel.app (ride mode: `/ride`, all screens: `/demo`)
 
 ## 10. Team
 
-*To be filled in by the team (names, roles, institution).*
+**Team Stormbreakers** (solo entry). One person built all of it:
+
+- **Product and research:** problem evidence, NH-16 corridor data, hospital capability list, the Rah-Veer reward design.
+- **Software:** the Node server (triage rules, hospital ranking, crash alerts, the private name store, live updates), the six screens, ride mode, and the 121 tests and benchmark.
+- **Google stack:** Gemini 3 Flash on Vertex AI, Chirp 3 voices, Google Maps and Routes, Cloud Run and Vercel hosting.
+- **Design:** the Raahat logo (also built in 3D in Blender), light and dark themes, the demo film and the deck.
+
+AI coding assistants helped write code and documents. Every number comes from the repo or a cited source.
 
 ## Project layout
 

@@ -2,8 +2,10 @@
 
 *Help on the way, in the first hour.* (Formerly Golden Hour Relay.)
 
-**IIT Madras CoERS Road Safety Hackathon 2027 · Theme 3: Emergency care that saves crash victims**
-Team: **Stormbreakers** (solo entry) · Stage: **working app, live online** (https://golden-hour-relay.vercel.app; six live screens, 121 tests and a benchmark in the repo)
+**IIT Madras CoERS Road Safety Hackathon 2027**
+
+**Theme:** Theme 3, Emergency care that saves crash victims.
+Team: **Stormbreakers** (solo entry) · Stage: **working app, live online** (https://golden-hour-relay.vercel.app; six live screens, 121 tests and a benchmark in the repo). Demo video and pitch deck: `submission/` in the repo, https://github.com/ashfaque-rifaye/golden-hour-relay
 
 ---
 
